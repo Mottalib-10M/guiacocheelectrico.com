@@ -234,8 +234,8 @@
    "maletero": 682,
    "listaBlanca": null,
    "precioNota": {
-    "es": "Tesla no muestra el precio en la página del modelo de su web española; solo aparece en el configurador, que no hemos podido leer.",
-    "en": "Tesla does not show the price on the model page of its Spanish website, only in the configurator, which we could not read."
+    "es": "La página del Model 3 en tesla.com/es_es enseña autonomía, consumo, maletero y carga, pero no el precio: Tesla lo reserva al configurador, que no hemos podido leer. Por eso la calculadora te pide la cifra.",
+    "en": "The Model 3 page on tesla.com/es_es shows range, consumption, boot and charging, but no price: Tesla keeps it for the configurator, which we could not read. That is why the calculator asks you for the figure."
    },
    "versiones": [
     {
@@ -255,7 +255,7 @@
     "autor": "Alexander-93",
     "licencia": "CC BY-SA 4.0",
     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_IMG_9488_(cropped).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_%282023%29_IMG_9488_%28cropped%29.jpg",
     "titulo": "File:Tesla Model 3 (2023) IMG 9488 (cropped).jpg",
     "alt": {
      "es": "Tesla Model 3, vista delantera de tres cuartos",
@@ -279,8 +279,8 @@
     "bateria": false
    },
    "precioNota": {
-    "es": "Tesla no muestra el precio en la página del modelo de su web española; solo aparece en el configurador, que no hemos podido leer.",
-    "en": "Tesla does not show the price on the model page of its Spanish website, only in the configurator, which we could not read."
+    "es": "Igual que con su hermano, Tesla no da el precio del Model Y fuera del configurador de su web española. Con el precio que te salga, la calculadora sitúa el coche en su tramo y aplica el 15 % de montaje europeo de la Lista Blanca.",
+    "en": "As with its sibling, Tesla gives no Model Y price outside the configurator on its Spanish site. With the price you get there, the calculator places the car in its band and applies the white list’s 15% for European assembly."
    },
    "versiones": [
     {
@@ -300,7 +300,7 @@
     "autor": "Alexander Migl",
     "licencia": "CC BY-SA 4.0",
     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_DSC_8297.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_%282025%29_DSC_8297.jpg",
     "titulo": "File:Tesla Model Y (2025) DSC 8297.jpg",
     "alt": {
      "es": "Tesla Model Y, vista delantera de tres cuartos",
@@ -341,7 +341,7 @@
     "autor": "M 93",
     "licencia": "CC BY-SA 3.0 de",
     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Dacia_Spring_(Facelift)_%E2%80%93_f_08022026.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Dacia_Spring_%28Facelift%29_%E2%80%93_f_08022026.jpg",
     "titulo": "File:Dacia Spring (Facelift) – f 08022026.jpg",
     "alt": {
      "es": "Dacia Spring, vista delantera de tres cuartos",
@@ -513,7 +513,7 @@
     "autor": "Alexander Migl",
     "licencia": "CC BY-SA 4.0",
     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Renault_4_E-Tech_Electric_IMG_3530_(cropped).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Renault_4_E-Tech_Electric_IMG_3530_%28cropped%29.jpg",
     "titulo": "File:Renault 4 E-Tech Electric IMG 3530 (cropped).jpg",
     "alt": {
      "es": "Renault 4 E-Tech, vista delantera de tres cuartos",
@@ -612,7 +612,7 @@
     "autor": "Alexander Migl",
     "licencia": "CC BY-SA 4.0",
     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Volvo_EX30_DSC_2725_(cropped).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Volvo_EX30_DSC_2725_%28cropped%29.jpg",
     "titulo": "File:Volvo EX30 DSC 2725 (cropped).jpg",
     "alt": {
      "es": "Volvo EX30, vista delantera de tres cuartos",
@@ -707,7 +707,7 @@
     "autor": "Alexander Migl",
     "licencia": "CC BY-SA 4.0",
     "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Inster_DSC_8778_(cropped).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Inster_DSC_8778_%28cropped%29.jpg",
     "titulo": "File:Hyundai Inster DSC 8778 (cropped).jpg",
     "alt": {
      "es": "Hyundai Inster, vista delantera de tres cuartos",

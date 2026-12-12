@@ -19,7 +19,9 @@ const GROUP_LONG: Record<Group, L2> = { elegir: { es: 'Elegir un coche eléctric
 export const label = (id: string, lang: Locale) => CORE[id]?.[lang] ?? pageById(id)?.[lang].nav ?? id;
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
 const inGroup = (g: Group, lang: Locale) => [...(g === 'elegir' ? ['home'] : []), ...PAGES.filter((p) => p.group === g).sort((a, b) => a.order - b.order).map((p) => p.id)].map((id) => link(id, lang));
-export const navCategories = (lang: Locale, court = true): NavCategory[] => GROUPS.map((g) => ({ label: (court ? GROUP_LABEL : GROUP_LONG)[g][lang], sub: GROUP_SUB[g][lang], links: inGroup(g, lang) })).filter((c) => c.links.length);
+export const navCategories = (lang: Locale, court = true): NavCategory[] => GROUPS.filter((g) => !court || g !== 'modelos').map((g) => ({ label: (court ? GROUP_LABEL : GROUP_LONG)[g][lang], sub: GROUP_SUB[g][lang], links: inGroup(g, lang) })).filter((c) => c.links.length);
 export const navDirect = (lang: Locale): NavLink[] => [link('method', lang)];
 export const footerColumns = (lang: Locale): NavCategory[] => [...navCategories(lang, false), { label: lang === 'es' ? 'El sitio' : 'Site', links: ['method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) }];
 export const popularLinks = (_lang: Locale): NavLink[] => [];
+/** Los modelos no se listan en el menú (máx. 7 enlaces por rubrica) : un solo selector « Tu modelo » lleva a su ficha. */
+export const navChoix = (lang: Locale) => ({ label: lang === 'es' ? 'Ficha de un modelo' : 'Model page', choisir: lang === 'es' ? 'Elige un modelo' : 'Pick a model', options: PAGES.filter((p) => p.group === 'modelos').map((p) => ({ href: route(p.id, lang), label: p[lang].nav })).sort((a, b) => a.label.localeCompare(b.label)) });

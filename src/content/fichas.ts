@@ -60,12 +60,12 @@ function ficha(m: Modelo, orden: number): PageDef {
       title, description: desc,
       h1: lang === 'es' ? `${n}: precio en España, autonomía y ayuda del Plan Auto+` : `${n}: price in Spain, range and Plan Auto+ grant`,
       intro: (h: Helpers) => precio
-        ? T(lang, `Precio de ${m.marca} sin ayudas: <strong>${h.eur(v.precio!)}</strong>. Como particular, el Plan Auto+ le daría <strong>${h.eur(ay!)}</strong> según el Real Decreto 609/2026, si hay fondos.`, `${m.marca}’s price before grants: <strong>${h.eur(v.precio!)}</strong>. As a private buyer, Plan Auto+ would give it <strong>${h.eur(ay!)}</strong> under Royal Decree 609/2026, if funds remain.`)
-        : T(lang, `${m.marca} solo da el precio en su configurador. Escríbelo y verás la ayuda del Plan Auto+ que le correspondería según el Real Decreto 609/2026.`, `${m.marca} only gives the price in its configurator. Type it in to see the Plan Auto+ grant it would get under Royal Decree 609/2026.`),
-      resume: (h: Helpers) => `${A[lang]} ${T(lang, `Datos leídos en la web española de ${m.marca} el ${h.date(m.leido)}.`, `Figures read on ${m.marca}’s Spanish website on ${h.date(m.leido)}.`)}`,
+        ? T(lang, `Precio del ${n} en España sin ayudas: <strong>${h.eur(v.precio!)}</strong>. Como particular, el Plan Auto+ le daría <strong>${h.eur(ay!)}</strong> según el Real Decreto 609/2026, si hay fondos.`, `${n} price in Spain before grants: <strong>${h.eur(v.precio!)}</strong>. As a private buyer, Plan Auto+ would give it <strong>${h.eur(ay!)}</strong> under Royal Decree 609/2026, if funds remain.`)
+        : T(lang, `El precio del ${n} en España solo aparece en el configurador de ${m.marca}. Escríbelo y verás la ayuda del Plan Auto+ que le correspondería según el Real Decreto 609/2026.`, `The ${n} price in Spain only appears in ${m.marca}’s configurator. Type it in to see the Plan Auto+ grant it would get under Royal Decree 609/2026.`),
+      resume: (_h: Helpers) => A[lang],
       faqs: (h: Helpers): FAQ[] => [...preg, {
-        q: T(lang, `¿Qué incluye el precio que anuncia ${m.marca} para el ${m.modelo}?`, `What does ${m.marca}’s advertised price for the ${m.modelo} include?`),
-        a: `${m.precioNota[lang]} ${T(lang, `Leído el ${h.date(m.leido)}.`, `Read on ${h.date(m.leido)}.`)}`,
+        q: ({ tarifa: T(lang, `¿Por qué el ${m.modelo} sale más caro aquí que en el anuncio de ${m.marca}?`, `Why does the ${m.modelo} cost more here than in ${m.marca}’s advert?`), oferta: T(lang, `¿El precio del ${m.modelo} de la web de ${m.marca} lleva trampa?`, `Is there a catch in the ${m.modelo} price on ${m.marca}’s site?`), anunciado: T(lang, `¿Qué precio del ${m.modelo} hay que mirar?`, `Which ${m.modelo} price should I look at?`), sin: T(lang, `¿Dónde está el precio del ${m.modelo}?`, `Where is the ${m.modelo} price?`) } as Record<string, string>)[m.tipoPrecio ?? 'sin'],
+        a: `${m.precioNota[lang]} ${({ tarifa: T(lang, 'Con esa tarifa comparamos todos los modelos en el mismo punto, y la ayuda va aparte.', 'That list price lets us compare every model from the same point, with the grant worked out separately.'), oferta: T(lang, 'Así el precio queda comparable con el de las demás marcas, y la ayuda se calcula aparte.', 'That makes the price comparable with other brands, with the grant worked out separately.'), anunciado: T(lang, 'Si el concesionario te da otra cifra, escríbela en la calculadora: la ayuda se recalcula con ella al instante.', 'If the dealer quotes another figure, type it into the calculator: the grant is recalculated with it straight away.'), sin: T(lang, 'La regla de la ayuda, en cambio, es pública y la aplicamos igual.', 'The grant rule, on the other hand, is public and we apply it all the same.') } as Record<string, string>)[m.tipoPrecio ?? 'sin']} ${T(lang, `Leído el ${h.date(m.leido)}.`, `Read on ${h.date(m.leido)}.`)}`,
       }],
       body: (h: Helpers) => {
         const filas = m.versiones.map((x) => {
@@ -82,14 +82,14 @@ function ficha(m: Modelo, orden: number): PageDef {
           : m.plazas < 5 ? T(lang, `Ojo si sois cinco: el ${m.modelo} está homologado para ${m.plazas} plazas.`, `Mind if you are five: the ${m.modelo} is approved for ${m.plazas} seats.`)
           : T(lang, `${m.plazas} plazas${m.maletero ? ` y ${h.num(m.maletero)} litros de maletero según la marca` : ''}.`, `${m.plazas} seats${m.maletero ? ` and ${h.num(m.maletero)} litres of boot according to the brand` : ''}.`);
         return `${tabla}
-${bloqueUE(m, h)}
-<h2>${T(lang, `Precio del ${m.modelo} y tramo de la ayuda`, `${m.modelo} price and grant band`)}</h2>
+<div data-chrome>${bloqueUE(m, h)}</div>
+<h2>${T(lang, `Precio del ${n} en España y tramo de la ayuda`, `${n} price in Spain and grant band`)}</h2>
 <p>${m.precioNota[lang]}</p>
-${tramo}
+<div data-chrome><p>${T(lang, `Datos leídos en la web española de ${m.marca} el ${h.date(m.leido)}.`, `Figures read on ${m.marca}’s Spanish website on ${h.date(m.leido)}.`)}</p>${tramo}
 <h2>${T(lang, `Autonomía, batería y carga del ${n}`, `${n} range, battery and charging`)}</h2>
 <p>${T(lang, `${lg.wltp === v.wltp ? `${h.km(v.wltp)} en ciclo WLTP combinado` : `De ${h.km(v.wltp)} a ${h.km(lg.wltp)} en ciclo WLTP combinado según la batería`}${v.bateria ? `, con ${h.num(v.bateria, 1)} kWh${m.bateriaNota ? ` (${m.bateriaNota.es})` : ''} en la versión de entrada` : ''}. ${plazas}`, `${lg.wltp === v.wltp ? `${h.km(v.wltp)} on the combined WLTP cycle` : `From ${h.km(v.wltp)} to ${h.km(lg.wltp)} on the combined WLTP cycle depending on the battery`}${v.bateria ? `, with ${h.num(v.bateria, 1)} kWh${m.bateriaNota ? ` (${m.bateriaNota.en})` : ''} in the entry version` : ''}. ${plazas}`)}</p>
 ${bloqueCarga(m, h)}
-<p>${T(lang, `Compara este coche con los demás en ${h.a('precio-coche-electrico', 'precios de los coches eléctricos')} o en ${h.a('autonomia-coches-electricos', 'autonomía de los coches eléctricos')}; la fórmula completa de la ayuda está en ${h.a('plan-auto-plus', 'Plan Auto+')}.`, `Compare this car with the others on ${h.a('precio-coche-electrico', 'electric car prices')} or ${h.a('autonomia-coches-electricos', 'electric car range')}; the full grant formula is on ${h.a('plan-auto-plus', 'Plan Auto+')}.`)}</p>`;
+<p>${T(lang, `Compara este coche con los demás en ${h.a('precio-coche-electrico', 'precios de los coches eléctricos')} o en ${h.a('autonomia-coches-electricos', 'autonomía de los coches eléctricos')}; la fórmula completa de la ayuda está en ${h.a('plan-auto-plus', 'Plan Auto+')}.`, `Compare this car with the others on ${h.a('precio-coche-electrico', 'electric car prices')} or ${h.a('autonomia-coches-electricos', 'electric car range')}; the full grant formula is on ${h.a('plan-auto-plus', 'Plan Auto+')}.`)}</p></div>`;
       },
     };
   };

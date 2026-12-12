@@ -7,7 +7,7 @@ const R = (id: string, es: string, en: string, noindex = false): RouteDef<Locale
 const CORE: RouteDef<Locale>[] = [
   { id: 'home', paths: { es: '/es/', en: '/en/' } },
   R('method', 'metodo', 'method'),
-  R('about', 'quienes-somos', 'about'),
+  R('about', 'sobre-nosotros', 'about'),
   R('widget', 'widget', 'widget', true),
   R('contact', 'contacto', 'contact', true),
   R('editorial', 'politica-editorial', 'editorial-policy', true),

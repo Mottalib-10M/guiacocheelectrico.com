@@ -27,7 +27,7 @@ export default defineGuide({
     ],
     body: (h) => `
 ${tabla(h)}
-<h2>Ciclo combinado, ciclo urbano y lo que de verdad harás</h2>
+<h2>Autonomía de los coches eléctricos: ciclo combinado, urbano y real</h2>
 <p>El ciclo urbano del WLTP solo mide la parte lenta de la prueba, donde un eléctrico apenas gasta. Es una cifra legítima, pero no sirve para comparar con la combinada de otro coche. Cuando una ficha de esta guía cita una cifra urbana, lo dice.</p>
 <h2>La batería grande no siempre compensa</h2>
 <p>Pasar a la batería mayor encarece el coche, pero en esta guía no cambia la ayuda: el ${h.a('volvo-ex30', 'Volvo EX30')} Long Range y el ${h.a('kia-ev3', 'Kia EV3')} de 81,4 kWh siguen por debajo de 35 000 euros sin IVA al precio de la marca. La pregunta es si usarás esos kilómetros: si tus días se cubren de sobra con la pequeña, la diferencia de precio es dinero parado.</p>
@@ -39,7 +39,7 @@ ${tabla(h)}
     title: 'Electric car range in Spain 2026: WLTP of every model',
     description: 'Electric car range in Spain 2026: combined WLTP figure for every version, battery and fast charging, and how many days each car lasts on your daily kilometres.',
     h1: 'Electric car range: how many days each car lasts between charges',
-    intro: (h) => `Type the kilometres you drive on a normal day and see how many days each car lasts between two charges, using the WLTP range its maker gives. The example starts from ${h.num(h.P.exemple.valeurs.kmDia)} km a day.`,
+    intro: (h) => `Electric car range in Spain is quoted on the WLTP cycle. Type the kilometres you drive on a normal day and see how many days each car lasts between two charges, using the WLTP range its maker gives. The example starts from ${h.num(h.P.exemple.valeurs.kmDia)} km a day.`,
     resume: (h) => `The range figure brands give is the combined WLTP cycle, a European lab test mixing town, road and some motorway. It is for comparing cars with each other, not for knowing how far you will get on your own commute: at motorway speed, in the cold or with the heating on, real range drops. Some brands also publish a city-cycle figure, much higher, and put it in big type: Kia advertises “up to 773 km” for the EV3 while its brochure gives 605 km combined, and Leapmotor shows 395 km city range for the T03 against 265 km combined. On this page we always use the combined cycle. With that figure, the tool divides each car’s range by your daily kilometres and tells you how many days you can go without plugging in. If that number is high, the small, cheap battery is enough for you; if it is one or two days, think about a bigger battery or charging at home every night.`,
     faqs: (h) => [
       { q: 'Why does my electric car not reach its WLTP range?', a: 'Because the WLTP cycle is a lab test at moderate average speeds and mild temperatures. At 120 km/h air resistance pushes consumption up, and in the cold the battery delivers less while the heater draws power. Brands warn about it in their notes; none publishes an official loss percentage.' },
@@ -48,7 +48,7 @@ ${tabla(h)}
     ],
     body: (h) => `
 ${tabla(h)}
-<h2>Combined cycle, city cycle and what you will really get</h2>
+<h2>Electric car range in Spain: combined cycle, city cycle and real life</h2>
 <p>The WLTP city cycle only measures the slow part of the test, where an electric car barely uses energy. It is a legitimate figure, but it cannot be compared with another car’s combined figure. Whenever a model page in this guide quotes a city figure, it says so.</p>
 <h2>The big battery does not always pay off</h2>
 <p>Going for the bigger battery makes the car dearer, but in this guide it does not change the grant: the ${h.a('volvo-ex30', 'Volvo EX30')} Long Range and the 81.4 kWh ${h.a('kia-ev3', 'Kia EV3')} stay under €35,000 before VAT at the brand’s price. The question is whether you will use those kilometres: if your days are amply covered by the small battery, the price gap is idle money.</p>

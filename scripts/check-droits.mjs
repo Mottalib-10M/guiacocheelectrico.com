@@ -174,7 +174,8 @@ const LICENCES = {
   'CC BY': {
     cite: (t, h) => /\bCC[ -]BY\b|Creative Commons Attribution/i.test(t) || /href="[^"]*creativecommons\.org\/licenses\/by\//i.test(h),
     phrase: (ft) => /\bCC[ -]BY\b|Creative Commons/i.test(ft),
-    lien: (fh) => /href="[^"]*creativecommons\.org\/licenses\/by\//i.test(fh),
+    // CC BY-SA (photos Wikimedia Commons, 2026-12-12 elektroautoliste.de) : même obligation d'attribution, lien by-sa/ accepté.
+    lien: (fh) => /href="[^"]*creativecommons\.org\/licenses\/by(-sa)?\//i.test(fh),
     attendu: 'producteur + jeu de données + « CC BY x.y » avec lien creativecommons.org/licenses/by/… + « adapté / calculs Radif Partners »',
   },
   INE: {

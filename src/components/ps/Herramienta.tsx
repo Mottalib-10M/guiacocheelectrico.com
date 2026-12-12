@@ -76,7 +76,7 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     <NumberField id={`${id}-${k}`} lang={tag} label={label} value={value} unit={unit} max={max} onChange={(x) => { t(k); set(x); }} help={help} />;
   const opcionesModelo = (conOtro: boolean) => [...M.lista({ orden: 'precio', todos: conOtro || modo === 'ficha' }).map((r) => ({ value: r.m.id, label: r.sinPrecio ? `${M.nombre(r.m)} · ${T('precio no publicado', 'price not published')}` : `${M.nombre(r.m)} · ${T('desde', 'from')} ${$(r.v.precio)}` })), ...(conOtro ? [{ value: OTRO, label: T('Otro coche (escribe su precio)', 'Another car (type its price)') }] : [])];
   const elegirCoche = (x: string) => { t('car'); setCar(x); setVer(0); if (x !== OTRO) setPrecio(M.entrada(M.modelo(x)).precio ?? 0); };
-  const privacidad = T('Sin registro, sin correo ni teléfono: lo que escribes se queda en esta página.', 'No sign-up, no e-mail or phone number: what you type stays on this page.');
+  const privacidad = T('Estimación indicativa: no sustituye la decisión del Ministerio de Industria y Turismo. Sin registro: lo que escribes se queda en esta página.', 'Indicative estimate: it does not replace the decision of the Ministry of Industry and Tourism. No sign-up: what you type stays on this page.');
   const detalles = (rows: Fila[], extra?: ReactNode) => (
     <>
       <Note>{privacidad}</Note>
@@ -128,6 +128,7 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     const ue = m ? (m.listaBlanca ? (m.listaBlanca.bateria ? T('En la Lista Blanca con batería europea', 'On the white list with a European battery') : T('En la Lista Blanca, batería no europea', 'On the white list, battery not European')) : T('No figura en la Lista Blanca', 'Not on the white list')) : '';
     result = precio <= 0 ? <>
       <Head label={T(`Programa Auto+ · ${nom}`, `Programa Auto+ · ${nom}`)} value={T('Escribe el precio', 'Type the price')} sub={m && !M.conPrecio(m) ? T(`${m.marca} no publica el precio fuera de su configurador: escríbelo para ver la ayuda.`, `${m.marca} only shows the price in its configurator: type it to see the grant.`) : T('Sin precio no hay nada que calcular.', 'Without a price there is nothing to work out.')} />
+      <Note>{privacidad}</Note>
       <Rows rows={[[T(`Hasta ${$(P.autoplus.criterios.limiteBajo * (1 + P.autoplus.iva))} con IVA`, `Up to ${$(P.autoplus.criterios.limiteBajo * (1 + P.autoplus.iva))} with VAT`), $(M.ayudaAutoPlus({ precioSinImpuestos: P.autoplus.criterios.limiteBajo, tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador }).ayuda)], [T(`Hasta ${$(P.autoplus.criterios.limiteAlto * (1 + P.autoplus.iva))} con IVA`, `Up to ${$(P.autoplus.criterios.limiteAlto * (1 + P.autoplus.iva))} with VAT`), $(M.ayudaAutoPlus({ precioSinImpuestos: P.autoplus.criterios.limiteAlto, tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador }).ayuda)]]} />
       <Note>{fondos}</Note>
     </> : r.elegible ? <>

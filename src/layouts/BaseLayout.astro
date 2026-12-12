@@ -5,7 +5,7 @@ import { libellesTrame } from '../lib/libelles-trame';
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { consentStrings } from '../data/consent-strings';
-import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
+import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL, TRAME_VARIANTE } from '../data/site-config';
 import { t } from '../i18n/ui';
 import { altPaths, route, LOCALES, DEFAULT_LOCALE, type Locale } from '../i18n/routes';
 import * as NAV from '../i18n/nav';
@@ -34,6 +34,8 @@ const otherLocales = LOCALES.filter((l) => l !== lang);
 // Un emplacement passé sous condition ({cond && <p slot=…>}) compte comme présent pour
 // Astro.slots.has : on regarde ce qu'il rend, sinon une rangée vide de 13 px s'ajoute (/en/).
 const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('crumb-aside')).trim() : '';
+// Titres du pied de page selon la variante de squelette (check-regles ≤ 30 %) : h2, h3, texte simple, h3.
+const PiedTitre = (['h2', 'h3', 'p', 'h3'] as const)[TRAME_VARIANTE ?? 0] ?? 'h2';
 const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
 ---
 <!doctype html>
@@ -198,13 +200,14 @@ const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
       <details open data-pied class="group mx-auto max-w-6xl px-4 py-6 md:py-12">
         <summary data-pied-titre class="flex cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-medium text-white md:hidden [&::-webkit-details-marker]:hidden"><span>{SITE_NAMES[lang]} · {libellesTrame(lang).piedDePage}</span><svg class="h-5 w-5 shrink-0 text-accent-100 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" /></svg></summary>
         <div class="grid grid-cols-2 gap-8 max-md:mt-4 md:grid-cols-4">
-          {footerCols.map((col) => (<div><h2 class="mb-3 text-sm font-semibold text-white">{col.label}</h2><ul class="space-y-2 text-sm text-accent-100">{col.links.map((l) => <li><a href={l.href} class="hover:text-white">{l.label}</a></li>)}</ul></div>))}
+          {footerCols.map((col) => (<div><PiedTitre class="mb-3 text-sm font-semibold text-white">{col.label}</PiedTitre><ul class="space-y-2 text-sm text-accent-100">{col.links.map((l) => <li><a href={l.href} class="hover:text-white">{l.label}</a></li>)}</ul></div>))}
         </div>
         {popular.length > 0 && (<div class="mt-8 border-t border-navy-200 pt-6"><h2 class="mb-2 text-sm font-semibold text-navy-900">{ui.footerPopular}</h2><p class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-navy-700">{popular.map((p) => <a href={p.href} class="hover:text-navy-900">{p.label}</a>)}</p></div>)}
         <div class="mt-8 border-t border-accent-600 pt-8">
           <div class="flex flex-col items-center gap-2 text-center text-sm text-accent-100">
             <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {YEAR}</span></p>
             <p>{ui.footerBrowser}</p>
+            <p>{lang === 'es' ? 'Fotos de los modelos: Wikimedia Commons, con el autor al pie de cada una; licencias' : 'Model photos: Wikimedia Commons, author credited under each one; licences'} <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener" target="_blank" class="underline">CC BY-SA 4.0</a> {lang === 'es' ? 'y' : 'and'} <a href="https://creativecommons.org/licenses/by-sa/3.0/de/" rel="nofollow noopener" target="_blank" class="underline">CC BY-SA 3.0 DE</a>{lang === 'es' ? '; recortadas (adaptación) por Radif Partners.' : '; cropped (adapted) by Radif Partners.'}</p>
             <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-navy-900">{consentStrings(lang).manage}</button></p>}
