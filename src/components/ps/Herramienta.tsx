@@ -89,6 +89,7 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     </>
   );
   const fondos = T(`Se acabó el dinero de 2026 para particulares: se han pedido ${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} millones y había ${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} (panel del Ministerio, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). Las solicitudes nuevas van a una lista de espera, sin garantía de cobrar.`, `The 2026 money for private buyers has run out: €${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} million has been requested and there was €${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} million (ministry panel, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). New applications join a waiting list, with no guarantee of payment.`);
+  const FondosCorto = () => <p data-fondos className="mt-3 text-sm font-medium text-navy-900">{T('El dinero del Plan Auto+ de 2026 para particulares se acabó: la ayuda queda en lista de espera.', 'The 2026 Plan Auto+ money for private buyers has run out: the grant sits on a waiting list.')}</p>;
   const Fondos = () => <p data-fondos className="mt-3 rounded-lg border-l-4 border-[#F1BF00] bg-white px-3 py-2 text-sm font-medium text-navy-900">{fondos}</p>;
   const siguiente = suite ? <EtapeSuivante texte={suite[0]} lien={[suite[1], suite[2]]} /> : null;
   const compradorCampo = <Botones id={`${id}-comprador`} label={T('¿Quién compra?', 'Who is buying?')} value={comprador} onChange={(x) => { t('comprador'); setComprador(x as Comprador); }}
@@ -156,8 +157,8 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     const primero = filas[0];
     result = filas.length ? <>
       <Head label={T(`${filas.length === 1 ? 'Un modelo' : `${filas.length} modelos`} dentro del presupuesto`, `${filas.length === 1 ? 'One model' : `${filas.length} models`} within budget`)} value={M.nombre(primero.m)} rappel={M.nombre(primero.m)} sub={T(`Hoy pagarías ${$(primero.v.precio)}; ${M.km(primero.autonomia, lang)} de autonomía oficial. Si llegas a cobrar el Plan Auto+ (${$(primero.ayuda)}), te quedaría en ${$(primero.neto)}.`, `You would pay ${$(primero.v.precio)} today; ${M.km(primero.autonomia, lang)} official range. If the Plan Auto+ grant (${$(primero.ayuda)}) is paid, it would come to ${$(primero.neto)}.`)} />
-      <Fondos />
-      <ol className="mt-4 space-y-2 text-sm">{filas.slice(0, 8).map((x) => (
+      <FondosCorto />
+      <ol className="mt-4 space-y-2 text-sm">{filas.slice(0, 5).map((x) => (
         <li key={x.m.id} className="flex items-baseline justify-between gap-3 border-b border-navy-200 pb-2">
           <span>{fichas[x.m.id] ? <a href={fichas[x.m.id]} className="font-semibold text-accent-700 underline">{M.nombre(x.m)}</a> : <span className="font-semibold">{M.nombre(x.m)}</span>}<span className="block text-navy-700">{M.km(x.autonomia, lang)} · {T('con ayuda', 'with grant')} {$(x.neto)}</span></span>
           <span className="tabular-nums shrink-0 text-right font-semibold">{$(orden === 'neto' ? x.neto : x.v.precio)}<span className="block text-xs font-normal text-navy-700">{orden === 'neto' ? T('si cobras la ayuda', 'if grant paid') : T('hoy', 'today')}</span></span>
@@ -191,7 +192,7 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
       <div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr><th scope="col" className="py-1 text-left text-navy-700"></th><th scope="col" className="py-1 text-right">{M.nombre(ma)}</th><th scope="col" className="py-1 text-right">{M.nombre(mb)}</th></tr></thead><tbody className="divide-y divide-navy-200">
         {([[T('Pagas hoy', 'You pay today'), $(va.precio ?? 0), $(vb.precio ?? 0)], [T('Ayuda que le correspondería', 'Grant it would get'), $(ra.ayuda), $(rb.ayuda)], [T('Coste si se cobra', 'Cost if paid'), $(ra.neto), $(rb.neto)], [T('Autonomía oficial (WLTP)', 'Official range (WLTP)'), M.km(va.wltp, lang), M.km(vb.wltp, lang)], [T('Batería', 'Battery'), dato(va.bateria, (n) => `${M.num(n, lang, 1)} kWh`), dato(vb.bateria, (n) => `${M.num(n, lang, 1)} kWh`)], [T('Carga rápida máx.', 'Max fast charging'), dato(va.dc, (n) => `${M.num(n, lang)} kW`), dato(vb.dc, (n) => `${M.num(n, lang)} kW`)]] as string[][]).map(([l, x, y]) => <tr key={l}><td className="py-1.5 pr-2 text-navy-700">{l}</td><td className="tabular-nums py-1.5 text-right">{x}</td><td className="tabular-nums py-1.5 text-right">{y}</td></tr>)}
       </tbody></table></div>
-      <Fondos />
+      <FondosCorto />
       {siguiente}
       {detalles([[T('Versiones comparadas', 'Versions compared'), `${va.nombre} / ${vb.nombre}`]])}
     </>;
