@@ -105,7 +105,7 @@ export type Orden = 'precio' | 'autonomia' | 'neto' | 'eurkm';
 export function lista(o: { orden: Orden; categoria?: Modelo['categoria'][]; presupuesto?: number; minKm?: number; todos?: boolean }) {
   const rows = MODELOS.filter((m) => (o.todos || conPrecio(m)) && (!o.categoria || o.categoria.includes(m.categoria))).map((m) => {
     const v0 = entrada(m); const v = { ...v0, precio: v0.precio ?? 0 }; const a = ayudaVersion(m, v);
-    return { m, v, sinPrecio: v0.precio == null, ayuda: a.ayuda, neto: a.neto, elegible: a.elegible, autonomia: maxAutonomia(m).wltp, eurkm: v.precio / v.wltp };
+    return { m, v, sinPrecio: v0.precio == null, ayuda: a.ayuda, neto: a.neto, elegible: a.elegible, autonomia: v0.wltp, eurkm: v.precio / v.wltp };
   }).filter((r) => (o.presupuesto ? r.v.precio <= o.presupuesto : true) && (o.minKm ? r.autonomia >= o.minKm : true));
   const k = { precio: (r: typeof rows[number]) => r.v.precio, neto: (r: typeof rows[number]) => r.neto, autonomia: (r: typeof rows[number]) => -r.autonomia, eurkm: (r: typeof rows[number]) => r.eurkm }[o.orden];
   return rows.sort((a, b) => (o.orden === 'autonomia' ? 0 : Number(a.sinPrecio) - Number(b.sinPrecio)) || k(a) - k(b) || a.m.id.localeCompare(b.m.id));

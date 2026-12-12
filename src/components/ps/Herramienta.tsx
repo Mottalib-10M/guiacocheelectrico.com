@@ -197,7 +197,7 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
       {detalles([[T('Versiones comparadas', 'Versions compared'), `${va.nombre} / ${vb.nombre}`]])}
     </>;
   } else if (modo === 'autonomia') {
-    const filas = M.lista({ orden: 'autonomia', categoria: categorias, todos: true }).map((x) => ({ ...x, dias: kmDia > 0 ? Math.floor(x.autonomia / kmDia) : 0 }));
+    const filas = M.lista({ orden: 'autonomia', categoria: categorias, todos: true }).map((x) => { const km = M.maxAutonomia(x.m).wltp; return { ...x, autonomia: km, dias: kmDia > 0 ? Math.floor(km / kmDia) : 0 }; }).sort((a, b) => b.autonomia - a.autonomia || a.m.id.localeCompare(b.m.id));
     form = G(N('kmdia', T('Kilómetros al día', 'Kilometres a day'), kmDia, setKmDia, 'km', 2000, T('Ida y vuelta, un día normal.', 'Round trip, on a normal day.')));
     champs.push({});
     suppose = T(`Ejemplo: ${M.num(EX.kmDia, lang)} km al día`, `Example: ${M.num(EX.kmDia, lang)} km a day`);
