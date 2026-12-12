@@ -1,0 +1,21 @@
+{
+ "name": "Guía Coche Eléctrico",
+ "short_name": "Guía Coche Eléctrico",
+ "description": "Coches eléctricos en España: fichas de los modelos más buscados con precio, autonomía WLTP, batería y carga, y la ayuda del Programa Auto+ calculada con el BOE.",
+ "start_url": "/es/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#A3171C",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "_lisezmoi": "Tous les paramètres légaux du site vivent ici — jamais en dur dans le code (RECETTE-SITE.md §4). Renommer en params-<année>.json à chaque millésime. Chaque valeur doit être relue sur la source officielle citée avant d'être écrite, et retrieved_at mis à jour ce jour-là. Chaque source porte \"published\" (date de publication de la page ou du texte, omise si la source n'en affiche pas : le site écrit alors « sans date ») ; \"retrieved\" la date de lecture si elle diffère de retrieved_at (MASTERFACTORY §17.9). Le gabarit part avec \"sources\": {} (aucune fausse adresse : les URL fictives exemple.gouv.xx étaient signalées par check-sources, 2026-11-25) ; ajouter une entrée par source sur le modèle de _modele_source, adresse https réelle de la page officielle.",
+  "year": 2026,
+  "retrieved_at": "AAAA-MM-JJ",
+  "valid_from": "2026-01-01",
+  "valid_to": "2026-12-31",
+  "sources": {},
+  "_modele_source": {
+    "url": "<adresse https exacte de la page officielle>",
+    "label": {
+      "fr": "Administration — intitulé exact de la page ou du texte",
+      "en": "Authority — exact title of the page or legal text"
+    },
+    "published": "AAAA-MM-JJ"
+  },
+  "exemple": {
+    "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : chaque outil et chaque mini-simulateur part de ces valeurs (def: P.exemple.valeurs.<champ>), sur toutes les pages. Seule la valeur du seuil propre à la page change, et la mention d'exemple le dit. `description` : ce que suppose l'exemple, une phrase par langue (« Example for a single person earning £32,000 »).",
+    "description": {},
+    "valeurs": {}
+  }
+}

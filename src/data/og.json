@@ -1,0 +1,20 @@
+{
+ "accent": "#A3171C",
+ "symbol": "EV",
+ "variants": [
+  {
+   "file": "og-es.png",
+   "title": "Coches eléctricos en España\nprecio, autonomía y ayuda",
+   "subtitle": "Fichas por modelo · Programa Auto+ (RD 609/2026) · Lista Blanca",
+   "badge": "Cada dato con su fuente y su fecha",
+   "brand": "Guía Coche Eléctrico"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Electric cars in Spain\nprice, range and grant",
+   "subtitle": "Model pages · Programa Auto+ (RD 609/2026) · White list",
+   "badge": "Every figure with its source and date",
+   "brand": "Guía Coche Eléctrico"
+  }
+ ]
+}
