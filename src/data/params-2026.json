@@ -169,6 +169,24 @@
     "en": "BOE — Law 38/1992 on Excise Duties, Article 70 (registration tax: 0% for vehicles with a single non-combustion motor)"
    },
    "retrieved": "2026-12-12"
+  },
+  "panel_l1": {
+   "url": "https://www.mintur.gob.es/PortalAyudas/programa-auto/Estadisticas/Estadisticas/PLAN%20AUTO%20-%20Panel%20L1.pdf",
+   "label": {
+    "es": "Ministerio de Industria y Turismo — Indicadores de la Línea 1 del Programa Auto+ (panel estadístico)",
+    "en": "Ministry of Industry and Tourism — Programa Auto+ Line 1 indicators (statistics panel)"
+   },
+   "published": "2026-12-11",
+   "retrieved": "2026-12-12"
+  },
+  "panel_l2": {
+   "url": "https://www.mintur.gob.es/PortalAyudas/programa-auto/Estadisticas/Estadisticas/PLAN%20AUTO%20-%20Panel%20L2.pdf",
+   "label": {
+    "es": "Ministerio de Industria y Turismo — Indicadores de la Línea 2 del Programa Auto+ (panel estadístico)",
+    "en": "Ministry of Industry and Tourism — Programa Auto+ Line 2 indicators (statistics panel)"
+   },
+   "published": "2026-12-11",
+   "retrieved": "2026-12-12"
   }
  },
  "autoplus": {
@@ -219,7 +237,14 @@
   "listaBlancaFecha": "2026-12-02",
   "estado": {
    "agotadoPrensa": "2026-11-18",
-   "fuente": "prensa_agotado"
+   "fuente": "prensa_agotado",
+   "panelFecha": "2026-12-11",
+   "l1Solicitudes": 127132,
+   "l1Solicitado": 401300000,
+   "l2AutonomosSolicitado": 25210000,
+   "l2AutonomosPresupuesto": 8000000,
+   "l2EmpresasSolicitado": 36630000,
+   "l2EmpresasPresupuesto": 42000000
   }
  },
  "modelos": [

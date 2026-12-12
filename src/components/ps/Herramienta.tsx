@@ -88,7 +88,7 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
       </details>
     </>
   );
-  const fondos = T(`Fondos de 2026 para particulares agotados según la prensa (${M.fecha(P.autoplus.estado.agotadoPrensa, lang)}): las solicitudes nuevas van a lista de espera, sin derecho a cobrar.`, `2026 funds for private buyers used up according to the press (${M.fecha(P.autoplus.estado.agotadoPrensa, lang)}): new applications go on a waiting list, with no right to payment.`);
+  const fondos = T(`Fondos de 2026 para particulares superados: ${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} millones pedidos para ${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} (panel del Ministerio, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). Las solicitudes nuevas van a lista de espera, sin derecho a cobrar.`, `2026 funds for private buyers exceeded: €${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} million requested for €${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} million (ministry panel, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). New applications go on a waiting list, with no right to payment.`);
   const compradorCampo = <Botones id={`${id}-comprador`} label={T('¿Quién compra?', 'Who is buying?')} value={comprador} onChange={(x) => { t('comprador'); setComprador(x as Comprador); }}
     options={[['particular', T('Particular', 'Private buyer')], ['autonomo', T('Autónomo o microempresa', 'Self-employed or micro-firm')], ['empresa', T('Otra empresa', 'Larger company')]]}
     help={T(`Ayuda máxima de un turismo: ${$(M.maximoM1(comprador))}.`, `Top grant for a car: ${$(M.maximoM1(comprador))}.`)} />;

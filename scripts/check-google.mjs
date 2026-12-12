@@ -112,7 +112,7 @@ export async function controler(site, dir) {
     const rep = existsSync(join(dir, 'reports')) ? readdirSync(join(dir, 'reports')).filter((f) => /^chiffres-\d{4}-\d\d-\d\d\.md$/.test(f)).sort().at(-1) : null;
     if (!rep) D.push('chiffres : aucun relevé reports/chiffres-AAAA-MM-JJ.md (relecture contre les sources officielles, _trame/BRIEF-CHIFFRES.md)');
     else { const d = rep.slice(9, 19); if (jours(AUJ, d) > 100) D.push(`chiffres : dernier relevé du ${d}, plus de 100 jours`);
-      for (const l of readFileSync(join(dir, 'reports', rep), 'utf8').split('\n')) if (/\|\s*(FAUX|PÉRIMÉ)\s*\|?\s*$/i.test(l.trim()) || (/\b(FAUX|PÉRIMÉ)\b/.test(l) && l.trim().startsWith('|') && !/corrig/i.test(l))) D.push(`chiffres : écart non corrigé dans ${rep} : ${l.replace(/\s+/g, ' ').slice(0, 140)}`); }
+      for (const l of readFileSync(join(dir, 'reports', rep), 'utf8').split('\n')) if (!/État \(JUSTE|Valeur officielle/i.test(l) && (/\|\s*(FAUX|PÉRIMÉ)\s*\|?\s*$/i.test(l.trim()) || (/\b(FAUX|PÉRIMÉ)\b/.test(l) && l.trim().startsWith('|') && !/corrig/i.test(l)))) D.push(`chiffres : écart non corrigé dans ${rep} : ${l.replace(/\s+/g, ' ').slice(0, 140)}`); }
   }
   // E. technique
   const og = new Set(); let ldKo = 0;
@@ -142,6 +142,9 @@ function autoTest() {
     ['échéance dépassée', faire([corps(1)], { ...bonRapport, 'echeances.json': '[{"page":"/p0/","chiffre":"Smic 2027","relireLe":"2026-11-01"}]' }), /devait être relu/],
     ['pages quasi identiques', faire([corps(1), corps(1).replace('P1', 'P1 2027')], bonRapport), /quasi identiques/],
     ['chiffre faux non corrigé', faire([corps(1)], { ...bonRapport, 'reports/chiffres-2026-12-01.md': '| p | Smic | 12,31 | 12,51 | legifrance | FAUX |\n' }), /écart non corrigé/],
+    // 2026-12-12 (guiacocheelectrico.com) : la ligne d'en-tête du modèle BRIEF-CHIFFRES (« État (JUSTE / FAUX / PÉRIMÉ / NON VÉRIFIÉ) ») n'est pas un écart.
+    ['en-tête du relevé, tout juste', faire([corps(1)], { ...bonRapport, 'reports/chiffres-2026-12-01.md': '| Page | Chiffre | Valeur du site | Valeur officielle | Source | État (JUSTE / FAUX / PÉRIMÉ / NON VÉRIFIÉ) |\n| p | x | 1 | 1 | src | JUSTE |\n' }), null],
+    ['en-tête et un chiffre faux', faire([corps(1)], { ...bonRapport, 'reports/chiffres-2026-12-01.md': '| Page | Chiffre | Valeur du site | Valeur officielle | Source | État (JUSTE / FAUX / PÉRIMÉ / NON VÉRIFIÉ) |\n| p | Smic | 12,31 | 12,51 | legifrance | FAUX |\n' }), /écart non corrigé/],
     ['pas de relevé de chiffres', faire([corps(1)], { 'echeances.json': '[]' }), /aucun relevé/],
     ['image de partage absente', faire([corps(1).replace('/og.png', '/og-en.png')], bonRapport), /image de partage introuvable/],
     ['JSON-LD cassé', faire([corps(1).replace('{"dateModified":"2026-10-05"}', '{oops')], bonRapport), /JSON-LD invalide/],
