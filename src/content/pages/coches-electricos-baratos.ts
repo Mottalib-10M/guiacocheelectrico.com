@@ -2,16 +2,16 @@ import { defineGuide } from '../../lib/guide-types';
 import type { Helpers } from '../../lib/guide-types';
 
 const LIMITE = 22000;
-const baratos = (h: Helpers) => h.M.lista({ orden: 'neto', presupuesto: LIMITE });
+const baratos = (h: Helpers) => h.M.lista({ orden: 'precio', presupuesto: LIMITE });
 const tabla = (h: Helpers) => {
   const es = h.lang === 'es';
   return h.table(es ? ['Modelo', 'Precio sin ayudas', 'Ayuda particular', 'Coste tras la ayuda', 'WLTP'] : ['Model', 'Price before grants', 'Private grant', 'Cost after grant', 'WLTP'],
     baratos(h).map((r) => [h.a(r.m.id, h.M.nombre(r.m)), h.eur(r.v.precio), h.eur(r.ayuda), h.eur(r.neto), h.km(r.autonomia)]),
-    es ? `Modelos de esta guía con precio de marca de hasta ${h.eur(LIMITE)} con IVA, ordenados por coste tras la ayuda.` : `Models in this guide with a brand price up to ${h.eur(LIMITE)} including VAT, sorted by cost after the grant.`, ['l', 'r', 'r', 'r', 'r']);
+    es ? `Modelos de esta guía con precio de marca de hasta ${h.eur(LIMITE)} con IVA, del que menos se paga hoy al que más.` : `Models in this guide with a brand price up to ${h.eur(LIMITE)} including VAT, from the one you pay least for today.`, ['l', 'r', 'r', 'r', 'r']);
 };
 
 export default defineGuide({
-  id: 'coches-electricos-baratos', group: 'elegir', order: 1, modo: 'lista', defaults: { presupuesto: LIMITE, orden: 'neto' },
+  id: 'coches-electricos-baratos', group: 'elegir', order: 1, modo: 'lista', defaults: { presupuesto: LIMITE, orden: 'precio' },
   sources: ['boe_rd609', 'lista_blanca', 'dacia_spring', 'leapmotor_t03', 'byd_dolphin_surf', 'citroen_ec3'],
   related: ['coches-electricos-pequenos', 'precio-coche-electrico', 'dacia-spring-vs-leapmotor-t03', 'plan-auto-plus'],
   es: {
@@ -19,7 +19,7 @@ export default defineGuide({
     title: 'Coches eléctricos baratos en España 2026: precio real',
     description: 'Coches eléctricos baratos en España 2026: precio sin ayudas que dan las marcas, lo que resta cada letra pequeña y el coste tras el Plan Auto+ según el BOE.',
     h1: 'Coches eléctricos baratos: el precio de verdad y lo que queda tras la ayuda',
-    intro: (h) => { const r = baratos(h)[0]; return `De los coches eléctricos baratos en España, con el precio sin ayudas, el que menos cuesta tras el Plan Auto+ es el <strong>${h.M.nombre(r.m)}</strong>: ${h.eur(r.v.precio)} de marca y ${h.eur(r.neto)} si se cobra la ayuda. Cambia el presupuesto para ver los demás.`; },
+    intro: (h) => { const r = baratos(h)[0]; return `De los coches eléctricos baratos en España, el que menos pagas hoy en el concesionario es el <strong>${h.M.nombre(r.m)}</strong>: ${h.eur(r.v.precio)}, y ${h.eur(r.neto)} si algún día cobras el Plan Auto+. Cambia el presupuesto para ver los demás.`; },
     resume: (h) => `Los precios de los coches eléctricos baratos que se ven en España casi nunca son comparables entre sí. Dacia anuncia el Spring restando ya el Plan Auto+ y un certificado de ahorro energético, y exige financiar; Leapmotor también resta la ayuda y el certificado en el T03, para unidades en stock; BYD resta su promoción y el certificado pero no la ayuda del Estado; Citroën incluye el certificado y no aclara si resta la ayuda. Para compararlos hemos deshecho cada cálculo con la nota de la propia marca y los ponemos a todos en el mismo punto: precio sin ayudas, con IVA. Después aplicamos la fórmula del Real Decreto 609/2026. Ahí aparece lo que los carteles esconden: un coche fabricado en Europa y en la Lista Blanca recibe hasta ${h.eur(1125)} más que uno de fuera, y eso cambia el orden. El coste tras la ayuda solo vale si la ayuda se paga, y en diciembre de 2026 los fondos de los particulares están agotados según la prensa: cualquier precio con «Plan Auto+ incluido» es hoy una promesa con lista de espera.`,
     faqs: (h) => [
       { q: '¿Cuál es el coche eléctrico más barato de España?', a: (() => { const r = h.M.lista({ orden: 'precio' })[0]; return `De los modelos que comparamos, el más barato sin ayudas es el ${h.M.nombre(r.m)}, a ${h.eur(r.v.precio)} con IVA según la web de ${r.m.marca}. Los precios «desde» más bajos que circulan restan ya el Plan Auto+, el certificado de ahorro energético o una promoción ligada a financiar con la marca.`; })() },
@@ -32,7 +32,7 @@ ${tabla(h)}
 <h2>Cómo comparamos los coches eléctricos baratos en España</h2>
 <p>Partimos siempre de lo que dice la web española de la marca y de su nota. Si la marca da una tarifa sin promociones, usamos esa tarifa. Si solo da un precio promocional que resta el Plan Auto+ o el certificado de ahorro energético, sumamos de vuelta esas cantidades. Si no explica nada, tomamos el precio tal cual y lo decimos en la ficha. El resultado no es el precio más bajo posible, sino uno que se puede comparar.</p>
 <h2>Lo que la ayuda cambia entre los más baratos</h2>
-<p>Todos los coches de esta página están muy por debajo de 35 000 euros sin IVA, así que reciben el 25 % del criterio de precio. La diferencia está en el origen: el ${h.a('citroen-e-c3', 'Citroën ë-C3')} figura en la Lista Blanca con batería europea y suma la ayuda completa; el ${h.a('dacia-spring', 'Dacia Spring')}, el ${h.a('leapmotor-t03', 'Leapmotor T03')} y el ${h.a('byd-dolphin-surf', 'BYD Dolphin Surf')} no figuran y se quedan en 3375 euros. La tabla ordena por el coste que quedaría si la ayuda se cobra.</p>
+<p>Todos los coches de esta página están muy por debajo de 35 000 euros sin IVA, así que reciben el 25 % del criterio de precio. La diferencia está en el origen: el ${h.a('citroen-e-c3', 'Citroën ë-C3')} figura en la Lista Blanca con batería europea y suma la ayuda completa; el ${h.a('dacia-spring', 'Dacia Spring')}, el ${h.a('leapmotor-t03', 'Leapmotor T03')} y el ${h.a('byd-dolphin-surf', 'BYD Dolphin Surf')} no figuran y se quedan en 3375 euros. La tabla ordena por lo que pagas hoy; la última columna dice lo que quedaría si la ayuda se cobra.</p>
 <h2>Cuatro plazas o cinco</h2>
 <p>Varios de los eléctricos más baratos son urbanos de cuatro plazas: el Spring, el Dolphin Surf y el Inster lo están según sus marcas. Si alguna vez viajáis cinco, el más barato de cinco plazas de esta guía es el ë-C3. Lo comparamos con otros pequeños en ${h.a('coches-electricos-pequenos', 'coches eléctricos pequeños')}.</p>
 <h2>Autonomía: lo que se gana pagando un poco más</h2>
@@ -43,7 +43,7 @@ ${tabla(h)}
     title: 'Cheap electric cars Spain 2026: the real price, compared',
     description: 'Cheap electric cars in Spain 2026: the price before grants that brands give, what each small print takes off, and the cost after Plan Auto+ under the BOE.',
     h1: 'Cheap electric cars in Spain: the real price, and what is left after the grant',
-    intro: (h) => { const r = baratos(h)[0]; return `Of the cheap electric cars in Spain, on the price before grants, the one that costs least after Plan Auto+ is the <strong>${h.M.nombre(r.m)}</strong>: ${h.eur(r.v.precio)} brand price and ${h.eur(r.neto)} if the grant is paid. Change the budget to see the others.`; },
+    intro: (h) => { const r = baratos(h)[0]; return `Of the cheap electric cars in Spain, the one you pay least for at the dealer today is the <strong>${h.M.nombre(r.m)}</strong>: ${h.eur(r.v.precio)}, and ${h.eur(r.neto)} if Plan Auto+ is ever paid. Change the budget to see the others.`; },
     resume: (h) => `The cheap electric car prices you see advertised in Spain are almost never comparable with each other. Dacia advertises the Spring with Plan Auto+ and an energy-saving certificate already taken off, and requires its own finance; Leapmotor also takes off the grant and the certificate on the T03, for stock cars; BYD takes off its promotion and the certificate but not the State grant; Citroën includes the certificate and does not say whether it deducts the grant. To compare them we undid each calculation using the brand’s own note and brought them all to the same point: price before grants, VAT included. Then we applied the formula of Royal Decree 609/2026. That shows what the adverts hide: a car built in Europe and on the white list gets up to ${h.eur(1125)} more than one built elsewhere, and that changes the order. The cost after the grant only holds if the grant is paid, and in December 2026 private buyers’ funds are used up according to the press: any price “with Plan Auto+ included” is, for now, a promise with a waiting list.`,
     faqs: (h) => [
       { q: 'What is the cheapest electric car in Spain?', a: (() => { const r = h.M.lista({ orden: 'precio' })[0]; return `Of the models we compare, the cheapest before grants is the ${h.M.nombre(r.m)}, at ${h.eur(r.v.precio)} including VAT according to ${r.m.marca}’s website. The lowest “from” prices going around already deduct Plan Auto+, the energy-saving certificate or a promotion tied to the brand’s finance.`; })() },
@@ -56,7 +56,7 @@ ${tabla(h)}
 <h2>How we compare cheap electric cars in Spain</h2>
 <p>We always start from the brand’s Spanish website and its note. If the brand gives a list price without promotions, we use it. If it only gives a promotional price that deducts Plan Auto+ or the energy-saving certificate, we add those amounts back. If it explains nothing, we take the price as given and say so on the model page. The result is not the lowest possible price, but one you can compare.</p>
 <h2>What the grant changes among the cheapest</h2>
-<p>Every car on this page is well under €35,000 before VAT, so all get the 25% price share. The difference is origin: the ${h.a('citroen-e-c3', 'Citroën ë-C3')} is on the white list with a European battery and gets the full grant; the ${h.a('dacia-spring', 'Dacia Spring')}, ${h.a('leapmotor-t03', 'Leapmotor T03')} and ${h.a('byd-dolphin-surf', 'BYD Dolphin Surf')} are not, and stay at €3,375. The table ranks them by what would be left to pay if the grant comes through.</p>
+<p>Every car on this page is well under €35,000 before VAT, so all get the 25% price share. The difference is origin: the ${h.a('citroen-e-c3', 'Citroën ë-C3')} is on the white list with a European battery and gets the full grant; the ${h.a('dacia-spring', 'Dacia Spring')}, ${h.a('leapmotor-t03', 'Leapmotor T03')} and ${h.a('byd-dolphin-surf', 'BYD Dolphin Surf')} are not, and stay at €3,375. The table ranks them by what you pay today; the last column shows what would be left if the grant comes through.</p>
 <h2>Four seats or five</h2>
 <p>Several of the cheapest electric cars are four-seat city cars: the Spring, Dolphin Surf and Inster are, according to their makers. If you sometimes travel as five, the cheapest five-seater in this guide is the ë-C3. We compare it with other small cars on ${h.a('coches-electricos-pequenos', 'small electric cars')}.</p>
 <h2>Range: what a little more money buys</h2>

@@ -33,8 +33,13 @@ const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map
 const S = P.sources as Record<string, { url: string; label: Record<string, string> }>;
 const sources = page.sources.map((k) => ({ name: S[k].label[lang], url: S[k].url }));
 const methodHref = route('method', lang);
-const suiteId = page.related[0];
-const suite: [string, string] | undefined = suiteId ? [label(suiteId, lang), route(suiteId, lang)] : undefined;
+// « Siguiente paso » : la même logique partout (testeurs du 2026-12-12) : après un calcul d'aide, l'état des fonds ; après une liste, les prix.
+const es = lang === 'es';
+const suite: [string, string, string] = ['ayuda', 'ficha', 'seminuevo'].includes(page.modo) && page.id !== 'plan-auto-plus'
+  ? [es ? '¿Cobrarás la ayuda?' : 'Will you get the grant?', es ? 'Estado de los fondos y lista de espera' : 'Funds and waiting list', `${route('plan-auto-plus', lang)}#faq`]
+  : page.id === 'precio-coche-electrico'
+    ? [es ? 'Para elegir por presupuesto:' : 'To choose by budget:', es ? 'coches eléctricos baratos' : 'cheap electric cars', route('coches-electricos-baratos', lang)]
+    : [es ? 'Para comparar:' : 'To compare:', es ? 'precios de todos los modelos' : 'prices of every model', route('precio-coche-electrico', lang)];
 const m = page.modelo ? M.modelo(page.modelo) : null;
 const duo = page.duelo ? page.duelo.map((id) => M.modelo(id)) : [];
 ---
@@ -53,11 +58,11 @@ const duo = page.duelo ? page.duelo.map((id) => M.modelo(id)) : [];
     <dl class="grid grid-cols-2 gap-x-4 gap-y-3 self-start rounded-xl border-l-4 border-accent-500 bg-accent-50 p-4 text-sm">
       {(() => { const v = M.entrada(m); const lg = M.maxAutonomia(m); return [
         [lang === 'es' ? 'Precio de marca desde' : 'Brand price from', M.eur(v.precio, lang)],
-        [lang === 'es' ? 'Autonomía WLTP' : 'WLTP range', lg.wltp === v.wltp ? M.km(v.wltp, lang) : `${M.km(v.wltp, lang)} – ${M.km(lg.wltp, lang)}`],
+        [lang === 'es' ? 'Autonomía oficial (WLTP)' : 'Official range (WLTP)', lg.wltp === v.wltp ? M.km(v.wltp, lang) : `${M.km(v.wltp, lang)} – ${M.km(lg.wltp, lang)}`],
         [lang === 'es' ? 'Batería' : 'Battery', v.bateria ? `${M.num(v.bateria, lang, 1)} kWh` : (lang === 'es' ? 'no publicada' : 'not published')],
         [lang === 'es' ? 'Carga rápida' : 'Fast charging', v.dc ? `${M.num(v.dc, lang)} kW` : (lang === 'es' ? 'no publicada' : 'not published')],
         [lang === 'es' ? 'Plazas' : 'Seats', M.num(m.plazas, lang)],
-        [lang === 'es' ? 'Lista Blanca' : 'White list', m.listaBlanca ? (lang === 'es' ? 'Sí' : 'Yes') : 'No'],
+        [lang === 'es' ? 'Fabricado en la UE (Lista Blanca)' : 'Made in the EU (white list)', m.listaBlanca ? (lang === 'es' ? 'Sí' : 'Yes') : 'No'],
       ].map(([k, val]) => <div><dt class="text-navy-700">{k}</dt><dd class="tabular-nums text-lg font-semibold text-navy-900">{val}</dd></div>); })()}
     </dl>
   </div>}

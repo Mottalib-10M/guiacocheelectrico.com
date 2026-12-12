@@ -345,7 +345,7 @@
    "maletero": 308,
    "listaBlanca": null,
    "precioNota": {
-    "es": "Dacia anuncia «desde 11.559 €»: ese precio ya resta 3.375 € del Programa Auto+ (vía préstamo de Dacia) y 800 € de CAE y exige financiar con su financiera, pedidos hasta el 31/12/2026. Usamos la tarifa sin promociones que figura en la misma página: 20.579,99 €.",
+    "es": "Dacia anuncia «desde 11.559 €»: ese precio ya resta 3.375 € del Programa Auto+ (vía préstamo de Dacia) y 800 € de certificado de ahorro energético (CAE) y exige financiar con su financiera, pedidos hasta el 31/12/2026. Usamos la tarifa sin promociones que figura en la misma página: 20.579,99 €.",
     "en": "Dacia advertises “from €11,559”: that already takes off €3,375 of Programa Auto+ (through a Dacia loan) and €800 of energy-saving certificate (CAE), and requires Dacia finance, orders until 31/12/2026. We use the list price without promotions given on the same page: €20,579.99."
    },
    "versiones": [
@@ -386,7 +386,7 @@
    "maletero": 240,
    "listaBlanca": null,
    "precioNota": {
-    "es": "Leapmotor anuncia «desde 13.600 €» descontando 3.375 € del Programa Auto+ y 900 € del programa CAE (unidades en stock, hasta el 30/12/2026). Sumamos esas dos cantidades: 17.875 € con la promoción de la marca y sin ayudas.",
+    "es": "Leapmotor anuncia «desde 13.600 €» descontando 3.375 € del Programa Auto+ y 900 € del certificado de ahorro energético (CAE) (unidades en stock, hasta el 30/12/2026). Sumamos esas dos cantidades: 17.875 € con la promoción de la marca y sin ayudas.",
     "en": "Leapmotor advertises “from €13,600” after taking off €3,375 of Programa Auto+ and €900 of energy-saving certificate (CAE) (stock units, until 30/12/2026). We add both back: €17,875 with the brand’s promotion and no grants."
    },
    "versiones": [
@@ -427,7 +427,7 @@
    "maletero": 308,
    "listaBlanca": null,
    "precioNota": {
-    "es": "BYD anuncia «desde 16.480 €» financiando y 18.930 € al contado, con su promoción y 950 € de CAE ya descontados, sin matriculación ni transporte; no menciona el Programa Auto+. Sumamos el CAE: 19.880 €.",
+    "es": "BYD anuncia «desde 16.480 €» financiando y 18.930 € al contado, con su promoción y 950 € de certificado de ahorro energético (CAE) ya descontados, sin matriculación ni transporte; no menciona el Programa Auto+. Sumamos el CAE: 19.880 €.",
     "en": "BYD advertises “from €16,480” with finance and €18,930 cash, with its promotion and €950 of energy-saving certificate (CAE) taken off, registration and delivery excluded; Programa Auto+ is not mentioned. We add back the CAE: €19,880."
    },
    "versiones": [
@@ -472,7 +472,7 @@
     "bateria": true
    },
    "precioNota": {
-    "es": "Renault anuncia «desde 24.863 €» financiando con su financiera, con 800 € de CAE y promociones, válido en diciembre de 2026; no menciona el Programa Auto+. Usamos el precio sin promociones de la misma página: 28.305 €.",
+    "es": "Renault anuncia «desde 24.863 €» financiando con su financiera, con 800 € de certificado de ahorro energético (CAE) y promociones, válido en diciembre de 2026; no menciona el Programa Auto+. Usamos el precio sin promociones de la misma página: 28.305 €.",
     "en": "Renault advertises “from €24,863” with its own finance, €800 of energy-saving certificate (CAE) and promotions, valid in December 2026; Programa Auto+ is not mentioned. We use the price without promotions from the same page: €28,305."
    },
    "versiones": [
@@ -517,7 +517,7 @@
     "bateria": true
    },
    "precioNota": {
-    "es": "Renault anuncia «desde 26.673 €» con la misma fórmula que el R5 (financiando, 800 € de CAE y promociones). Usamos el precio sin promociones de la página: 30.305 €.",
+    "es": "Renault anuncia «desde 26.673 €» con la misma fórmula que el R5 (financiando, 800 € de certificado de ahorro energético (CAE) y promociones). Usamos el precio sin promociones de la página: 30.305 €.",
     "en": "Renault advertises “from €26,673” on the same terms as the R5 (finance, €800 of CAE and promotions). We use the price without promotions from the page: €30,305."
    },
    "versiones": [
@@ -562,7 +562,7 @@
     "bateria": true
    },
    "precioNota": {
-    "es": "Citroën anuncia «a partir de 17.250 €» al contado con 900 € de CAE incluidos. La nota no aclara si ya resta el Programa Auto+ (otra nota de la misma web sí lo resta en otra versión). Sumamos el CAE: 18.150 €. Para la ayuda da igual: por debajo de 35.000 € sin IVA, el importe es el mismo.",
+    "es": "Citroën anuncia «a partir de 17.250 €» al contado con 900 € de certificado de ahorro energético (CAE) incluidos. La nota no aclara si ya resta el Programa Auto+ (otra nota de la misma web sí lo resta en otra versión). Sumamos el CAE: 18.150 €. Para la ayuda da igual: por debajo de 35.000 € sin IVA, el importe es el mismo.",
     "en": "Citroën advertises “from €17,250” cash with €900 of CAE included. The note does not say whether Programa Auto+ is already deducted (another note on the same site does for another version). We add back the CAE: €18,150. For the grant it makes no difference: below €35,000 before VAT the amount is the same."
    },
    "versiones": [

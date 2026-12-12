@@ -21,7 +21,7 @@ interface Props {
   modelo?: string; duelo?: [string, string]; categorias?: Modelo['categoria'][]; soloUE?: boolean;
   /** Enlaces a las fichas, por id de modelo (la herramienta no conoce las rutas). */
   fichas?: Record<string, string>;
-  suite?: [string, string];
+  suite?: [string, string, string];
   defaults?: { presupuesto?: number; orden?: M.Orden };
 }
 const EX = P.exemple.valeurs;
@@ -88,17 +88,19 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
       </details>
     </>
   );
-  const fondos = T(`Fondos de 2026 para particulares superados: ${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} millones pedidos para ${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} (panel del Ministerio, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). Las solicitudes nuevas van a lista de espera, sin derecho a cobrar.`, `2026 funds for private buyers exceeded: €${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} million requested for €${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} million (ministry panel, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). New applications go on a waiting list, with no right to payment.`);
+  const fondos = T(`Se acabó el dinero de 2026 para particulares: se han pedido ${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} millones y había ${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} (panel del Ministerio, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). Las solicitudes nuevas van a una lista de espera, sin garantía de cobrar.`, `The 2026 money for private buyers has run out: €${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} million has been requested and there was €${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} million (ministry panel, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). New applications join a waiting list, with no guarantee of payment.`);
+  const Fondos = () => <p data-fondos className="mt-3 rounded-lg border-l-4 border-[#F1BF00] bg-white px-3 py-2 text-sm font-medium text-navy-900">{fondos}</p>;
+  const siguiente = suite ? <EtapeSuivante texte={suite[0]} lien={[suite[1], suite[2]]} /> : null;
   const compradorCampo = <Botones id={`${id}-comprador`} label={T('¿Quién compra?', 'Who is buying?')} value={comprador} onChange={(x) => { t('comprador'); setComprador(x as Comprador); }}
     options={[['particular', T('Particular', 'Private buyer')], ['autonomo', T('Autónomo o microempresa', 'Self-employed or micro-firm')], ['empresa', T('Otra empresa', 'Larger company')]]}
     help={T(`Ayuda máxima de un turismo: ${$(M.maximoM1(comprador))}.`, `Top grant for a car: ${$(M.maximoM1(comprador))}.`)} />;
   const filasAyuda = (r: ReturnType<typeof M.calculoCompra>): Fila[] => [
     [T('Base de la ayuda (sin IVA, tras descuentos)', 'Grant basis (before VAT, after discounts)'), $(r.base)],
     [T('Eléctrico', 'Electric'), $(r.e1)],
-    [T('Económico (precio)', 'Affordable (price)'), $(r.e2)],
+    [r.base <= P.autoplus.criterios.limiteBajo ? T(`Precio hasta ${$(P.autoplus.criterios.limiteBajo)} sin IVA`, `Price up to ${$(P.autoplus.criterios.limiteBajo)} before VAT`) : T(`Precio entre ${$(P.autoplus.criterios.limiteBajo)} y ${$(P.autoplus.criterios.limiteAlto)} sin IVA`, `Price between ${$(P.autoplus.criterios.limiteBajo)} and ${$(P.autoplus.criterios.limiteAlto)} before VAT`), $(r.e2)],
     [T('Montado en la UE', 'Assembled in the EU'), $(r.e3montaje)],
     [T('Batería europea', 'European battery'), $(r.e3bateria)],
-    [T('Ayuda (tope de la categoría)', 'Grant (category cap)'), $(r.ayuda), true],
+    [T('Ayuda (como mucho la máxima de un turismo)', 'Grant (never more than the cap for a car)'), $(r.ayuda), true],
   ];
 
   let form: ReactNode; let result: ReactNode; let suppose = '';
@@ -109,13 +111,13 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     const tipoEf: Tipo = m ? m.tipo : tipo;
     const mUE = m ? !!m.listaBlanca?.montaje : montaje === 'si';
     const bUE = m ? !!m.listaBlanca?.bateria : bateria === 'si';
-    const r = M.calculoCompra({ precioConIva: precio, descuentoSinIva: descuento, tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador, plazas: m?.plazas });
+    const r = M.calculoCompra({ precioConIva: precio, descuentoSinIva: M.sinIva(descuento), tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador, plazas: m?.plazas });
     const nom = m ? `${M.nombre(m)}${v && m.versiones.length > 1 ? ` ${v.nombre}` : ''}` : T('tu coche', 'your car');
     const campos: ReactNode[] = [];
     if (modo === 'ayuda') campos.push(<SelectField key="car" id={`${id}-car`} label={T('Coche', 'Car')} value={car} onChange={elegirCoche} options={opcionesModelo(true)} help={m ? T(`Precio leído en la web de ${m.marca} el ${M.fecha(m.leido, lang)}.`, `Price read on ${m.marca}’s Spanish site on ${M.fecha(m.leido, lang)}.`) : T('Escribe abajo el precio del presupuesto.', 'Type the price on your quote below.')} />);
     if (m && m.versiones.length > 1) campos.push(<SelectField key="ver" id={`${id}-ver`} label={T('Versión', 'Version')} value={String(ver)} onChange={(x) => { t('ver'); setVer(Number(x)); setPrecio(m.versiones[Number(x)].precio ?? 0); }} options={m.versiones.map((x, i) => ({ value: String(i), label: x.precio == null ? x.nombre : `${x.nombre} · ${$(x.precio)}` }))} help={T('Precio sin ayudas, con IVA.', 'Price before grants, VAT included.')} />);
     campos.push(N('precio', T('Precio con IVA, sin ayudas', 'Price with VAT, before grants'), precio, setPrecio, '€', 500000, T('El precio de la marca con su promoción, antes de restar el Programa Auto+.', 'The brand’s price with its promotion, before taking off the grant.')));
-    campos.push(N('descuento', T('Descuento extra del concesionario, sin IVA', 'Extra dealer discount, before VAT'), descuento, setDescuento, '€', 100000, T('Déjalo en 0 si el precio ya incluye la promoción de la marca.', 'Leave 0 if the price already includes the brand’s promotion.')));
+    campos.push(N('descuento', T('Rebaja extra del concesionario, con IVA', 'Extra dealer discount, VAT included'), descuento, setDescuento, '€', 100000, T('Solo la rebaja que te hace el vendedor además del precio de la marca, tal como te la dice. Si no hay, 0.', 'Only the discount the dealer gives on top of the brand price, as they quote it. If none, 0.')));
     campos.push(compradorCampo);
     if (!m) campos.push(
       <Botones key="tipo" id={`${id}-tipo`} label={T('Tipo de coche', 'Type of car')} value={tipo} onChange={(x) => { t('tipo'); setTipo(x as Tipo); }} options={[['BEV', T('100 % eléctrico', 'Fully electric')], ['PHEV', T('Híbrido enchufable o autonomía extendida', 'Plug-in hybrid or range extender')]]} />,
@@ -130,12 +132,12 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
       <Head label={T(`Programa Auto+ · ${nom}`, `Programa Auto+ · ${nom}`)} value={T('Escribe el precio', 'Type the price')} sub={m && !M.conPrecio(m) ? T(`${m.marca} no publica el precio fuera de su configurador: escríbelo para ver la ayuda.`, `${m.marca} only shows the price in its configurator: type it to see the grant.`) : T('Sin precio no hay nada que calcular.', 'Without a price there is nothing to work out.')} />
       <Note>{privacidad}</Note>
       <Rows rows={[[T(`Hasta ${$(P.autoplus.criterios.limiteBajo * (1 + P.autoplus.iva))} con IVA`, `Up to ${$(P.autoplus.criterios.limiteBajo * (1 + P.autoplus.iva))} with VAT`), $(M.ayudaAutoPlus({ precioSinImpuestos: P.autoplus.criterios.limiteBajo, tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador }).ayuda)], [T(`Hasta ${$(P.autoplus.criterios.limiteAlto * (1 + P.autoplus.iva))} con IVA`, `Up to ${$(P.autoplus.criterios.limiteAlto * (1 + P.autoplus.iva))} with VAT`), $(M.ayudaAutoPlus({ precioSinImpuestos: P.autoplus.criterios.limiteAlto, tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador }).ayuda)]]} />
-      <Note>{fondos}</Note>
+      <Fondos />
     </> : r.elegible ? <>
-      <Head label={T(`Programa Auto+ · ${nom}`, `Programa Auto+ · ${nom}`)} value={$(r.ayuda)} sub={T(`${M.pct(r.pct, lang)} de ${$(r.maximo)}. Pagarías ${$(r.factura)} en el concesionario; la ayuda llega después por transferencia, si hay fondos.`, `${M.pct(r.pct, lang)} of ${$(r.maximo)}. You would pay ${$(r.factura)} at the dealer; the grant comes later by bank transfer, if funds remain.`)} />
-      <Rows rows={[[T('Coste tras la ayuda', 'Cost after the grant'), $(r.neto), true], ...(m ? [[T('Lista Blanca (2 dic. 2026)', 'White list (2 Dec 2026)'), ue] as Fila] : [])]} />
-      <Note>{fondos}</Note>
-      {suite && <EtapeSuivante texte={T('Compara con otros modelos:', 'Compare with other models:')} lien={suite} />}
+      <Head label={T(`Hoy pagarías en el concesionario · ${nom}`, `You would pay the dealer today · ${nom}`)} value={$(r.factura)} sub={T(`Ayuda del Plan Auto+ que te correspondería: ${$(r.ayuda)} (${r.pct >= 1 ? 'la máxima' : `el ${M.pct(r.pct, lang)} de la máxima, ${$(r.maximo)}`}). Llegaría después por transferencia, solo si hay fondos.`, `Plan Auto+ grant you would be due: ${$(r.ayuda)} (${r.pct >= 1 ? 'the maximum' : `${M.pct(r.pct, lang)} of the maximum, ${$(r.maximo)}`}). It would come later by bank transfer, only if funds remain.`)} />
+      <Fondos />
+      <Rows rows={[[T('Coste si llegas a cobrar la ayuda', 'Cost if the grant is paid'), $(r.neto), true], ...(descuento > 0 ? [[T('Tu rebaja de', 'Your discount of'), T(`${$(descuento)} con IVA (${$(M.sinIva(descuento))} sin IVA)`, `${$(descuento)} with VAT (${$(M.sinIva(descuento))} before VAT)`)] as Fila] : []), ...(m ? [[T('Lista Blanca (fabricado en la UE), 2 dic. 2026', 'White list (made in the EU), 2 Dec 2026'), ue] as Fila] : [])]} />
+      {siguiente}
       {detalles(filasAyuda(r))}
     </> : <>
       <Head label={T(`Programa Auto+ · ${nom}`, `Programa Auto+ · ${nom}`)} value={T('Sin ayuda', 'No grant')} sub={T(`Sin IVA y tras descuentos el precio queda en ${$(r.base)}: por encima de ${$(P.autoplus.criterios.limiteAlto)} un turismo no tiene ayuda.`, `Before VAT and after discounts the price is ${$(r.base)}: above ${$(P.autoplus.criterios.limiteAlto)} a car gets no grant.`)} />
@@ -145,22 +147,24 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
   } else if (modo === 'lista') {
     const filas = M.lista({ orden, categoria: categorias, presupuesto, minKm }).filter((x) => !soloUE || x.m.listaBlanca);
     form = G(
-      N('presupuesto', T('Presupuesto máximo, con IVA', 'Maximum budget, VAT included'), presupuesto, setPresupuesto, '€', 500000, T('Precio de marca antes de la ayuda.', 'Brand price before the grant.')),
-      N('minkm', T('Autonomía WLTP mínima', 'Minimum WLTP range'), minKm, setMinKm, 'km', 2000, T('0 para ver todos.', '0 to see them all.')),
-      <SelectField key="orden" id={`${id}-orden`} label={T('Ordenar por', 'Sort by')} value={orden} onChange={(x) => { t('orden'); setOrden(x as M.Orden); }} options={[{ value: 'precio', label: T('Precio de marca', 'Brand price') }, { value: 'neto', label: T('Coste tras la ayuda', 'Cost after the grant') }, { value: 'autonomia', label: T('Autonomía WLTP', 'WLTP range') }, { value: 'eurkm', label: T('Euros por km de autonomía', 'Euros per km of range') }]} />,
+      N('presupuesto', T('Presupuesto máximo, con IVA', 'Maximum budget, VAT included'), presupuesto, setPresupuesto, '€', 500000, T('Lo que pagas en el concesionario, sin contar la ayuda.', 'What you pay the dealer, not counting the grant.')),
+      N('minkm', T('Autonomía oficial (WLTP) mínima', 'Minimum official range (WLTP)'), minKm, setMinKm, 'km', 2000, T('0 para ver todos.', '0 to see them all.')),
+      <SelectField key="orden" id={`${id}-orden`} label={T('Ordenar por', 'Sort by')} value={orden} onChange={(x) => { t('orden'); setOrden(x as M.Orden); }} options={[{ value: 'precio', label: T('Lo que pagas hoy', 'What you pay today') }, { value: 'neto', label: T('Coste si cobras la ayuda', 'Cost if the grant is paid') }, { value: 'autonomia', label: T('Autonomía oficial (WLTP)', 'Official range (WLTP)') }, { value: 'eurkm', label: T('Euros por km de autonomía', 'Euros per km of range') }]} />,
     );
     champs.push({}, {}, { options: [] });
     suppose = T(`Ejemplo: presupuesto de ${$(defaults.presupuesto ?? EX.presupuesto)}, compra de un particular`, `Example: budget of ${$(defaults.presupuesto ?? EX.presupuesto)}, private buyer`);
     const primero = filas[0];
     result = filas.length ? <>
-      <Head label={T(`${filas.length === 1 ? 'Un modelo' : `${filas.length} modelos`} dentro del presupuesto`, `${filas.length === 1 ? 'One model' : `${filas.length} models`} within budget`)} value={M.nombre(primero.m)} rappel={M.nombre(primero.m)} sub={T(`${$(primero.v.precio)} de marca, ${M.km(primero.autonomia, lang)} WLTP, ayuda estimada ${$(primero.ayuda)}.`, `${$(primero.v.precio)} brand price, ${M.km(primero.autonomia, lang)} WLTP, estimated grant ${$(primero.ayuda)}.`)} />
+      <Head label={T(`${filas.length === 1 ? 'Un modelo' : `${filas.length} modelos`} dentro del presupuesto`, `${filas.length === 1 ? 'One model' : `${filas.length} models`} within budget`)} value={M.nombre(primero.m)} rappel={M.nombre(primero.m)} sub={T(`Hoy pagarías ${$(primero.v.precio)}; ${M.km(primero.autonomia, lang)} de autonomía oficial. Si llegas a cobrar el Plan Auto+ (${$(primero.ayuda)}), te quedaría en ${$(primero.neto)}.`, `You would pay ${$(primero.v.precio)} today; ${M.km(primero.autonomia, lang)} official range. If the Plan Auto+ grant (${$(primero.ayuda)}) is paid, it would come to ${$(primero.neto)}.`)} />
+      <Fondos />
       <ol className="mt-4 space-y-2 text-sm">{filas.slice(0, 8).map((x) => (
         <li key={x.m.id} className="flex items-baseline justify-between gap-3 border-b border-navy-200 pb-2">
-          <span>{fichas[x.m.id] ? <a href={fichas[x.m.id]} className="font-semibold text-accent-700 underline">{M.nombre(x.m)}</a> : <span className="font-semibold">{M.nombre(x.m)}</span>}<span className="block text-navy-700">{M.km(x.autonomia, lang)} · {T('ayuda', 'grant')} {$(x.ayuda)}</span></span>
-          <span className="tabular-nums shrink-0 text-right font-semibold">{$(orden === 'neto' ? x.neto : x.v.precio)}</span>
+          <span>{fichas[x.m.id] ? <a href={fichas[x.m.id]} className="font-semibold text-accent-700 underline">{M.nombre(x.m)}</a> : <span className="font-semibold">{M.nombre(x.m)}</span>}<span className="block text-navy-700">{M.km(x.autonomia, lang)} · {T('con ayuda', 'with grant')} {$(x.neto)}</span></span>
+          <span className="tabular-nums shrink-0 text-right font-semibold">{$(orden === 'neto' ? x.neto : x.v.precio)}<span className="block text-xs font-normal text-navy-700">{orden === 'neto' ? T('si cobras la ayuda', 'if grant paid') : T('hoy', 'today')}</span></span>
         </li>))}</ol>
-      <Note>{fondos}</Note>
-      {detalles([[T('Precio', 'Price'), T('el más barato que anuncia la marca, con IVA, sin ayudas', 'the cheapest the brand advertises, VAT included, before grants')], [T('Ayuda', 'Grant'), T('particular, fórmula del Real Decreto 609/2026', 'private buyer, Royal Decree 609/2026 formula')]])}
+      {(() => { const fuera = M.lista({ orden: 'precio', categoria: categorias }).filter((x) => x.v.precio > presupuesto && (!soloUE || x.m.listaBlanca))[0]; return fuera ? <Note>{T(`Justo por encima de tu presupuesto: ${M.nombre(fuera.m)}, ${$(fuera.v.precio)}.`, `Just above your budget: ${M.nombre(fuera.m)}, ${$(fuera.v.precio)}.`)}</Note> : null; })()}
+      {siguiente}
+      {detalles([[T(`${M.nombre(primero.m)}: precio hoy`, `${M.nombre(primero.m)}: price today`), $(primero.v.precio)], [T('Ayuda que le correspondería', 'Grant it would get'), $(primero.ayuda)], [T('Coste si se cobra', 'Cost if paid'), $(primero.neto)], [T('Precio', 'Price'), T('el más barato que anuncia la marca, con IVA, sin ayudas', 'the cheapest the brand advertises, VAT included, before grants')]])}
     </> : <>
       <Head label={T('Modelos dentro del presupuesto', 'Models within budget')} value={T('Ninguno', 'None')} sub={T('Sube el presupuesto o baja la autonomía mínima.', 'Raise the budget or lower the minimum range.')} />
       {detalles([[T('Presupuesto', 'Budget'), $(presupuesto)], [T('Autonomía mínima', 'Minimum range'), M.km(minKm, lang)]])}
@@ -179,13 +183,16 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     suppose = T(`Ejemplo: ${M.nombre(ma)} frente a ${M.nombre(mb)}, versiones de entrada, particular`, `Example: ${M.nombre(ma)} against ${M.nombre(mb)}, entry versions, private buyer`);
     const dif = ra.neto - rb.neto;
     const barato = dif <= 0 ? ma : mb;
+    const difHoy = (va.precio ?? 0) - (vb.precio ?? 0);
+    const baratoHoy = difHoy <= 0 ? ma : mb;
     const dato = (x: number | null, f: (n: number) => string) => (x == null ? T('no publicado', 'not published') : f(x));
     result = <>
-      <Head label={T('Más barato tras la ayuda', 'Cheaper after the grant')} value={a === b ? T('El mismo coche', 'The same car') : M.nombre(barato)} rappel={M.nombre(barato)} sub={a === b ? T('Elige dos modelos distintos.', 'Pick two different models.') : T(`${$(Math.abs(dif))} menos que el otro, con las versiones de entrada.`, `${$(Math.abs(dif))} less than the other, entry versions.`)} />
+      <Head label={T('Más barato hoy, en el concesionario', 'Cheaper today, at the dealer')} value={a === b ? T('El mismo coche', 'The same car') : M.nombre(baratoHoy)} rappel={M.nombre(baratoHoy)} sub={a === b ? T('Elige dos modelos distintos.', 'Pick two different models.') : T(`${$(Math.abs(difHoy))} menos que el otro, con las versiones de entrada. Si se cobra el Plan Auto+, el más barato sería ${M.nombre(barato)}.`, `${$(Math.abs(difHoy))} less than the other, entry versions. If Plan Auto+ is paid, the cheaper would be ${M.nombre(barato)}.`)} />
       <div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr><th scope="col" className="py-1 text-left text-navy-700"></th><th scope="col" className="py-1 text-right">{M.nombre(ma)}</th><th scope="col" className="py-1 text-right">{M.nombre(mb)}</th></tr></thead><tbody className="divide-y divide-navy-200">
-        {([[T('Precio de marca', 'Brand price'), $(va.precio ?? 0), $(vb.precio ?? 0)], [T('Ayuda estimada', 'Estimated grant'), $(ra.ayuda), $(rb.ayuda)], [T('Coste tras la ayuda', 'Cost after grant'), $(ra.neto), $(rb.neto)], [T('Autonomía WLTP', 'WLTP range'), M.km(va.wltp, lang), M.km(vb.wltp, lang)], [T('Batería', 'Battery'), dato(va.bateria, (n) => `${M.num(n, lang, 1)} kWh`), dato(vb.bateria, (n) => `${M.num(n, lang, 1)} kWh`)], [T('Carga rápida máx.', 'Max fast charging'), dato(va.dc, (n) => `${M.num(n, lang)} kW`), dato(vb.dc, (n) => `${M.num(n, lang)} kW`)]] as string[][]).map(([l, x, y]) => <tr key={l}><td className="py-1.5 pr-2 text-navy-700">{l}</td><td className="tabular-nums py-1.5 text-right">{x}</td><td className="tabular-nums py-1.5 text-right">{y}</td></tr>)}
+        {([[T('Pagas hoy', 'You pay today'), $(va.precio ?? 0), $(vb.precio ?? 0)], [T('Ayuda que le correspondería', 'Grant it would get'), $(ra.ayuda), $(rb.ayuda)], [T('Coste si se cobra', 'Cost if paid'), $(ra.neto), $(rb.neto)], [T('Autonomía oficial (WLTP)', 'Official range (WLTP)'), M.km(va.wltp, lang), M.km(vb.wltp, lang)], [T('Batería', 'Battery'), dato(va.bateria, (n) => `${M.num(n, lang, 1)} kWh`), dato(vb.bateria, (n) => `${M.num(n, lang, 1)} kWh`)], [T('Carga rápida máx.', 'Max fast charging'), dato(va.dc, (n) => `${M.num(n, lang)} kW`), dato(vb.dc, (n) => `${M.num(n, lang)} kW`)]] as string[][]).map(([l, x, y]) => <tr key={l}><td className="py-1.5 pr-2 text-navy-700">{l}</td><td className="tabular-nums py-1.5 text-right">{x}</td><td className="tabular-nums py-1.5 text-right">{y}</td></tr>)}
       </tbody></table></div>
-      <Note>{fondos}</Note>
+      <Fondos />
+      {siguiente}
       {detalles([[T('Versiones comparadas', 'Versions compared'), `${va.nombre} / ${vb.nombre}`]])}
     </>;
   } else if (modo === 'autonomia') {
@@ -207,19 +214,21 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     const minFecha = P.autoplus.convocatoria2026.otrosDesde;
     const okMeses = matric <= P.autoplus.otrosMesesMax;
     const okConc = concesionario === 'si';
-    const r = m ? M.ayudaVersion(m, M.entrada(m), 'particular') : null;
+    const r = m ? M.calculoCompra({ precioConIva: precio, descuentoSinIva: 0, tipo: m.tipo, montajeUE: !!m.listaBlanca?.montaje, bateriaUE: !!m.listaBlanca?.bateria, comprador: 'particular', plazas: m.plazas }) : null;
     const ok = okMeses && okConc;
     form = G(
       <SelectField key="car" id={`${id}-car`} label={T('Modelo', 'Model')} value={car === OTRO ? EX.modelo : car} onChange={elegirCoche} options={opcionesModelo(false)} />,
-      N('meses', T('Meses entre la 1.ª matriculación y la factura', 'Months from first registration to invoice'), matric, setMatric, T('meses', 'months'), 600, T(`Primera matriculación en España desde el ${M.fecha(minFecha, lang)}.`, `First registered in Spain on or after ${M.fecha(minFecha, lang)}.`)),
+      N('meses', T('Meses entre la 1.ª matriculación y la factura', 'Months from first registration to invoice'), matric, setMatric, T('meses', 'months'), 600, T(`Cuenta hasta el día en que firmarás la factura, no hasta hoy. Primera matriculación en España desde el ${M.fecha(minFecha, lang)}.`, `Count to the day you will sign the invoice, not to today. First registered in Spain on or after ${M.fecha(minFecha, lang)}.`)),
+      N('precio', T('Precio que te pide el concesionario, con IVA', 'Price the dealer asks, VAT included'), precio, setPrecio, '€', 500000, T('Empieza con el precio de nuevo: cámbialo por el de tu presupuesto.', 'Starts at the new-car price: replace it with your quote.')),
       <Botones key="conc" id={`${id}-conc`} label={T('¿Lo vende un concesionario de la marca?', 'Sold by a dealer of the brand?')} value={concesionario} onChange={(x) => { t('conc'); setConcesionario(x); }} options={[['si', T('Sí', 'Yes')], ['no', T('No, un particular u otro', 'No, a private seller or other')]]} />,
     );
-    champs.push({ options: [] }, {}, { options: [] });
+    champs.push({ options: [] }, {}, {}, { options: [] });
     suppose = T(`Ejemplo: ${M.nombre(M.modelo(EX.modelo))} matriculado hace ${EX.mesesMatriculacion} meses, comprado en concesionario`, `Example: ${M.nombre(M.modelo(EX.modelo))} first registered ${EX.mesesMatriculacion} months ago, bought from a dealer`);
     result = <>
-      <Head label={T('¿Entra en el Programa Auto+?', 'Does it qualify for Programa Auto+?')} verdict reponse={ok ? T('Sí, como «otro vehículo»', 'Yes, as an “other vehicle”') : T('No', 'No')} ton={ok ? 'favorable' : 'defavorable'} value={ok && r ? $(r.ayuda) : '0 €'} sub={ok ? T('Con el precio de nuevo como referencia; la base real es el precio de tu factura, sin IVA.', 'Using the new-car price as a reference; the real basis is your invoice price before VAT.') : !okConc ? T('Solo cuenta la compra en un concesionario o punto de venta del grupo fabricante o importador.', 'Only a purchase from a dealer or outlet of the maker or importer counts.') : T(`Más de ${P.autoplus.otrosMesesMax} meses entre la primera matriculación y la factura.`, `More than ${P.autoplus.otrosMesesMax} months between first registration and invoice.`)} />
-      <Note>{fondos}</Note>
-      {detalles([[T('Plazo máximo', 'Maximum gap'), T(`${P.autoplus.otrosMesesMax} meses`, `${P.autoplus.otrosMesesMax} months`)], [T('Descuento de 1000 € del concesionario', '€1,000 dealer discount'), T('solo se exige en vehículos nuevos', 'only required on new vehicles')]])}
+      <Head label={T('¿Cumple las condiciones del Programa Auto+?', 'Does it meet the Programa Auto+ conditions?')} verdict reponse={ok ? T('Sí, como seminuevo de concesionario', 'Yes, as a nearly-new car from a dealer') : T('No', 'No')} ton={ok ? 'attention' : 'defavorable'} value={ok && r ? T(`ayuda que te correspondería ${$(r.ayuda)}`, `grant you would be due ${$(r.ayuda)}`) : '0 €'} sub={ok ? T('Cuenta como «otro vehículo» del Real Decreto: km 0, demostración o flota vendidos por la red oficial. Pero el dinero de 2026 se ha acabado: hoy solo puedes entrar en la lista de espera.', 'It counts as an “other vehicle” under the decree: pre-registered, demonstrator or fleet cars sold by the official network. But the 2026 money has run out: today you can only join the waiting list.') : !okConc ? T('Solo cuenta la compra en un concesionario o punto de venta del grupo fabricante o importador.', 'Only a purchase from a dealer or outlet of the maker or importer counts.') : T(`Más de ${P.autoplus.otrosMesesMax} meses entre la primera matriculación y la factura.`, `More than ${P.autoplus.otrosMesesMax} months between first registration and invoice.`)} />
+      <Fondos />
+      {siguiente}
+      {detalles([[T('Plazo máximo', 'Maximum gap'), T(`${P.autoplus.otrosMesesMax} meses`, `${P.autoplus.otrosMesesMax} months`)], [T('Rebaja obligatoria de 1000 €', 'Mandatory €1,000 discount'), T('en un coche nuevo el concesionario debe hacerla; en un seminuevo, no', 'a dealer must give it on a new car; not on a nearly-new one')]])}
     </>;
   }
 

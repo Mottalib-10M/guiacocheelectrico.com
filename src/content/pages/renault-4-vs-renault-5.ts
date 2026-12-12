@@ -21,7 +21,7 @@ export default defineGuide({
   sources: ['renault_5', 'renault_4', 'boe_rd609', 'lista_blanca'],
   related: ['renault-5', 'renault-4', 'coches-electricos-europeos', 'suv-electricos'],
   es: {
-    slug: 'renault-4-vs-renault-5', nav: 'Renault 4 o 5', card: 'Misma batería, dos carrocerías: qué cambia y qué no.',
+    slug: 'renault-4-vs-renault-5', nav: 'Comparar Renault 4 y 5', card: 'Misma batería, dos carrocerías: qué cambia y qué no.',
     title: 'Renault 4 vs Renault 5 eléctrico: precio, maletero, ayuda',
     description: 'Renault 4 vs Renault 5 eléctrico en España: misma batería de 40 kWh, dos carrocerías. Precio sin promociones, maletero, autonomía WLTP, carga y Plan Auto+.',
     h1: 'Renault 4 o Renault 5 eléctrico: qué te llevas por la diferencia',
@@ -42,7 +42,7 @@ ${tabla(h)}
 <p>Para ciudad y trayectos cortos, el ${h.a('renault-5', 'Renault 5')}. Para una familia con carrito, perro o maletas, el ${h.a('renault-4', 'Renault 4')}. Si vas a viajar a menudo, cualquiera de los dos con la batería de 52 kWh: con la de 40 kWh las paradas serán más frecuentes.</p>`,
   },
   en: {
-    slug: 'renault-4-vs-renault-5', nav: 'Renault 4 or 5', card: 'Same battery, two bodies: what changes and what does not.',
+    slug: 'renault-4-vs-renault-5', nav: 'Compare Renault 4 and 5', card: 'Same battery, two bodies: what changes and what does not.',
     title: 'Renault 4 vs Renault 5 electric: price, boot and grant',
     description: 'Renault 4 vs Renault 5 electric in Spain: the same 40 kWh battery in two bodies. Price without promotions, boot, WLTP range, charging and the Plan Auto+ grant.',
     h1: 'Renault 4 or Renault 5 electric: what the extra money buys',

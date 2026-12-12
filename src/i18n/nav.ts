@@ -13,7 +13,7 @@ const GROUP_LABEL: Record<Group, L2> = { elegir: { es: 'Elegir', en: 'Choose' },
 const GROUP_SUB: Record<Group, L2> = {
   elegir: { es: 'Baratos, pequeños, SUV, autonomía, precios, segunda mano', en: 'Cheap, small, SUVs, range, prices, used' },
   modelos: { es: 'Un modelo por ficha: precio, batería, carga y ayuda', en: 'One model per page: price, battery, charging, grant' },
-  ayudas: { es: 'Programa Auto+, Lista Blanca y comparativas', en: 'Programa Auto+, white list and head-to-heads' },
+  ayudas: { es: 'Programa Auto+, coches fabricados en Europa y comparativas de dos modelos', en: 'Programa Auto+, cars made in Europe and two-model comparisons' },
 };
 const GROUP_LONG: Record<Group, L2> = { elegir: { es: 'Elegir un coche eléctrico', en: 'Choosing an electric car' }, modelos: { es: 'Fichas de modelos', en: 'Model pages' }, ayudas: { es: 'Ayudas y comparativas', en: 'Grants and comparisons' } };
 export const label = (id: string, lang: Locale) => CORE[id]?.[lang] ?? pageById(id)?.[lang].nav ?? id;

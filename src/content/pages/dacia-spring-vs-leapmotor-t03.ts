@@ -22,7 +22,7 @@ export default defineGuide({
   sources: ['dacia_spring', 'leapmotor_t03', 'boe_rd609', 'lista_blanca'],
   related: ['dacia-spring', 'leapmotor-t03', 'coches-electricos-baratos', 'coches-electricos-pequenos'],
   es: {
-    slug: 'dacia-spring-vs-leapmotor-t03', nav: 'Spring o T03', card: 'Dos de los urbanos más buscados, cara a cara.',
+    slug: 'dacia-spring-vs-leapmotor-t03', nav: 'Comparar Spring y T03', card: 'Dos de los urbanos más buscados, cara a cara.',
     title: 'Dacia Spring vs Leapmotor T03: precio, autonomía y ayuda',
     description: 'Dacia Spring vs Leapmotor T03 en España: precio sin ayudas de cada marca, batería, autonomía WLTP, carga rápida, maletero y la ayuda del Plan Auto+ de los dos.',
     h1: 'Dacia Spring o Leapmotor T03: cuál sale mejor en España',
@@ -43,7 +43,7 @@ ${tabla(h)}
 <p>El Spring tiene cuatro plazas homologadas; Leapmotor no indica las plazas del T03 en su web española. Las dos marcas presentan precios que ya cuentan con una ayuda en lista de espera: pide en los dos casos el presupuesto con la ayuda separada.</p>`,
   },
   en: {
-    slug: 'dacia-spring-vs-leapmotor-t03', nav: 'Spring or T03', card: 'Two of the most searched city cars, head to head.',
+    slug: 'dacia-spring-vs-leapmotor-t03', nav: 'Compare Spring and T03', card: 'Two of the most searched city cars, head to head.',
     title: 'Dacia Spring vs Leapmotor T03: price, range and grant',
     description: 'Dacia Spring vs Leapmotor T03 in Spain: the price before grants each brand gives, battery, WLTP range, fast charging, boot and the Plan Auto+ grant for each.',
     h1: 'Dacia Spring or Leapmotor T03: which comes out ahead in Spain',

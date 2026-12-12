@@ -94,7 +94,7 @@ ${bloqueCarga(m, h)}
     };
   };
   const rel = MODELOS.filter((x) => x.id !== m.id && x.categoria === m.categoria).slice(0, 2).map((x) => x.id);
-  return { id: m.id, group: 'modelos', order: 10 + orden, modo: 'ficha', modelo: m.id, sources: [m.fuente, 'boe_rd609', 'lista_blanca'], related: ['plan-auto-plus', ...rel, 'precio-coche-electrico'], es: texto('es'), en: texto('en') };
+  return { id: m.id, group: 'modelos', order: 10 + orden, modo: 'ficha', modelo: m.id, sources: [m.fuente, 'boe_rd609', 'lista_blanca'], related: ['precio-coche-electrico', 'plan-auto-plus', ...rel], es: texto('es'), en: texto('en') };
 }
 
 export const FICHAS: PageDef[] = MODELOS.map((m, i) => ficha(m, i));
