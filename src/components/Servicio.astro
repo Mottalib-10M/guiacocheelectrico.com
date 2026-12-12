@@ -1,0 +1,15 @@
+---
+/** Páginas de servicio (quiénes somos, contacto, política editorial, método) : un bandeau con el H1 y la prosa. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { breadcrumbSchema } from '../lib/seo';
+import { t } from '../i18n/ui';
+interface Props { id: string; lang: Locale; title: string; description: string; h1: string; jsonLd?: string[]; noindex?: boolean }
+const { id, lang, title, description, h1, jsonLd = [], noindex = false } = Astro.props;
+const ui = t(lang);
+---
+<PageLayout title={title} description={description} lang={lang} noindex={noindex} jsonLd={[...jsonLd, breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: label(id, lang), path: route(id, lang) }])]} breadcrumbs={[{ label: label(id, lang) }]}>
+  <Fragment slot="bandeau"><h1 class="mt-3 text-3xl font-bold text-white md:text-4xl">{h1}</h1></Fragment>
+  <div class="prose prose-slate max-w-none"><slot /></div>
+</PageLayout>

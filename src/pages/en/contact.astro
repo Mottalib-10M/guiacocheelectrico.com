@@ -1,0 +1,14 @@
+---
+import Servicio from '../../components/Servicio.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'en';
+---
+<Servicio id="contact" lang={lang} noindex title="Contact Guía Coche Eléctrico: prices, models and corrections" description="How to write to Guía Coche Eléctrico to report a changed price, ask for a model or correct a figure, and what we cannot do for you: file your Plan Auto+ application." h1="Contact" jsonLd={[contactPageSchema({ name: 'Contact', description: 'Contact Guía Coche Eléctrico', path: route('contact', lang), lang })]}>
+  <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We mainly answer three things: a price the brand has changed, a model missing from the guide and a figure that does not match its source. If you can, include the link to the official page where you saw it.</p>
+  <h2>What we cannot do</h2>
+  <p>We do not file Plan Auto+ applications, we do not know where your application stands on the waiting list and we cannot intervene with the Ministry of Industry and Tourism. The ministry’s aid portal and its help channels are there for that. Nor do we recommend dealers or negotiate prices.</p>
+  <h2>Embedding the calculator</h2>
+  <p>If you run a blog, a forum or a mobility website, you can put the calculator on your page with the code on the <a href={route('widget', lang)}>widget page</a>.</p>
+</Servicio>

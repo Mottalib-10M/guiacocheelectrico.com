@@ -1,21 +1,736 @@
 {
-  "_lisezmoi": "Tous les paramètres légaux du site vivent ici — jamais en dur dans le code (RECETTE-SITE.md §4). Renommer en params-<année>.json à chaque millésime. Chaque valeur doit être relue sur la source officielle citée avant d'être écrite, et retrieved_at mis à jour ce jour-là. Chaque source porte \"published\" (date de publication de la page ou du texte, omise si la source n'en affiche pas : le site écrit alors « sans date ») ; \"retrieved\" la date de lecture si elle diffère de retrieved_at (MASTERFACTORY §17.9). Le gabarit part avec \"sources\": {} (aucune fausse adresse : les URL fictives exemple.gouv.xx étaient signalées par check-sources, 2026-11-25) ; ajouter une entrée par source sur le modèle de _modele_source, adresse https réelle de la page officielle.",
-  "year": 2026,
-  "retrieved_at": "AAAA-MM-JJ",
-  "valid_from": "2026-01-01",
-  "valid_to": "2026-12-31",
-  "sources": {},
-  "_modele_source": {
-    "url": "<adresse https exacte de la page officielle>",
-    "label": {
-      "fr": "Administration — intitulé exact de la page ou du texte",
-      "en": "Authority — exact title of the page or legal text"
-    },
-    "published": "AAAA-MM-JJ"
+ "_lisezmoi": "Tous les paramètres du site (MASTERFACTORY §4). Chaque valeur relue sur sa source ; retrieved_at = date de lecture. Prix des modèles : web espagnole de la marque, avec la note littérale de ce que le prix inclut ou déduit.",
+ "year": 2026,
+ "retrieved_at": "2026-12-12",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "sources": {
+  "boe_rd609": {
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16010",
+   "label": {
+    "es": "BOE — Real Decreto 609/2026, de 22 de julio, ayudas a la compra de vehículos eléctricos y electrificados (Programa Auto+)",
+    "en": "Spanish official gazette (BOE) — Royal Decree 609/2026 of 22 July, Programa Auto+ grants for electric and electrified vehicles"
+   },
+   "published": "2026-07-23"
   },
-  "exemple": {
-    "_regle": "Un seul personnage d'exemple pour tout le site (2026-11-26, MASTERFACTORY §9.3) : chaque outil et chaque mini-simulateur part de ces valeurs (def: P.exemple.valeurs.<champ>), sur toutes les pages. Seule la valeur du seuil propre à la page change, et la mention d'exemple le dit. `description` : ce que suppose l'exemple, une phrase par langue (« Example for a single person earning £32,000 »).",
-    "description": {},
-    "valeurs": {}
+  "boe_conv_l1": {
+   "url": "https://www.boe.es/boe/dias/2026/08/04/pdfs/BOE-B-2026-26062.pdf",
+   "label": {
+    "es": "BOE — Extracto de la convocatoria 2026 de la Línea 1 del Programa Auto+ (particulares)",
+    "en": "BOE — Summary of the 2026 call for Line 1 of Programa Auto+ (private buyers)"
+   },
+   "published": "2026-08-04"
+  },
+  "boe_conv_l2": {
+   "url": "https://www.boe.es/boe/dias/2026/09/24/pdfs/BOE-B-2026-30841.pdf",
+   "label": {
+    "es": "BOE — Extracto de la convocatoria 2026 de la Línea 2 del Programa Auto+ (autónomos y empresas)",
+    "en": "BOE — Summary of the 2026 call for Line 2 of Programa Auto+ (self-employed and companies)"
+   },
+   "published": "2026-09-24"
+  },
+  "mintur_auto": {
+   "url": "https://www.mintur.gob.es/es-es/programa-auto/paginas/default.aspx",
+   "label": {
+    "es": "Ministerio de Industria y Turismo — Programa Auto+",
+    "en": "Ministry of Industry and Tourism — Programa Auto+"
+   }
+  },
+  "mintur_qa": {
+   "url": "https://www.mintur.gob.es/es-es/programa-auto/Documents/QA-PLAN-AUTO_def.pdf",
+   "label": {
+    "es": "Ministerio de Industria y Turismo — Preguntas y respuestas del Programa Auto+",
+    "en": "Ministry of Industry and Tourism — Programa Auto+ questions and answers"
+   }
+  },
+  "lista_blanca": {
+   "url": "https://www.mintur.gob.es/PortalAyudas/programa-auto/lista-blanca/Paginas/lista-blanca.aspx",
+   "label": {
+    "es": "Ministerio de Industria y Turismo — Lista Blanca del Programa Auto+ (versión del 2 de diciembre de 2026)",
+    "en": "Ministry of Industry and Tourism — Programa Auto+ white list (version of 2 December 2026)"
+   },
+   "published": "2026-12-02"
+  },
+  "portal_ayudas": {
+   "url": "https://www.mintur.gob.es/PortalAyudas/programa-auto/Paginas/Index.aspx",
+   "label": {
+    "es": "Portal de Ayudas del Ministerio de Industria y Turismo — Programa Auto+ (solicitud)",
+    "en": "Ministry of Industry and Tourism aid portal — Programa Auto+ (application)"
+   }
+  },
+  "prensa_agotado": {
+   "url": "https://www.carwow.es/noticias/8659/plan-auto-plus-sin-dinero-particulares-lista-de-espera",
+   "label": {
+    "es": "carwow.es, citando a La Tribuna de Automoción — fondos de la Línea 1 agotados (prensa, no es fuente oficial)",
+    "en": "carwow.es, quoting La Tribuna de Automoción — Line 1 funds used up (press, not an official source)"
+   },
+   "published": "2026-11-19"
+  },
+  "miteco_moves": {
+   "url": "https://www.miteco.gob.es/es/prensa/ultimas-noticias/2025/abril/el-miteco-prorroga-el-moves-iii-hasta-fin-de-ano-con-caracter-re.html",
+   "label": {
+    "es": "MITECO — El MITECO prorroga el MOVES III hasta fin de año con carácter retroactivo (nota de prensa)",
+    "en": "Spanish Ministry for the Ecological Transition (MITECO) — MOVES III extended to the end of the year, retroactively (press release)"
+   },
+   "published": "2025-04-01"
+  },
+  "tesla_model3": {
+   "url": "https://www.tesla.com/es_es/model3",
+   "label": {
+    "es": "Tesla España — Model 3, especificaciones",
+    "en": "Tesla Spain — Model 3, specifications"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "tesla_modely": {
+   "url": "https://www.tesla.com/es_es/modely",
+   "label": {
+    "es": "Tesla España — Model Y, especificaciones",
+    "en": "Tesla Spain — Model Y, specifications"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "dacia_spring": {
+   "url": "https://www.dacia.es/modelos-hibridos-electricos/spring-urbano.html",
+   "label": {
+    "es": "Dacia España — Spring, precios y ficha técnica",
+    "en": "Dacia Spain — Spring, prices and specifications"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "leapmotor_t03": {
+   "url": "https://www.leapmotor.net/es-es/modelos/t03",
+   "label": {
+    "es": "Leapmotor España — T03",
+    "en": "Leapmotor Spain — T03"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "byd_dolphin_surf": {
+   "url": "https://www.byd.com/es-es/promociones/dolphin-surf-promocion",
+   "label": {
+    "es": "BYD España — Dolphin Surf, promoción",
+    "en": "BYD Spain — Dolphin Surf offer"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "renault_5": {
+   "url": "https://www.renault.es/electricos/r5-e-tech-electrico.html",
+   "label": {
+    "es": "Renault España — R5 E-Tech eléctrico",
+    "en": "Renault Spain — R5 E-Tech electric"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "renault_4": {
+   "url": "https://www.renault.es/electricos/r4-e-tech-electrico.html",
+   "label": {
+    "es": "Renault España — R4 E-Tech eléctrico",
+    "en": "Renault Spain — R4 E-Tech electric"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "citroen_ec3": {
+   "url": "https://www.citroen.es/vehiculos-citroen/e-c3.html",
+   "label": {
+    "es": "Citroën España — ë-C3",
+    "en": "Citroën Spain — ë-C3"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "volvo_ex30": {
+   "url": "https://www.volvocars.com/es/cars/ex30-electric/",
+   "label": {
+    "es": "Volvo Car España — EX30",
+    "en": "Volvo Cars Spain — EX30"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "kia_ev3": {
+   "url": "https://www.kia.com/es/modelos/ev3/especificaciones/",
+   "label": {
+    "es": "Kia España — EV3, especificaciones",
+    "en": "Kia Spain — EV3, specifications"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hyundai_inster": {
+   "url": "https://www.hyundai.com/es/es/modelos/inster.html",
+   "label": {
+    "es": "Hyundai España — INSTER",
+    "en": "Hyundai Spain — INSTER"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "boe_ley38": {
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28741",
+   "label": {
+    "es": "BOE — Ley 38/1992, de Impuestos Especiales, artículo 70 (impuesto de matriculación: 0 % para vehículos con un solo motor que no sea de combustión)",
+    "en": "BOE — Law 38/1992 on Excise Duties, Article 70 (registration tax: 0% for vehicles with a single non-combustion motor)"
+   },
+   "retrieved": "2026-12-12"
   }
+ },
+ "autoplus": {
+  "iva": 0.21,
+  "descuentoMinimo": 1000,
+  "maximos": {
+   "linea1": {
+    "M1": 4500,
+    "N1": 5000,
+    "L3e": 1100,
+    "L6e_L7e": 1500
+   },
+   "linea2micro": {
+    "M1": 6000,
+    "N1": 7500
+   },
+   "linea2otras": {
+    "M1": 4500,
+    "N1": 5000
+   },
+   "linea2fsc": {
+    "M1": 7000,
+    "N1": 12000
+   }
+  },
+  "criterios": {
+   "bev": 0.5,
+   "phev": 0.25,
+   "economicoBajo": 0.25,
+   "economicoAlto": 0.15,
+   "limiteBajo": 35000,
+   "limiteAlto": 45000,
+   "montaje": 0.15,
+   "bateria": 0.1
+  },
+  "convocatoria2026": {
+   "linea1Presupuesto": 350000000,
+   "linea2Presupuesto": 50000000,
+   "linea1Inicio": "2026-08-04",
+   "linea2Inicio": "2026-10-01",
+   "fin": "2026-12-31",
+   "finHora": "14:00",
+   "nuevosDesde": "2026-01-01",
+   "otrosDesde": "2025-01-01"
+  },
+  "otrosMesesMax": 12,
+  "vigenciaPrograma": "2030-12-31",
+  "listaBlancaFecha": "2026-12-02",
+  "estado": {
+   "agotadoPrensa": "2026-11-18",
+   "fuente": "prensa_agotado"
+  }
+ },
+ "modelos": [
+  {
+   "id": "tesla-model-3",
+   "marca": "Tesla",
+   "modelo": "Model 3",
+   "tipo": "BEV",
+   "categoria": "berlina",
+   "plazas": 5,
+   "largo": 4.72,
+   "maletero": 682,
+   "listaBlanca": null,
+   "precioNota": {
+    "es": "Tesla no muestra el precio en la página del modelo de su web española; solo aparece en el configurador, que no hemos podido leer.",
+    "en": "Tesla does not show the price on the model page of its Spanish website, only in the configurator, which we could not read."
+   },
+   "versiones": [
+    {
+     "nombre": "Tracción trasera",
+     "precio": null,
+     "wltp": 572,
+     "bateria": null,
+     "dc": 175,
+     "ac": null,
+     "potenciaCv": null
+    }
+   ],
+   "fuente": "tesla_model3",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "tesla-model-3.webp",
+    "autor": "Alexander-93",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_IMG_9488_(cropped).jpg",
+    "titulo": "File:Tesla Model 3 (2023) IMG 9488 (cropped).jpg",
+    "alt": {
+     "es": "Tesla Model 3, vista delantera de tres cuartos",
+     "en": "Tesla Model 3, three-quarter front view"
+    }
+   },
+   "tipoPrecio": null
+  },
+  {
+   "id": "tesla-model-y",
+   "marca": "Tesla",
+   "modelo": "Model Y",
+   "tipo": "BEV",
+   "categoria": "suv",
+   "plazas": 5,
+   "largo": 4.79,
+   "maletero": 2118,
+   "listaBlanca": {
+    "nombre": "TESLA Model Y Juniper",
+    "montaje": true,
+    "bateria": false
+   },
+   "precioNota": {
+    "es": "Tesla no muestra el precio en la página del modelo de su web española; solo aparece en el configurador, que no hemos podido leer.",
+    "en": "Tesla does not show the price on the model page of its Spanish website, only in the configurator, which we could not read."
+   },
+   "versiones": [
+    {
+     "nombre": "Tracción trasera",
+     "precio": null,
+     "wltp": 525,
+     "bateria": null,
+     "dc": 175,
+     "ac": null,
+     "potenciaCv": null
+    }
+   ],
+   "fuente": "tesla_modely",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "tesla-model-y.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_(2025)_DSC_8297.jpg",
+    "titulo": "File:Tesla Model Y (2025) DSC 8297.jpg",
+    "alt": {
+     "es": "Tesla Model Y, vista delantera de tres cuartos",
+     "en": "Tesla Model Y, three-quarter front view"
+    }
+   },
+   "tipoPrecio": null
+  },
+  {
+   "id": "dacia-spring",
+   "marca": "Dacia",
+   "modelo": "Spring",
+   "tipo": "BEV",
+   "categoria": "urbano",
+   "plazas": 4,
+   "largo": 3.701,
+   "maletero": 308,
+   "listaBlanca": null,
+   "precioNota": {
+    "es": "Dacia anuncia «desde 11.559 €»: ese precio ya resta 3.375 € del Programa Auto+ (vía préstamo de Dacia) y 800 € de CAE y exige financiar con su financiera, pedidos hasta el 31/12/2026. Usamos la tarifa sin promociones que figura en la misma página: 20.579,99 €.",
+    "en": "Dacia advertises “from €11,559”: that already takes off €3,375 of Programa Auto+ (through a Dacia loan) and €800 of energy-saving certificate (CAE), and requires Dacia finance, orders until 31/12/2026. We use the list price without promotions given on the same page: €20,579.99."
+   },
+   "versiones": [
+    {
+     "nombre": "Extreme 100 CV",
+     "precio": 20579.99,
+     "wltp": 225,
+     "bateria": 24.3,
+     "dc": 40,
+     "ac": 7,
+     "potenciaCv": 100
+    }
+   ],
+   "fuente": "dacia_spring",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "dacia-spring.webp",
+    "autor": "M 93",
+    "licencia": "CC BY-SA 3.0 de",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Dacia_Spring_(Facelift)_%E2%80%93_f_08022026.jpg",
+    "titulo": "File:Dacia Spring (Facelift) – f 08022026.jpg",
+    "alt": {
+     "es": "Dacia Spring, vista delantera de tres cuartos",
+     "en": "Dacia Spring, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "tarifa"
+  },
+  {
+   "id": "leapmotor-t03",
+   "marca": "Leapmotor",
+   "modelo": "T03",
+   "tipo": "BEV",
+   "categoria": "urbano",
+   "plazas": null,
+   "largo": 3.62,
+   "maletero": 240,
+   "listaBlanca": null,
+   "precioNota": {
+    "es": "Leapmotor anuncia «desde 13.600 €» descontando 3.375 € del Programa Auto+ y 900 € del programa CAE (unidades en stock, hasta el 30/12/2026). Sumamos esas dos cantidades: 17.875 € con la promoción de la marca y sin ayudas.",
+    "en": "Leapmotor advertises “from €13,600” after taking off €3,375 of Programa Auto+ and €900 of energy-saving certificate (CAE) (stock units, until 30/12/2026). We add both back: €17,875 with the brand’s promotion and no grants."
+   },
+   "versiones": [
+    {
+     "nombre": "Design 37,3 kWh",
+     "precio": 17875,
+     "wltp": 265,
+     "bateria": 37.3,
+     "dc": 45,
+     "ac": 6.6,
+     "potenciaCv": 94
+    }
+   ],
+   "fuente": "leapmotor_t03",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "leapmotor-t03.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_DSC_8024.jpg",
+    "titulo": "File:Leapmotor T03 DSC 8024.jpg",
+    "alt": {
+     "es": "Leapmotor T03, vista delantera de tres cuartos",
+     "en": "Leapmotor T03, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "oferta"
+  },
+  {
+   "id": "byd-dolphin-surf",
+   "marca": "BYD",
+   "modelo": "Dolphin Surf",
+   "tipo": "BEV",
+   "categoria": "urbano",
+   "plazas": 4,
+   "largo": 3.99,
+   "maletero": 308,
+   "listaBlanca": null,
+   "precioNota": {
+    "es": "BYD anuncia «desde 16.480 €» financiando y 18.930 € al contado, con su promoción y 950 € de CAE ya descontados, sin matriculación ni transporte; no menciona el Programa Auto+. Sumamos el CAE: 19.880 €.",
+    "en": "BYD advertises “from €16,480” with finance and €18,930 cash, with its promotion and €950 of energy-saving certificate (CAE) taken off, registration and delivery excluded; Programa Auto+ is not mentioned. We add back the CAE: €19,880."
+   },
+   "versiones": [
+    {
+     "nombre": "Active 30 kWh",
+     "precio": 19880,
+     "wltp": 220,
+     "bateria": 30,
+     "dc": null,
+     "ac": 11,
+     "potenciaCv": 88
+    }
+   ],
+   "fuente": "byd_dolphin_surf",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "byd-dolphin-surf.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IMG_7459.jpg",
+    "titulo": "File:BYD Dolphin Surf IMG 7459.jpg",
+    "alt": {
+     "es": "BYD Dolphin Surf, vista delantera de tres cuartos",
+     "en": "BYD Dolphin Surf, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "oferta"
+  },
+  {
+   "id": "renault-5",
+   "marca": "Renault",
+   "modelo": "5 E-Tech",
+   "tipo": "BEV",
+   "categoria": "compacto",
+   "plazas": 5,
+   "largo": 3.922,
+   "maletero": 326,
+   "listaBlanca": {
+    "nombre": "Renault R5 E-TECH eléctrico MY2026",
+    "montaje": true,
+    "bateria": true
+   },
+   "precioNota": {
+    "es": "Renault anuncia «desde 24.863 €» financiando con su financiera, con 800 € de CAE y promociones, válido en diciembre de 2026; no menciona el Programa Auto+. Usamos el precio sin promociones de la misma página: 28.305 €.",
+    "en": "Renault advertises “from €24,863” with its own finance, €800 of energy-saving certificate (CAE) and promotions, valid in December 2026; Programa Auto+ is not mentioned. We use the price without promotions from the same page: €28,305."
+   },
+   "versiones": [
+    {
+     "nombre": "evolution 40 kWh 120 CV",
+     "precio": 28305,
+     "wltp": 315,
+     "bateria": 40,
+     "dc": null,
+     "ac": 11,
+     "potenciaCv": 120
+    }
+   ],
+   "fuente": "renault_5",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "renault-5.webp",
+    "autor": "Mr.choppers",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2025_Renault_5_E-Tech_in_Jaune_Pop_nacr%C3%A9,_front_left.jpg",
+    "titulo": "File:2025 Renault 5 E-Tech in Jaune Pop nacré, front left.jpg",
+    "alt": {
+     "es": "Renault 5 E-Tech, vista delantera de tres cuartos",
+     "en": "Renault 5 E-Tech, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "tarifa"
+  },
+  {
+   "id": "renault-4",
+   "marca": "Renault",
+   "modelo": "4 E-Tech",
+   "tipo": "BEV",
+   "categoria": "suv",
+   "plazas": 5,
+   "largo": 4.144,
+   "maletero": 420,
+   "listaBlanca": {
+    "nombre": "Renault R4 E-TECH eléctrico",
+    "montaje": true,
+    "bateria": true
+   },
+   "precioNota": {
+    "es": "Renault anuncia «desde 26.673 €» con la misma fórmula que el R5 (financiando, 800 € de CAE y promociones). Usamos el precio sin promociones de la página: 30.305 €.",
+    "en": "Renault advertises “from €26,673” on the same terms as the R5 (finance, €800 of CAE and promotions). We use the price without promotions from the page: €30,305."
+   },
+   "versiones": [
+    {
+     "nombre": "evolution 40 kWh 120 CV",
+     "precio": 30305,
+     "wltp": 310,
+     "bateria": 40,
+     "dc": 80,
+     "ac": 11,
+     "potenciaCv": 120
+    }
+   ],
+   "fuente": "renault_4",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "renault-4.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Renault_4_E-Tech_Electric_IMG_3530_(cropped).jpg",
+    "titulo": "File:Renault 4 E-Tech Electric IMG 3530 (cropped).jpg",
+    "alt": {
+     "es": "Renault 4 E-Tech, vista delantera de tres cuartos",
+     "en": "Renault 4 E-Tech, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "tarifa"
+  },
+  {
+   "id": "citroen-e-c3",
+   "marca": "Citroën",
+   "modelo": "ë-C3",
+   "tipo": "BEV",
+   "categoria": "compacto",
+   "plazas": 5,
+   "largo": 4.01,
+   "maletero": 400,
+   "listaBlanca": {
+    "nombre": "Citroën ë-C3",
+    "montaje": true,
+    "bateria": true
+   },
+   "precioNota": {
+    "es": "Citroën anuncia «a partir de 17.250 €» al contado con 900 € de CAE incluidos. La nota no aclara si ya resta el Programa Auto+ (otra nota de la misma web sí lo resta en otra versión). Sumamos el CAE: 18.150 €. Para la ayuda da igual: por debajo de 35.000 € sin IVA, el importe es el mismo.",
+    "en": "Citroën advertises “from €17,250” cash with €900 of CAE included. The note does not say whether Programa Auto+ is already deducted (another note on the same site does for another version). We add back the CAE: €18,150. For the grant it makes no difference: below €35,000 before VAT the amount is the same."
+   },
+   "versiones": [
+    {
+     "nombre": "YOU Urban Range 30 kWh",
+     "precio": 18150,
+     "wltp": 212,
+     "bateria": 30,
+     "dc": 30,
+     "ac": null,
+     "potenciaCv": 113
+    }
+   ],
+   "fuente": "citroen_ec3",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "citroen-e-c3.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Citroen_%C3%AB-C3_DSC_2950.jpg",
+    "titulo": "File:Citroen ë-C3 DSC 2950.jpg",
+    "alt": {
+     "es": "Citroën ë-C3, vista delantera de tres cuartos",
+     "en": "Citroën ë-C3, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "oferta"
+  },
+  {
+   "id": "volvo-ex30",
+   "marca": "Volvo",
+   "modelo": "EX30",
+   "tipo": "BEV",
+   "categoria": "suv",
+   "plazas": 5,
+   "largo": 4.233,
+   "maletero": 318,
+   "listaBlanca": {
+    "nombre": "Volvo EX30",
+    "montaje": true,
+    "bateria": true
+   },
+   "precioNota": {
+    "es": "Volvo anuncia «compra desde 35.800 €» sin nota que diga qué incluye. Lo tomamos tal cual.",
+    "en": "Volvo advertises “buy from €35,800” with no note saying what is included. We take it as given."
+   },
+   "versiones": [
+    {
+     "nombre": "P5 RWD 51 kWh",
+     "precio": 35800,
+     "wltp": 337,
+     "bateria": 51,
+     "dc": 150,
+     "ac": null,
+     "potenciaCv": 272
+    },
+    {
+     "nombre": "P5 Long Range 69 kWh",
+     "precio": 41790,
+     "wltp": 475,
+     "bateria": 69,
+     "dc": 175,
+     "ac": null,
+     "potenciaCv": 272
+    }
+   ],
+   "fuente": "volvo_ex30",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "volvo-ex30.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Volvo_EX30_DSC_2725_(cropped).jpg",
+    "titulo": "File:Volvo EX30 DSC 2725 (cropped).jpg",
+    "alt": {
+     "es": "Volvo EX30, vista delantera de tres cuartos",
+     "en": "Volvo EX30, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "anunciado",
+   "bateriaNota": {
+    "es": "capacidad nominal (bruta) según Volvo",
+    "en": "nominal (gross) capacity according to Volvo"
+   }
+  },
+  {
+   "id": "kia-ev3",
+   "marca": "Kia",
+   "modelo": "EV3",
+   "tipo": "BEV",
+   "categoria": "suv",
+   "plazas": null,
+   "largo": 4.3,
+   "maletero": 460,
+   "listaBlanca": null,
+   "precioNota": {
+    "es": "Kia da 31.230 € y 36.000 € en la tabla de especificaciones, sin nota que diga si incluyen promoción o ayudas. Los tomamos tal cual.",
+    "en": "Kia gives €31,230 and €36,000 in its specifications table, with no note saying whether promotions or grants are included. We take them as given."
+   },
+   "versiones": [
+    {
+     "nombre": "Air 58,3 kWh",
+     "precio": 31230,
+     "wltp": 436,
+     "bateria": 58.3,
+     "dc": null,
+     "ac": 10.5,
+     "potenciaCv": 204
+    },
+    {
+     "nombre": "Air 81,4 kWh",
+     "precio": 36000,
+     "wltp": 605,
+     "bateria": 81.4,
+     "dc": null,
+     "ac": 10.5,
+     "potenciaCv": 204
+    }
+   ],
+   "fuente": "kia_ev3",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "kia-ev3.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Kia_EV3_DSC_9146.jpg",
+    "titulo": "File:Kia EV3 DSC 9146.jpg",
+    "alt": {
+     "es": "Kia EV3, vista delantera de tres cuartos",
+     "en": "Kia EV3, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "anunciado"
+  },
+  {
+   "id": "hyundai-inster",
+   "marca": "Hyundai",
+   "modelo": "Inster",
+   "tipo": "BEV",
+   "categoria": "urbano",
+   "plazas": 4,
+   "largo": null,
+   "maletero": 238,
+   "listaBlanca": null,
+   "precioNota": {
+    "es": "Hyundai anuncia una cuota de 95 €/mes; su ejemplo de financiación da un PVP sin descuentos de 26.950 €, que es el que usamos.",
+    "en": "Hyundai advertises €95 a month; its finance example gives a price without discounts of €26,950, which is what we use."
+   },
+   "versiones": [
+    {
+     "nombre": "MAXX 42 kWh",
+     "precio": 26950,
+     "wltp": 327,
+     "bateria": 42,
+     "dc": null,
+     "ac": null,
+     "potenciaCv": 97
+    }
+   ],
+   "fuente": "hyundai_inster",
+   "leido": "2026-12-12",
+   "foto": {
+    "file": "hyundai-inster.webp",
+    "autor": "Alexander Migl",
+    "licencia": "CC BY-SA 4.0",
+    "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Inster_DSC_8778_(cropped).jpg",
+    "titulo": "File:Hyundai Inster DSC 8778 (cropped).jpg",
+    "alt": {
+     "es": "Hyundai Inster, vista delantera de tres cuartos",
+     "en": "Hyundai Inster, three-quarter front view"
+    }
+   },
+   "tipoPrecio": "tarifa"
+  }
+ ],
+ "exemple": {
+  "_regle": "Un seul personnage d'exemple pour tout le site (§9.3).",
+  "description": {
+   "es": "Ejemplo: un particular que compra un Renault 5 E-Tech al precio de la marca, sin descuento extra.",
+   "en": "Example: a private buyer buying a Renault 5 E-Tech at the brand’s price, with no extra discount."
+  },
+  "valeurs": {
+   "modelo": "renault-5",
+   "comparar": "dacia-spring",
+   "descuento": 0,
+   "comprador": "particular",
+   "presupuesto": 30000,
+   "kmDia": 40,
+   "mesesMatriculacion": 6
+  }
+ }
 }

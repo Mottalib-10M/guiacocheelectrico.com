@@ -1,0 +1,26 @@
+---
+/** Página para iframe : la calculadora sin navegación. noindex, fuera del sitemap. `?lang=en` pasa al inglés. */
+import '../../styles/global.css';
+import Herramienta from '../../components/ps/Herramienta';
+import { SITE_URL } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { fecha } from '../../lib/engine/autoplus';
+---
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora del Plan Auto+ por modelo – widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`${SITE_URL}/es/plan-auto-plus/`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    <div data-lingua="es"><Herramienta client:load id="embed" lang="es" modo="ayuda" />
+      <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/es/plan-auto-plus/`} target="_blank" rel="noopener" class="underline">Guía Coche Eléctrico</a> · herramienta independiente, no es un servicio del Ministerio · fuentes leídas el {fecha(P.retrieved_at, 'es')}</p></div>
+    <div data-lingua="en" hidden><Herramienta client:only="react" id="embed-en" lang="en" modo="ayuda" />
+      <p class="mt-2 text-center text-xs text-navy-700"><a href={`${SITE_URL}/en/plan-auto-plus-grant/`} target="_blank" rel="noopener" class="underline">Guía Coche Eléctrico</a> · independent tool, not a government service · sources read on {fecha(P.retrieved_at, 'en')}</p></div>
+    <script is:inline>if (new URLSearchParams(location.search).get('lang') === 'en') { document.documentElement.lang = 'en'; document.querySelectorAll('[data-lingua]').forEach(function (d) { d.hidden = d.getAttribute('data-lingua') !== 'en'; }); }</script>
+  </body>
+</html>

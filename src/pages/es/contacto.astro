@@ -1,0 +1,14 @@
+---
+import Servicio from '../../components/Servicio.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'es';
+---
+<Servicio id="contact" lang={lang} noindex title="Contacto de Guía Coche Eléctrico: precios, modelos y errores" description="Cómo escribir a Guía Coche Eléctrico para avisar de un precio cambiado, pedir un modelo o corregir un dato, y lo que no podemos hacer: tramitar el Plan Auto+ por ti." h1="Contacto" jsonLd={[contactPageSchema({ name: 'Contacto', description: 'Contacto de Guía Coche Eléctrico', path: route('contact', lang), lang })]}>
+  <p>Escríbenos a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Respondemos sobre todo a tres cosas: un precio que la marca ha cambiado, un modelo que falta en la guía y un dato que no cuadra con su fuente. Si puedes, incluye el enlace de la página oficial donde lo has visto.</p>
+  <h2>Lo que no podemos hacer</h2>
+  <p>No tramitamos el Plan Auto+, no sabemos en qué puesto de la lista de espera está tu solicitud y no podemos interceder ante el Ministerio de Industria y Turismo. Para eso está el portal de ayudas del Ministerio, con sus canales de consulta. Tampoco recomendamos concesionarios ni negociamos precios.</p>
+  <h2>Insertar la calculadora</h2>
+  <p>Si tienes un blog, un foro o una web de movilidad, puedes poner la calculadora en tu página con el código de la <a href={route('widget', lang)}>página del widget</a>.</p>
+</Servicio>

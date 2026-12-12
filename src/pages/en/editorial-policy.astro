@@ -1,0 +1,15 @@
+---
+import Servicio from '../../components/Servicio.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+const lang = 'en';
+---
+<Servicio id="editorial" lang={lang} noindex title="Editorial policy of Guía Coche Eléctrico: sources and checks" description="How Guía Coche Eléctrico chooses its sources, undoes the small print on prices, how often it rereads brands, the official gazette and the white list, and how it fixes errors." h1="Editorial policy">
+  <h2>Sources</h2>
+  <p>For the grant, only official texts: Royal Decree 609/2026 and the calls published in the official gazette (BOE), and the Ministry of Industry and Tourism’s pages, including the white list. For each car, only its brand’s Spanish website: no dealers, comparison sites or press. When we quote a press report, such as the one on funds running out, we say so and keep it apart from official sources.</p>
+  <h2>Prices</h2>
+  <p>We copy the brand’s note as it stands and say which price we use: the list price without promotions if published, or the offer with the grants it deducts added back. If a brand shows no price outside its configurator, we leave it blank rather than look it up elsewhere.</p>
+  <h2>Checks</h2>
+  <p>We reread brand prices at least at the start of every month and whenever an offer expires, the white list whenever the ministry publishes a new version, and the official gazette when a call or an amendment to the decree comes out. Each figure’s read date is on its page. Updates are made by hand.</p>
+  <h2>Errors</h2>
+  <p>If a figure is wrong, we correct it as soon as we have checked it at its source and change the page date. Let us know at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</Servicio>

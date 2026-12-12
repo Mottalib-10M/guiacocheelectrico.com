@@ -138,3 +138,15 @@ main td[data-long] { text-align: left; }
 :where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
 /* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
 .grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+
+/* Une seule flèche de dépliage (testeurs, manche 8 : « ▶ … ▾ » en double) : le texte porte « ▾ », le marqueur natif est masqué. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.clamp-toggle:focus-visible ~ .clamp-more { outline: 2px solid var(--color-accent-500); outline-offset: 3px; }
+
+/* Charte (MASTERFACTORY §10.5) : rouge d’Espagne (#A3171C) sur les surfaces de structure, jaune (#F1BF00) en filet ; texte jaune jamais sur blanc ; texte de lecture noir sur blanc. */
+.prose h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .4rem; background: #F1BF00; border-radius: 2px; }
+.prose a { color: var(--color-accent-500); text-decoration-color: #F1BF00; text-underline-offset: 3px; }
+.bandeau a { color: #fff; text-decoration: underline; text-decoration-color: #FFE08A; text-underline-offset: 3px; }
+.pied-sombre a { color: inherit; }
+.bandeau [data-outil] a { color: var(--color-accent-500); text-decoration-color: #F1BF00; }

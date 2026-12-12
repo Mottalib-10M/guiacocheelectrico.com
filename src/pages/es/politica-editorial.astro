@@ -1,0 +1,15 @@
+---
+import Servicio from '../../components/Servicio.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+const lang = 'es';
+---
+<Servicio id="editorial" lang={lang} noindex title="Política editorial de Guía Coche Eléctrico: fuentes y revisión" description="Cómo elige Guía Coche Eléctrico sus fuentes, cómo deshace la letra pequeña de los precios, cada cuánto relee marcas, BOE y Lista Blanca, y cómo corrige un error publicado." h1="Política editorial">
+  <h2>Fuentes</h2>
+  <p>Para la ayuda, solo textos oficiales: el Real Decreto 609/2026 y las convocatorias publicadas en el BOE, y las páginas del Ministerio de Industria y Turismo, incluida la Lista Blanca. Para cada coche, solo la web española de su marca: ni concesionarios, ni comparadores, ni prensa. Cuando citamos una noticia de prensa, como la del agotamiento de los fondos, lo decimos y la separamos de las fuentes oficiales.</p>
+  <h2>Precios</h2>
+  <p>Copiamos la nota de la marca tal cual y decimos qué precio usamos: la tarifa sin promociones si se publica, o la oferta con las ayudas que resta sumadas de vuelta. Si una marca no publica el precio fuera de su configurador, lo dejamos en blanco en lugar de buscarlo en otro sitio.</p>
+  <h2>Revisión</h2>
+  <p>Releemos los precios de las marcas al menos al principio de cada mes y cuando una oferta caduca, la Lista Blanca cada vez que el Ministerio publica una versión nueva y el BOE cuando sale una convocatoria o una modificación del Real Decreto. La fecha de lectura de cada dato está en su página. La actualización es manual.</p>
+  <h2>Errores</h2>
+  <p>Si un dato está mal, lo corregimos en cuanto lo comprobamos en su fuente y cambiamos la fecha de la página. Avísanos en <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+</Servicio>

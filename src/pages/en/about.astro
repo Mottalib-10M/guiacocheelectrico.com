@@ -1,0 +1,23 @@
+---
+import Servicio from '../../components/Servicio.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, profilePageSchema } from '../../lib/seo';
+import { P } from '../../lib/engine/params';
+import { fecha, MODELOS } from '../../lib/engine/autoplus';
+const lang = 'en';
+---
+<Servicio id="about" lang={lang} title="Guía Coche Eléctrico: who publishes it and with what data" description="Who publishes Guía Coche Eléctrico, why we undo the small print on Spanish electric car prices, and where the Plan Auto+ formula and the white list come from." h1="Who publishes Guía Coche Eléctrico" jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang })]}>
+  <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+  <p>Guía Coche Eléctrico is published by Radif Partners. It grew out of one question: if almost every brand in Spain advertises its electric cars with Plan Auto+ already deducted, what does each car really cost, and how much grant would the official gazette give it?</p>
+  <h2>Why this guide</h2>
+  <p>Comparing two electric car adverts in Spain means comparing two different sums: one deducts the State grant, another the energy-saving certificate, a third requires the brand’s finance. Here we undo those sums using each brand’s note and apply the same Royal Decree 609/2026 formula to every model, with the Ministry of Industry and Tourism’s white list.</p>
+  <h2>Where the data comes from</h2>
+  <p>{MODELOS.length} models, read on each brand’s Spanish website; Royal Decree 609/2026 and its two calls in the official gazette; the white list of {fecha(P.autoplus.listaBlancaFecha, lang)}. Photos come from Wikimedia Commons, with author and licence below each. The detail is in the <a href={route('method', lang)}>method</a>.</p>
+  <h2>What we are not</h2>
+  <p>Radif Partners sells no cars, offers no leases, installs no chargers and files no grant applications. We take no money from brands or dealers and pass on no data. We have not test-driven the cars: we give no opinion on how they drive, only sums based on published figures.</p>
+  <h2>Funding and personal data</h2>
+  <p>The site is free and needs no account. The calculator runs in your browser: nothing you type is sent to any server. If advertising ever appears, it will never sit above a calculator or be presented as buying advice.</p>
+  <h2>Write to us</h2>
+  <p>A price has changed, a model is missing or a figure is wrong: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+</Servicio>

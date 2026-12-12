@@ -1,0 +1,70 @@
+---
+import { exempleEnLigne } from '../lib/exemple-page';
+/**
+ * Una página de contenido (guía, categoría, comparativa o ficha). Orden (§5, §9.3, §21) : H1 y respuesta directa, la
+ * herramienta de la página, luego (fichas) la foto y los datos, el bloque citable y el cuerpo (plegado). FAQ, páginas
+ * relacionadas, fuentes y autor vienen de PageLayout ; la FAQ mostrada y la de los datos estructurados son la misma lista.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import Clamp from './Clamp.astro';
+import Outil from './ps/Outil.astro';
+import Foto from './Foto.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/autoplus';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+const resume = exempleEnLigne(x.resume(H), '', lang);
+const faqs = x.faqs(H);
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
+const S = P.sources as Record<string, { url: string; label: Record<string, string> }>;
+const sources = page.sources.map((k) => ({ name: S[k].label[lang], url: S[k].url }));
+const methodHref = route('method', lang);
+const suiteId = page.related[0];
+const suite: [string, string] | undefined = suiteId ? [label(suiteId, lang), route(suiteId, lang)] : undefined;
+const m = page.modelo ? M.modelo(page.modelo) : null;
+const duo = page.duelo ? page.duelo.map((id) => M.modelo(id)) : [];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+  <Fragment slot="bandeau">
+    <div class="pt-1">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-white sm:text-lg" set:html={exempleEnLigne(x.intro(H), '', lang)} />
+      <div id="outil" data-outil class="mt-4 scroll-mt-24 rounded-xl border-t-[6px] border-[#F1BF00] bg-white text-navy-900">
+        <Outil id={`outil-${page.id}`} lang={lang} modo={page.modo} methodHref={methodHref} modelo={page.modelo} duelo={page.duelo} categorias={page.categorias} soloUE={page.soloUE} defaults={page.defaults} suite={suite} />
+      </div>
+    </div>
+  </Fragment>
+  {m && <div class="mt-6 grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" data-chrome>
+    <Foto m={m} lang={lang} />
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-3 self-start rounded-xl border-l-4 border-accent-500 bg-accent-50 p-4 text-sm">
+      {(() => { const v = M.entrada(m); const lg = M.maxAutonomia(m); return [
+        [lang === 'es' ? 'Precio de marca desde' : 'Brand price from', M.eur(v.precio, lang)],
+        [lang === 'es' ? 'Autonomía WLTP' : 'WLTP range', lg.wltp === v.wltp ? M.km(v.wltp, lang) : `${M.km(v.wltp, lang)} – ${M.km(lg.wltp, lang)}`],
+        [lang === 'es' ? 'Batería' : 'Battery', v.bateria ? `${M.num(v.bateria, lang, 1)} kWh` : (lang === 'es' ? 'no publicada' : 'not published')],
+        [lang === 'es' ? 'Carga rápida' : 'Fast charging', v.dc ? `${M.num(v.dc, lang)} kW` : (lang === 'es' ? 'no publicada' : 'not published')],
+        [lang === 'es' ? 'Plazas' : 'Seats', M.num(m.plazas, lang)],
+        [lang === 'es' ? 'Lista Blanca' : 'White list', m.listaBlanca ? (lang === 'es' ? 'Sí' : 'Yes') : 'No'],
+      ].map(([k, val]) => <div><dt class="text-navy-700">{k}</dt><dd class="tabular-nums text-lg font-semibold text-navy-900">{val}</dd></div>); })()}
+    </dl>
+  </div>}
+  {duo.length === 2 && <div class="mt-6 grid gap-4 sm:grid-cols-2" data-chrome>{duo.map((d) => <a href={route(d.id, lang)} class="block no-underline"><Foto m={d} lang={lang} /><p class="mt-1 font-semibold text-accent-700 underline">{M.nombre(d)}</p></a>)}</div>}
+  <article class="mt-6">
+    <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
+    <p class="mb-10 text-sm text-navy-700">{ui.editore[0]}<a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{ui.editore[1]} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={methodHref} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+  </article>
+  <div slot="fond" set:html={x.body(H)} />
+</PageLayout>
