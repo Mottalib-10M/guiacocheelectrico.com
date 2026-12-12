@@ -17,7 +17,7 @@ const tabla = (h: Helpers) => {
 };
 
 export default defineGuide({
-  id: 'renault-4-vs-renault-5', group: 'ayudas', order: 4, modo: 'duelo', duelo: ['renault-5', 'renault-4'],
+  id: 'renault-4-vs-renault-5', group: 'comparar', order: 4, modo: 'duelo', duelo: ['renault-5', 'renault-4'],
   sources: ['renault_5', 'renault_4', 'boe_rd609', 'lista_blanca'],
   related: ['renault-5', 'renault-4', 'coches-electricos-europeos', 'suv-electricos'],
   es: {

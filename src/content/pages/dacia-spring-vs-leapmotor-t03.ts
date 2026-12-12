@@ -18,7 +18,7 @@ const tabla = (h: Helpers) => {
 };
 
 export default defineGuide({
-  id: 'dacia-spring-vs-leapmotor-t03', group: 'ayudas', order: 3, modo: 'duelo', duelo: ['dacia-spring', 'leapmotor-t03'],
+  id: 'dacia-spring-vs-leapmotor-t03', group: 'comparar', order: 3, modo: 'duelo', duelo: ['dacia-spring', 'leapmotor-t03'],
   sources: ['dacia_spring', 'leapmotor_t03', 'boe_rd609', 'lista_blanca'],
   related: ['dacia-spring', 'leapmotor-t03', 'coches-electricos-baratos', 'coches-electricos-pequenos'],
   es: {

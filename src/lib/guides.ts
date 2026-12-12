@@ -13,5 +13,5 @@ export const PAGES: PageDef[] = [...sueltas, ...FICHAS].map((g) => {
   for (const s of g.sources) if (!(s in P.sources)) throw new Error(`${g.id}: fuente desconocida « ${s} »`);
   return g;
 }).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-export const GROUPS: Group[] = ['elegir', 'modelos', 'ayudas'];
+export const GROUPS: Group[] = ['elegir', 'comparar', 'ayudas', 'modelos'];
 export const pageById = (id: string) => PAGES.find((p) => p.id === id);

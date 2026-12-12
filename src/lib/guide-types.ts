@@ -7,7 +7,7 @@ import type { Lang, Modelo } from './engine/autoplus';
 import type { Modo } from '../components/ps/Herramienta';
 
 export type { Lang };
-export type Group = 'elegir' | 'modelos' | 'ayudas';
+export type Group = 'elegir' | 'modelos' | 'ayudas' | 'comparar';
 export interface FAQ { q: string; a: string }
 
 export interface Helpers {

@@ -60,7 +60,7 @@ function ficha(m: Modelo, orden: number): PageDef {
       title, description: desc,
       h1: lang === 'es' ? `${n}: precio en España, autonomía y ayuda del Plan Auto+` : `${n}: price in Spain, range and Plan Auto+ grant`,
       intro: (h: Helpers) => precio
-        ? T(lang, `Precio del ${n} en España sin ayudas: <strong>${h.eur(v.precio!)}</strong>. Como particular, el Plan Auto+ le daría <strong>${h.eur(ay!)}</strong> según el Real Decreto 609/2026, si hay fondos.`, `${n} price in Spain before grants: <strong>${h.eur(v.precio!)}</strong>. As a private buyer, Plan Auto+ would give it <strong>${h.eur(ay!)}</strong> under Royal Decree 609/2026, if funds remain.`)
+        ? T(lang, `Precio del ${n} en España sin ayudas: <strong>${h.eur(v.precio!)}</strong>. Como particular le correspondería <strong>${h.eur(ay!)}</strong> del Plan Auto+, pero hoy solo hay lista de espera: el dinero de 2026 se acabó.`, `${n} price in Spain before grants: <strong>${h.eur(v.precio!)}</strong>. As a private buyer it would be due <strong>${h.eur(ay!)}</strong> of Plan Auto+, but today there is only a waiting list: the 2026 money has run out.`)
         : T(lang, `El precio del ${n} en España solo aparece en el configurador de ${m.marca}. Escríbelo y verás la ayuda del Plan Auto+ que le correspondería según el Real Decreto 609/2026.`, `The ${n} price in Spain only appears in ${m.marca}’s configurator. Type it in to see the Plan Auto+ grant it would get under Royal Decree 609/2026.`),
       resume: (_h: Helpers) => A[lang],
       faqs: (h: Helpers): FAQ[] => [...preg, {
