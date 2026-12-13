@@ -26,7 +26,7 @@ export function Renting({ id }: { id: string }) {
   const [precio, setPrecio] = useState(precioDe(O[0].modelo)), [entrada, setEntrada] = useState(0), [tin, setTin] = useState(P.financiacion.tedrConsumo), [gastos, setGastos] = useState(EX.gastosCoche);
   const [touched, t] = useTocado();
   const elegir = (x: string) => { t('oferta'); setOferta(x); if (x !== OTRO) { const o = O[Number(x)]; setCuota(o.cuota); setMeses(o.meses); setPrecio(precioDe(o.modelo)); } };
-  const N = (k: string, label: string, v: number, set: (n: number) => void, unit: string, max: number, help: string) => <NumberField id={`${id}-${k}`} lang="es-ES" label={label} value={v} unit={unit} max={max} onChange={(x) => { t(k); set(x); }} help={help} />;
+  const N = (k: string, label: string, v: number, set: (n: number) => void, unit: string, max: number, help: string) => <NumberField id={`${id}-${k}`} lang="es-ES" label={label} value={v} unit={unit} decimals={2} max={max} onChange={(x) => { t(k); set(x); }} help={help} />;
   const r = M.rentingOCompra({ cuota, entradaRenting: entradaR, meses, precio, entrada, tin, gastosAnuales: gastos });
   const form = <G>
     <SelectField id={`${id}-oferta`} label="Oferta de renting" value={oferta} onChange={elegir} options={[...O.map((o, i) => ({ value: String(i), label: `${M.nombre(M.modelo(o.modelo))} · ${$(o.cuota)}/mes, ${o.meses} meses` })), { value: OTRO, label: 'Otra (escribe la tuya)' }]} help="Ofertas para particulares leídas en Coches.com el 13 de diciembre de 2026." />
