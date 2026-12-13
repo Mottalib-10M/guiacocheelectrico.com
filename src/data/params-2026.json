@@ -193,854 +193,976 @@
       "label": {
         "es": "IDAE — Base de datos oficial de consumos de coches nuevos: versiones, autonomía WLTP, batería, consumo, largo y plazas",
         "en": "IDAE — official Spanish database of new-car consumption: versions, WLTP range, battery, consumption, length and seats"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "ventas": {
       "url": "https://www.motor.es/noticias/ranking-ventas-coches-electricos-2026-2026112377.html",
       "label": {
         "es": "motor.es — Coches eléctricos más vendidos en España, enero a noviembre de 2026",
         "en": "motor.es — best-selling electric cars in Spain, January to November 2026"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_abarth_500e": {
       "url": "https://www.abarth.es/promociones/offer/Abarth-500e",
       "label": {
         "es": "Abarth España — 500e: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Abarth Spain — 500e: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_abarth_600e": {
       "url": "https://www.abarth.es/promociones/offer/Abarth-500e",
       "label": {
         "es": "Abarth España — 600e: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Abarth Spain — 600e: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_aion_ut": {
       "url": "https://gacspain.es/aion-ut/",
       "label": {
         "es": "GAC España — Aion UT: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "GAC Spain — Aion UT: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_aion_v": {
       "url": "https://gacspain.es/aion-v/",
       "label": {
         "es": "GAC España — Aion V: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "GAC Spain — Aion V: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_alpine_a290": {
       "url": "https://www.alpinecars.es/modelos-electricos/a290.html",
       "label": {
         "es": "Alpine España — A290: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Alpine Spain — A290: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_alpine_a390": {
       "url": "https://www.alpinecars.es/modelos-electricos/a390.html",
       "label": {
         "es": "Alpine España — A390: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Alpine Spain — A390: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_bmw_i3": {
       "url": "https://www.bmw.es/es/coches-bmw/serie-3/berlina/bmw-i3-berlina.html",
       "label": {
         "es": "BMW España — i3: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BMW Spain — i3: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_bmw_i4": {
       "url": "https://www.bmw.es/es/campanas/paquete-ayudas-bmw-electricos.html",
       "label": {
         "es": "BMW España — i4: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BMW Spain — i4: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_bmw_i5": {
       "url": "https://www.bmw.es/es/campanas/paquete-ayudas-bmw-electricos.html",
       "label": {
         "es": "BMW España — i5: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BMW Spain — i5: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_bmw_ix": {
       "url": "https://www.bmw.es/es/campanas/paquete-ayudas-bmw-electricos.html",
       "label": {
         "es": "BMW España — iX: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BMW Spain — iX: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_bmw_ix1": {
       "url": "https://www.bmw.es/es/coches-bmw/bmw-i/ix1/bmw-ix1.html",
       "label": {
         "es": "BMW España — iX1: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BMW Spain — iX1: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_bmw_ix2": {
       "url": "https://www.bmw.es/es/campanas/paquete-ayudas-bmw-electricos.html",
       "label": {
         "es": "BMW España — iX2: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BMW Spain — iX2: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_bmw_ix3": {
       "url": "https://www.bmw.es/es/coches-bmw/x/ix3/bmw-ix3.html",
       "label": {
         "es": "BMW España — iX3: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BMW Spain — iX3: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_byd_atto_2": {
       "url": "https://www.byd.com/es-es/coches-electricos/atto-2",
       "label": {
         "es": "BYD España — Atto 2: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BYD Spain — Atto 2: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_byd_atto_3": {
       "url": "https://www.byd.com/es-es/promociones/atto-3-evo-promocion",
       "label": {
         "es": "BYD España — Atto 3 Evo: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BYD Spain — Atto 3 Evo: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_byd_dolphin": {
       "url": "https://www.byd.com/es-es/promociones/dolphin-promocion",
       "label": {
         "es": "BYD España — Dolphin: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BYD Spain — Dolphin: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_byd_seal": {
       "url": "https://www.byd.com/es-es/promociones/seal-promocion",
       "label": {
         "es": "BYD España — Seal: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BYD Spain — Seal: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_byd_seal_u": {
       "url": "https://www.byd.com/es-es/promociones/seal-u-promocion",
       "label": {
         "es": "BYD España — Seal U: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BYD Spain — Seal U: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_byd_sealion_7": {
       "url": "https://www.byd.com/es-es/promociones/sealion-7-promocion",
       "label": {
         "es": "BYD España — Sealion 7: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "BYD Spain — Sealion 7: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_citroen_e_berlingo": {
       "url": "https://www.citroen.es/vehiculos-citroen/berlingo.html",
       "label": {
         "es": "Citroën España — ë-Berlingo: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Citroën Spain — ë-Berlingo: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_citroen_e_c3_aircross": {
       "url": "https://www.citroen.es/vehiculos-citroen/e-c3-aircross.html",
       "label": {
         "es": "Citroën España — ë-C3 Aircross: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Citroën Spain — ë-C3 Aircross: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_citroen_e_c4": {
       "url": "https://www.citroen.es/comprar/promociones/citroen-e-c4.html",
       "label": {
         "es": "Citroën España — ë-C4: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Citroën Spain — ë-C4: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_citroen_e_c4_x": {
       "url": "https://www.citroen.es/comprar/promociones/citroen-e-c4x.html",
       "label": {
         "es": "Citroën España — ë-C4 X: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Citroën Spain — ë-C4 X: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_citroen_e_c5_aircross": {
       "url": "https://www.citroen.es/comprar/promociones/citroen-e-c5-aircross.html",
       "label": {
         "es": "Citroën España — ë-C5 Aircross: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Citroën Spain — ë-C5 Aircross: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_cupra_born": {
       "url": "https://www.cupraofficial.es/coches/born",
       "label": {
         "es": "CUPRA España — Born: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "CUPRA Spain — Born: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_cupra_raval": {
       "url": "https://www.cupraofficial.es/coches/raval",
       "label": {
         "es": "CUPRA España — Raval: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "CUPRA Spain — Raval: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_cupra_tavascan": {
       "url": "https://www.cupraofficial.es/coches/tavascan",
       "label": {
         "es": "CUPRA España — Tavascan: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "CUPRA Spain — Tavascan: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_deepal_s05": {
       "url": "https://www.changaneurope.com/es",
       "label": {
         "es": "Changan Europa España — S05: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Changan Europa Spain — S05: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_dongfeng_box": {
       "url": "https://www.dongfeng-auto.es/modelos/dongfeng-box",
       "label": {
         "es": "Dongfeng España — Box: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Dongfeng Spain — Box: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_ds_3": {
       "url": "https://www.dsautomobiles.es/comprar/ofertas-particulares/ds3-etense.html",
       "label": {
         "es": "DS España — 3: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "DS Spain — 3: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_ds_n8": {
       "url": "https://www.dsautomobiles.es/comprar/ofertas-particulares/n8-fwd.html",
       "label": {
         "es": "DS España — N°8: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "DS Spain — N°8: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_fiat_500e": {
       "url": "https://www.fiat.es/promociones/fiat-500-electrico-easy-credit",
       "label": {
         "es": "Fiat España — 500e: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Fiat Spain — 500e: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_fiat_600e": {
       "url": "https://www.fiat.es/promociones/fiat-600-electrico",
       "label": {
         "es": "Fiat España — 600e: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Fiat Spain — 600e: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_fiat_grande_panda": {
       "url": "https://www.fiat.es/promociones/grande-panda-electrico",
       "label": {
         "es": "Fiat España — Grande Panda: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Fiat Spain — Grande Panda: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_geely_e2": {
       "url": "https://www.geelyauto.es/",
       "label": {
         "es": "Geely España — E2: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Geely Spain — E2: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_geely_e5": {
       "url": "https://www.geelyauto.es/models/geely-e5-electric-suv",
       "label": {
         "es": "Geely España — E5: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Geely Spain — E5: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_hyundai_ioniq_3": {
       "url": "https://www.hyundai.com/es/es/modelos/ioniq3.html",
       "label": {
         "es": "Hyundai España — Ioniq 3: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Hyundai Spain — Ioniq 3: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_hyundai_ioniq_5": {
       "url": "https://www.hyundai.com/es/es/modelos/ioniq5.html",
       "label": {
         "es": "Hyundai España — Ioniq 5: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Hyundai Spain — Ioniq 5: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_hyundai_ioniq_6": {
       "url": "https://www.hyundai.com/es/es/modelos/ioniq6.html",
       "label": {
         "es": "Hyundai España — Ioniq 6: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Hyundai Spain — Ioniq 6: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_hyundai_ioniq_9": {
       "url": "https://www.hyundai.com/es/es/modelos/ioniq9.html",
       "label": {
         "es": "Hyundai España — Ioniq 9: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Hyundai Spain — Ioniq 9: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_hyundai_kona": {
       "url": "https://www.hyundai.com/es/es/modelos/kona-electrico.html",
       "label": {
         "es": "Hyundai España — Kona Eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Hyundai Spain — Kona Eléctrico: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_jaecoo_5": {
       "url": "https://www.omodajaecoo.es/modelos/jaecoo-5",
       "label": {
         "es": "Jaecoo España — 5 EV: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Jaecoo Spain — 5 EV: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_jeep_avenger": {
       "url": "https://www.jeep.es/promociones-suv-4x4/oferta/nuevo-avenger-electrico",
       "label": {
         "es": "Jeep España — Avenger eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Jeep Spain — Avenger eléctrico: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_jeep_compass": {
       "url": "https://www.jeep.es/promociones-suv-4x4/oferta/nuevo-compass-bev",
       "label": {
         "es": "Jeep España — Compass eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Jeep Spain — Compass eléctrico: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_kgm_torres": {
       "url": "https://kgm.com.es/torres-evx",
       "label": {
         "es": "KGM España — Torres EVX: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "KGM Spain — Torres EVX: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_kia_ev2": {
       "url": "https://www.kia.com/es/modelos/ev2/especificaciones/",
       "label": {
         "es": "Kia España — EV2: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Kia Spain — EV2: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_kia_ev4": {
       "url": "https://www.kia.com/es/modelos/ev4/especificaciones/",
       "label": {
         "es": "Kia España — EV4: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Kia Spain — EV4: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_kia_ev5": {
       "url": "https://www.kia.com/es/modelos/ev5/especificaciones/",
       "label": {
         "es": "Kia España — EV5: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Kia Spain — EV5: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_kia_ev6": {
       "url": "https://www.kia.com/es/modelos/ev6/especificaciones/",
       "label": {
         "es": "Kia España — EV6: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Kia Spain — EV6: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_kia_ev9": {
       "url": "https://www.kia.com/es/modelos/ev9/especificaciones/",
       "label": {
         "es": "Kia España — EV9: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Kia Spain — EV9: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_lancia_ypsilon": {
       "url": "https://www.lancia.es/ofertas",
       "label": {
         "es": "Lancia España — Ypsilon: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Lancia Spain — Ypsilon: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_leapmotor_b03x": {
       "url": "https://www.leapmotor.net/es-es/modelos/b03x",
       "label": {
         "es": "Leapmotor España — B03X: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Leapmotor Spain — B03X: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_leapmotor_b05": {
       "url": "https://www.leapmotor.net/es-es/modelos/b05",
       "label": {
         "es": "Leapmotor España — B05: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Leapmotor Spain — B05: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_leapmotor_b10": {
       "url": "https://www.leapmotor.net/es-es/modelos/b10",
       "label": {
         "es": "Leapmotor España — B10: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Leapmotor Spain — B10: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_leapmotor_c10": {
       "url": "https://www.leapmotor.net/es-es/modelos/c10",
       "label": {
         "es": "Leapmotor España — C10: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Leapmotor Spain — C10: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_lexus_rz": {
       "url": "https://www.lexusauto.es/modelos/rz/promociones-particulares-rz",
       "label": {
         "es": "Lexus España — RZ: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Lexus Spain — RZ: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_lynk_co_02": {
       "url": "https://www.lynkco.com/es-es/offers",
       "label": {
         "es": "Lynk & Co España — 02: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Lynk & Co Spain — 02: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mazda_6e": {
       "url": "https://www.mazda.es/promociones/promociones-actuales/mazda-6e",
       "label": {
         "es": "Mazda España — 6e: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mazda Spain — 6e: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mazda_cx_6e": {
       "url": "https://www.mazda.es/promociones/promociones-actuales/mazda-cx-6e/",
       "label": {
         "es": "Mazda España — CX-6e: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mazda Spain — CX-6e: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mercedes_cla": {
       "url": "https://www.mercedes-benz.es/passengercars/models/saloon/cla-electric/overview.html",
       "label": {
         "es": "Mercedes España — CLA: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mercedes Spain — CLA: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mercedes_clase_c": {
       "url": "https://www.mercedes-benz.es/passengercars/models/saloon/c-class-electric/overview.html",
       "label": {
         "es": "Mercedes España — Clase C eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mercedes Spain — Clase C eléctrico: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mercedes_eqe": {
       "url": "https://www.mercedes-benz.es/passengercars/models/saloon/eqe/overview.html",
       "label": {
         "es": "Mercedes España — EQE: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mercedes Spain — EQE: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mercedes_eqs": {
       "url": "https://www.mercedes-benz.es/passengercars/models/saloon/eqs/overview.html",
       "label": {
         "es": "Mercedes España — EQS: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mercedes Spain — EQS: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mercedes_glb": {
       "url": "https://www.mercedes-benz.es/passengercars/models/suv/glb-electric/overview.html",
       "label": {
         "es": "Mercedes España — GLB eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mercedes Spain — GLB eléctrico: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mercedes_glc": {
       "url": "https://www.mercedes-benz.es/passengercars/models/electric.html",
       "label": {
         "es": "Mercedes España — GLC eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Mercedes Spain — GLC eléctrico: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mg_4_urban": {
       "url": "https://news.mgmotor.eu/es/press/precio-mg4-urban/",
       "label": {
         "es": "MG España — 4 Urban: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "MG Spain — 4 Urban: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mg_s6": {
       "url": "https://news.mgmotor.eu/es/press/mgs6-ev/",
       "label": {
         "es": "MG España — S6 EV: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "MG Spain — S6 EV: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mini_aceman": {
       "url": "https://www.mini.es/es_ES/home/range/all-electric-mini-aceman.html",
       "label": {
         "es": "MINI España — Aceman: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "MINI Spain — Aceman: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mini_cooper": {
       "url": "https://www.mini.es/es_ES/home/range/all-electric-mini-cooper.html",
       "label": {
         "es": "MINI España — Cooper Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "MINI Spain — Cooper Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_mini_countryman": {
       "url": "https://www.mini.es/es_ES/home/range/all-electric-mini-countryman.html",
       "label": {
         "es": "MINI España — Countryman Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "MINI Spain — Countryman Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_nissan_leaf": {
       "url": "https://leaf.nissan.es/",
       "label": {
         "es": "Nissan España — Leaf: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Nissan Spain — Leaf: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_nissan_micra": {
       "url": "https://micra.nissan.es/",
       "label": {
         "es": "Nissan España — Micra: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Nissan Spain — Micra: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_omoda_5": {
       "url": "https://www.omodajaecoo.es/modelos/omoda-5",
       "label": {
         "es": "Omoda España — 5 EV: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Omoda Spain — 5 EV: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_opel_astra": {
       "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
       "label": {
         "es": "Opel España — Astra Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Opel Spain — Astra Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_opel_combo": {
       "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
       "label": {
         "es": "Opel España — Combo Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Opel Spain — Combo Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_opel_corsa": {
       "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
       "label": {
         "es": "Opel España — Corsa Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Opel Spain — Corsa Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_opel_frontera": {
       "url": "https://www.opel.es/ofertas/promociones-particulares/opel-frontera-electric.html",
       "label": {
         "es": "Opel España — Frontera Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Opel Spain — Frontera Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_opel_grandland": {
       "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
       "label": {
         "es": "Opel España — Grandland Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Opel Spain — Grandland Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_opel_mokka": {
       "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
       "label": {
         "es": "Opel España — Mokka Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Opel Spain — Mokka Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_peugeot_e_2008": {
       "url": "https://www.peugeot.es/comprar/ofertas-del-momento/e-2008.html",
       "label": {
         "es": "Peugeot España — E-2008: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Peugeot Spain — E-2008: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_peugeot_e_208": {
       "url": "https://www.peugeot.es/comprar/ofertas-del-momento/e-208.html",
       "label": {
         "es": "Peugeot España — E-208: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Peugeot Spain — E-208: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_peugeot_e_3008": {
       "url": "https://www.peugeot.es/comprar/ofertas-del-momento/e-3008.html",
       "label": {
         "es": "Peugeot España — E-3008: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Peugeot Spain — E-3008: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_peugeot_e_308": {
       "url": "https://www.peugeot.es/comprar/ofertas-del-momento/e-308.html",
       "label": {
         "es": "Peugeot España — E-308: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Peugeot Spain — E-308: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_peugeot_e_5008": {
       "url": "https://www.peugeot.es/comprar/ofertas-del-momento/e-5008.html",
       "label": {
         "es": "Peugeot España — E-5008: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Peugeot Spain — E-5008: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_peugeot_e_rifter": {
       "url": "https://www.peugeot.es/comprar/ofertas-del-momento/e-rifter.html",
       "label": {
         "es": "Peugeot España — E-Rifter: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Peugeot Spain — E-Rifter: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_polestar_2": {
       "url": "https://www.polestar.com/es/polestar-2/specifications/",
       "label": {
         "es": "Polestar España — 2: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Polestar Spain — 2: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_polestar_3": {
       "url": "https://www.polestar.com/es/polestar-3/specifications/",
       "label": {
         "es": "Polestar España — 3: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Polestar Spain — 3: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_polestar_4": {
       "url": "https://www.polestar.com/es/polestar-4/specifications/",
       "label": {
         "es": "Polestar España — 4: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Polestar Spain — 4: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_porsche_cayenne": {
       "url": "https://models.porsche.com/es-ES/model-start/cayenne",
       "label": {
         "es": "Porsche España — Cayenne Electric: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Porsche Spain — Cayenne Electric: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_porsche_macan": {
       "url": "https://models.porsche.com/es-ES/model-start/macan",
       "label": {
         "es": "Porsche España — Macan eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Porsche Spain — Macan eléctrico: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_porsche_taycan": {
       "url": "https://models.porsche.com/es-ES/model-start/taycan",
       "label": {
         "es": "Porsche España — Taycan: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Porsche Spain — Taycan: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_renault_megane": {
       "url": "https://www.renault.es/electricos/megane.html",
       "label": {
         "es": "Renault España — Mégane: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Renault Spain — Mégane: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_renault_scenic": {
       "url": "https://www.renault.es/electricos/scenic.html",
       "label": {
         "es": "Renault España — Scénic: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Renault Spain — Scénic: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_renault_twingo": {
       "url": "https://www.renault.es/electricos/twingo-e-tech-electrico/precios-versiones.html",
       "label": {
         "es": "Renault España — Twingo: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Renault Spain — Twingo: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_skoda_elroq": {
       "url": "https://www.skoda.es/modelos/elroq/elroq",
       "label": {
         "es": "Skoda España — Elroq: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Skoda Spain — Elroq: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_skoda_enyaq": {
       "url": "https://www.skoda.es/modelos/enyaq/enyaq",
       "label": {
         "es": "Skoda España — Enyaq: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Skoda Spain — Enyaq: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_skoda_epiq": {
       "url": "https://www.skoda.es/modelos/epiq/epiq",
       "label": {
         "es": "Skoda España — Epiq: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Skoda Spain — Epiq: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_skoda_peaq": {
       "url": "https://www.skoda.es/modelos/peaq/peaq",
       "label": {
         "es": "Skoda España — Peaq: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Skoda Spain — Peaq: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_smart_1": {
       "url": "https://es.smart.com/es/models/hashtag-one/",
       "label": {
         "es": "smart España — #1: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "smart Spain — #1: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_smart_3": {
       "url": "https://es.smart.com/es/models/hashtag-three/",
       "label": {
         "es": "smart España — #3: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "smart Spain — #3: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_smart_5": {
       "url": "https://es.smart.com/es/models/hashtag-five/",
       "label": {
         "es": "smart España — #5: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "smart Spain — #5: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_suzuki_e_vitara": {
       "url": "https://auto.suzuki.es/precios/evitara",
       "label": {
         "es": "Suzuki España — e Vitara: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Suzuki Spain — e Vitara: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_toyota_bz4x": {
       "url": "https://www.toyota.es/coches/gama-electrificada",
       "label": {
         "es": "Toyota España — bZ4X: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Toyota Spain — bZ4X: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_toyota_chr_plus": {
       "url": "https://www.toyota.es/coches/toyota-c-hr-plus/caracteristicas",
       "label": {
         "es": "Toyota España — C-HR+: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Toyota Spain — C-HR+: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_volvo_ec40": {
       "url": "https://www.volvocars.com/es/cars/ec40-electric/",
       "label": {
         "es": "Volvo España — EC40: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volvo Spain — EC40: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_volvo_es90": {
       "url": "https://www.volvocars.com/es/cars/es90-electric/",
       "label": {
         "es": "Volvo España — ES90: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volvo Spain — ES90: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_volvo_ex40": {
       "url": "https://www.volvocars.com/es/cars/ex40-electric/",
       "label": {
         "es": "Volvo España — EX40: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volvo Spain — EX40: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_volvo_ex60": {
       "url": "https://www.volvocars.com/es/cars/ex60-electric/",
       "label": {
         "es": "Volvo España — EX60: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volvo Spain — EX60: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_volvo_ex90": {
       "url": "https://www.volvocars.com/es/cars/ex90-electric/",
       "label": {
         "es": "Volvo España — EX90: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volvo Spain — EX90: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_vw_id_buzz": {
       "url": "https://www.volkswagen-comerciales.es/es/modelos/id-buzz.html",
       "label": {
         "es": "Volkswagen España — ID. Buzz: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volkswagen Spain — ID. Buzz: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_vw_id_cross": {
       "url": "https://www.volkswagen.es/es/modelos/id-cross.html",
       "label": {
         "es": "Volkswagen España — ID. Cross: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volkswagen Spain — ID. Cross: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_vw_id_polo": {
       "url": "https://www.volkswagen.es/es/modelos/id-polo.html",
       "label": {
         "es": "Volkswagen España — ID. Polo: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volkswagen Spain — ID. Polo: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_vw_id3": {
       "url": "https://www.volkswagen.es/es/modelos/id3-neo.html",
       "label": {
         "es": "Volkswagen España — ID.3 Neo: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volkswagen Spain — ID.3 Neo: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_vw_id4": {
       "url": "https://www.volkswagen.es/es/modelos/id4.html",
       "label": {
         "es": "Volkswagen España — ID.4: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volkswagen Spain — ID.4: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_vw_id7": {
       "url": "https://www.volkswagen.es/es/modelos/id7-tourer.html",
       "label": {
         "es": "Volkswagen España — ID.7 Tourer: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Volkswagen Spain — ID.7 Tourer: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_xpeng_g6": {
       "url": "https://www.xpeng-auto.es/g6",
       "label": {
         "es": "Xpeng España — G6: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Xpeng Spain — G6: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_xpeng_g9": {
       "url": "https://www.xpeng-auto.es/g9",
       "label": {
         "es": "Xpeng España — G9: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Xpeng Spain — G9: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_xpeng_p7_plus": {
       "url": "https://www.xpeng-auto.es/p7",
       "label": {
         "es": "Xpeng España — P7+: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Xpeng Spain — P7+: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_zeekr_7x": {
       "url": "https://zeekr.es/zeekr-7x",
       "label": {
         "es": "Zeekr España — 7X: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Zeekr Spain — 7X: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     },
     "m_zeekr_x": {
       "url": "https://zeekr.es/zeekr-x",
       "label": {
         "es": "Zeekr España — X: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Zeekr Spain — X: price and figures (read on 13 December 2026)"
-      }
+      },
+      "retrieved": "2026-12-13"
     }
   },
   "autoplus": {
