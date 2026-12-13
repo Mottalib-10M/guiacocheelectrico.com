@@ -1,6 +1,6 @@
 /** Cas tirés du texte du Real Decreto 609/2026 (Anexos II y III) : chaque borne testée des deux côtés. */
 import { describe, it, expect } from 'vitest';
-import { ayudaAutoPlus, calculoCompra, sinIva } from './autoplus';
+import { ayudaAutoPlus, ayudaVersion, calculoCompra, conPrecio, entrada, modelo, MODELOS, sinIva } from './autoplus';
 
 const base = { tipo: 'BEV' as const, montajeUE: false, bateriaUE: false, comprador: 'particular' as const };
 describe('Programa Auto+ — fórmula del Anexo II', () => {
@@ -23,4 +23,11 @@ describe('Línea 2 — Anexo III', () => {
 describe('precio con IVA', () => {
   it('21 % de IVA : 36 300 € con IVA = 30 000 € sin IVA', () => expect(sinIva(36300)).toBeCloseTo(30000, 6));
   it('descuento sin IVA restado antes de la ayuda', () => { const r = calculoCompra({ precioConIva: 55660, descuentoSinIva: 1000, tipo: 'BEV', montajeUE: true, bateriaUE: true, comprador: 'particular' }); expect(r.base).toBeCloseTo(45000, 6); expect(r.ayuda).toBe(4050); });
+});
+describe('Lista Blanca por versión', () => {
+  it('Kia EV2 : la batería pequeña no suma la batería europea, la grande sí', () => { const m = modelo('kia-ev2'); expect(m.versiones.map((v) => ayudaVersion(m, v).ayuda)).toEqual([4050, 4500]); });
+});
+describe('autonomía junto a un precio « desde »', () => {
+  it('la versión de entrada es la del precio más bajo, con su propia autonomía', () => { for (const m of MODELOS.filter(conPrecio)) { const e = entrada(m); expect(e.precio).toBe(Math.min(...m.versiones.map((v) => v.precio ?? Infinity))); expect(m.versiones).toContain(e); } });
+  it('casos conocidos : Volvo EX30 337 km, Kia EV3 436 km', () => expect(['volvo-ex30', 'kia-ev3'].map((i) => entrada(modelo(i)).wltp)).toEqual([337, 436]));
 });

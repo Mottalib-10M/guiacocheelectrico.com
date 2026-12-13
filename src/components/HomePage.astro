@@ -62,7 +62,8 @@ const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-ele
     </div>
   </Marco></Fragment>
   <section class="mt-4" aria-labelledby="buscados"><div class="cabecera-seccion"><h2 id="buscados" class="text-2xl font-bold">{es ? 'Los coches eléctricos más buscados' : 'The most searched electric cars'}</h2><a href={catalogo}>{es ? 'Todos los modelos' : 'Every model'}</a></div>
-    <div class="rejilla corta">{buscados.map((m, i) => <TarjetaModelo m={m} lang={lang} eager={i < 4} />)}</div></section>
+    <div class="rejilla corta">{buscados.map((m, i) => <TarjetaModelo m={m} lang={lang} eager={i < 4} />)}</div>
+    <p class="mt-3 text-sm text-navy-700">{es ? 'Precio y autonomía oficial (WLTP) de la versión más barata. Plan Auto+: la ayuda que correspondería a un particular, hoy solo con lista de espera.' : 'Price and official (WLTP) range of the cheapest version. Grant: what a private buyer would be due from Plan Auto+, waiting list only today.'}</p></section>
   <section class="mt-10" aria-labelledby="baratos"><div class="cabecera-seccion"><h2 id="baratos" class="text-2xl font-bold">{es ? 'Los más baratos, sin contar ayudas' : 'The cheapest, before grants'}</h2><a href={route('coches-electricos-baratos', lang)}>{es ? 'Más coches baratos' : 'More cheap cars'}</a></div>
     <div class="rejilla corta">{baratos.map((m) => <TarjetaModelo m={m} lang={lang} />)}</div></section>
   <section class="mt-10" aria-labelledby="necesidad"><h2 id="necesidad" class="mb-4 text-2xl font-bold">{es ? '¿Para qué lo quieres?' : 'What do you need it for?'}</h2>

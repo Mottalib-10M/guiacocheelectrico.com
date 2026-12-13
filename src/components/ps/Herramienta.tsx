@@ -98,7 +98,7 @@ export default function Herramienta({ id, lang, modo, methodHref, suite }: Props
   if (modo === 'ayuda') {
     const tipoEf: Tipo = m ? m.tipo : tipo;
     const mUE = m ? !!m.listaBlanca?.montaje : montaje === 'si';
-    const bUE = m ? !!m.listaBlanca?.bateria : bateria === 'si';
+    const bUE = m ? v?.bateriaUE ?? !!m.listaBlanca?.bateria : bateria === 'si';
     const r = M.calculoCompra({ precioConIva: precio, descuentoSinIva: M.sinIva(descuento), tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador, plazas: m?.plazas });
     const nom = m ? `${M.nombre(m)}${v && m.versiones.length > 1 ? ` ${v.nombre}` : ''}` : T('tu coche', 'your car');
     const campos: ReactNode[] = [];
@@ -115,9 +115,9 @@ export default function Herramienta({ id, lang, modo, methodHref, suite }: Props
     form = G(...campos);
     champs.push({ options: [] }, {}, {}, { options: [] });
     suppose = T(`Ejemplo: ${M.nombre(M.modelo(EX.modelo))} a precio de marca, comprado por un particular`, `Example: ${M.nombre(M.modelo(EX.modelo))} at the brand’s price, bought by a private buyer`);
-    const ue = m ? (m.listaBlanca ? (m.listaBlanca.bateria ? T('En la Lista Blanca con batería europea', 'On the white list with a European battery') : T('En la Lista Blanca, batería no europea', 'On the white list, battery not European')) : T('No figura en la Lista Blanca', 'Not on the white list')) : '';
+    const ue = m ? (m.listaBlanca ? (bUE ? T('En la Lista Blanca con batería europea', 'On the white list with a European battery') : T('En la Lista Blanca, batería no europea', 'On the white list, battery not European')) : T('No figura en la Lista Blanca', 'Not on the white list')) : '';
     result = precio <= 0 ? <>
-      <Head label={T(`Programa Auto+ · ${nom}`, `Programa Auto+ · ${nom}`)} value={T('Escribe el precio', 'Type the price')} sub={m && !M.conPrecio(m) ? T(`${m.marca} no publica el precio fuera de su configurador: escríbelo para ver la ayuda.`, `${m.marca} only shows the price in its configurator: type it to see the grant.`) : T('Sin precio no hay nada que calcular.', 'Without a price there is nothing to work out.')} />
+      <Head label={T(`Programa Auto+ · ${nom}`, `Programa Auto+ · ${nom}`)} value={T('Escribe el precio', 'Type the price')} sub={m && !M.conPrecio(m) ? T(`${m.marca} no publica un precio al contado que sirva: escribe el de tu presupuesto para ver la ayuda.`, `${m.marca} publishes no usable cash price: type the one in your quote to see the grant.`) : T('Sin precio no hay nada que calcular.', 'Without a price there is nothing to work out.')} />
       <Note>{privacidad}</Note>
       <Rows rows={[[T(`Hasta ${$(P.autoplus.criterios.limiteBajo * (1 + P.autoplus.iva))} con IVA`, `Up to ${$(P.autoplus.criterios.limiteBajo * (1 + P.autoplus.iva))} with VAT`), $(M.ayudaAutoPlus({ precioSinImpuestos: P.autoplus.criterios.limiteBajo, tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador }).ayuda)], [T(`Hasta ${$(P.autoplus.criterios.limiteAlto * (1 + P.autoplus.iva))} con IVA`, `Up to ${$(P.autoplus.criterios.limiteAlto * (1 + P.autoplus.iva))} with VAT`), $(M.ayudaAutoPlus({ precioSinImpuestos: P.autoplus.criterios.limiteAlto, tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador }).ayuda)]]} />
       <Fondos />

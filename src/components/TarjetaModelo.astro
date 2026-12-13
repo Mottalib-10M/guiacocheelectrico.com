@@ -13,7 +13,7 @@ const v = M.entrada(m), a = M.ayudaEntrada(m), f = m.foto;
 const pq = `/fotos/480/${f.file}`;
 const cifras: Array<[string, string]> = [
   [v.precio == null ? '—' : M.eur(v.precio, lang), v.precio == null ? (es ? 'sin publicar' : 'not published') : (es ? 'desde' : 'from')],
-  [M.km(v.wltp, lang), 'WLTP'],
+  [M.km(v.wltp, lang), es ? 'autonomía' : 'range'],
   [a ? M.eur(a.ayuda, lang) : '—', es ? 'Plan Auto+' : 'grant'],
 ];
 const Tag = datos ? 'article' : 'a';
