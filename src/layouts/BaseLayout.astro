@@ -45,6 +45,8 @@ const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {/* Les valeurs saisies vivent dans l'adresse : elles ne partent pas vers la mesure d'audience avec le referrer. */}
+    <meta name="referrer" content="strict-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

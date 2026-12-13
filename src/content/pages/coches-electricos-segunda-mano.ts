@@ -5,7 +5,7 @@ export default defineGuide({
   sources: ['boe_rd609', 'mintur_qa', 'boe_conv_l1'],
   related: ['plan-auto-plus', 'precio-coche-electrico', 'coches-electricos-baratos', 'coches-electricos-europeos'],
   es: {
-    slug: 'coches-electricos-segunda-mano', nav: 'Segunda mano', card: 'Seminuevos que todavía pueden cobrar el Plan Auto+, y los que no.',
+    slug: 'coches-electricos-segunda-mano', nav: 'Segunda mano', card: 'Qué seminuevos admite el Plan Auto+, hoy en lista de espera, y cuáles no.',
     title: 'Coches eléctricos de segunda mano 2026: ayuda Plan Auto+',
     description: 'Coches eléctricos de segunda mano y Plan Auto+: qué seminuevos entran como «otros vehículos», el plazo de 12 meses, el concesionario y cuánto daría la ayuda.',
     h1: 'Coches eléctricos de segunda mano: cuándo un seminuevo cobra el Plan Auto+',
@@ -25,7 +25,7 @@ export default defineGuide({
 <p>La ficha técnica y el permiso de circulación definitivos, con la fecha de primera matriculación; la factura a tu nombre; y la confirmación de que la unidad no cobró ayuda con un titular anterior. Con eso tienes los datos que pide la solicitud del Ministerio.</p>`,
   },
   en: {
-    slug: 'used-electric-cars', nav: 'Used', card: 'Nearly-new cars that can still get Plan Auto+, and those that cannot.',
+    slug: 'used-electric-cars', nav: 'Used', card: 'Which nearly-new cars Plan Auto+ accepts (waiting list for now), and which it does not.',
     title: 'Used electric cars in Spain: Plan Auto+ grant rules 2026',
     description: 'Used electric cars and Plan Auto+ in Spain: which nearly-new cars qualify as “other vehicles”, the 12-month window, the dealer rule and what the grant would be.',
     h1: 'Used electric cars: when a nearly-new car gets the Plan Auto+ grant',

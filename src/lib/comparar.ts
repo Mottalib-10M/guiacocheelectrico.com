@@ -1,7 +1,7 @@
 /** Comparación de dos o tres modelos : tabla, veredicto y « para quién », la misma en los duelos escritos (build) y en la
  *  herramienta « Tu duelo » (navegador). Un dato que falta se escribe « no publicado » ; un criterio sin dato en algún
  *  modelo no se decide, y un empate tampoco. Versiones de entrada. */
-import { nombre, entrada, ayudaEntrada, deduccionCoche, num, eur, km, kmVersion, type Modelo, type Lang, type Categoria } from './engine/autoplus';
+import { nombre, entrada, ayudaEntrada, deduccionCoche, precioDudoso, num, eur, km, kmVersion, type Modelo, type Lang, type Categoria } from './engine/autoplus';
 
 const T = (l: Lang, es: string, en: string) => (l === 'es' ? es : en);
 export const NP = (l: Lang) => T(l, 'no publicado', 'not published');
@@ -15,7 +15,7 @@ export const listaBlanca = (m: Modelo, l: Lang) => (!m.listaBlanca ? 'No' : m.li
 /** Los datos de un modelo, en el mismo orden en todas partes (ficha, catálogo, duelos). */
 export const DATOS: Array<{ id: string; l: { es: string; en: string }; f: (m: Modelo, l: Lang) => string }> = [
   { id: 'version', l: { es: 'Versión comparada', en: 'Version compared' }, f: (m) => entrada(m).nombre },
-  { id: 'precio', l: { es: 'Precio con IVA, sin ayudas', en: 'Price with VAT, before grants' }, f: (m, l) => { const p = entrada(m).precio; return p == null ? NP(l) : eur(p, l); } },
+  { id: 'precio', l: { es: 'Precio con IVA, sin ayudas', en: 'Price with VAT, before grants' }, f: (m, l) => { const p = entrada(m).precio; return p == null ? NP(l) : eur(p, l) + (precioDudoso(m) ? T(l, ' (la marca no aclara si resta ayudas)', ' (the brand does not say if a grant is deducted)') : ''); } },
   { id: 'tipo', l: { es: 'Qué precio es', en: 'What price it is' }, f: (m, l) => m.financiado ? T(l, 'con financiación de la marca', 'with the brand’s finance') : ({ catalogo: T(l, 'catálogo de motor.es, sin descuentos', 'motor.es list price, no discounts'), tarifa: T(l, 'tarifa sin promociones', 'list price, no promotions'), oferta: T(l, 'oferta de la marca, antes de restar ayudas', 'brand offer, before any grant is deducted'), contado: T(l, 'al contado, con promoción', 'cash, with promotion'), anunciado: m.tarifa ? T(l, 'oferta de la marca en su web; no aclara si resta ayudas', 'brand offer on its website; it does not say if a grant is deducted') : T(l, '«desde» de la web', '“from” price on the website') } as Record<string, string>)[m.tipoPrecio ?? ''] ?? NP(l) },
   { id: 'tarifa', l: { es: 'Tarifa (precio de catálogo, sin descuentos)', en: 'List price before discounts' }, f: (m, l) => (m.tarifa == null ? T(l, 'no encontrada para esta versión', 'not found for this version') : eur(m.tarifa, l)) },
   { id: 'ayuda', l: { es: 'Plan Auto+ de un particular (lista de espera)', en: 'Plan Auto+ for a private buyer (waiting list)' }, f: (m, l) => { const a = ayudaEntrada(m); return !a ? T(l, 'depende del precio', 'depends on the price') : a.elegible ? eur(a.ayuda, l) : T(l, 'sin ayuda: pasa del tope de precio', 'none: over the price cap'); } },
