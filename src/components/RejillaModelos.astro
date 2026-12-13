@@ -1,6 +1,6 @@
 ---
 /** Rejilla de modelos con filtros y orden. Sin JavaScript se ven todas las tarjetas, en el orden de la página.
- *  `catalogo` : buscador, marca y datos desplegables en cada tarjeta (página central del sitio). */
+ *  `catalogo` : buscador, marca y, para los modelos sin página, ventana con todos los datos (página central del sitio). */
 import * as M from '../lib/engine/autoplus';
 import { CAT } from '../lib/comparar';
 import TarjetaModelo from './TarjetaModelo.astro';
@@ -38,16 +38,35 @@ const muchos = ms.length > 4;
   {!maletero && <p class="mt-1 text-sm text-navy-800">{es ? 'Ayuda del Plan Auto+: hoy no hay fondos, solo lista de espera. No la restes del precio.' : 'Grant: no funds today, waiting list only. Do not deduct it from the price.'}</p>}
   <p data-nada hidden class="mt-2 text-navy-900">{es ? 'Ningún modelo cumple todo. Sube el precio o baja la autonomía.' : 'No model meets every filter. Raise the price or lower the range.'}</p></div>
   <div class="rejilla mt-3" data-tarjetas data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} maletero={maletero} eager={eager && i < 4} />)}</div>
+  {catalogo && <dialog class="ventana" data-ventana aria-labelledby="ventana-nombre"><button type="button" class="ventana-cerrar" data-cerrar aria-label={es ? 'Cerrar' : 'Close'}>×</button><div data-contenido></div></dialog>}
   <p class="mt-4 text-sm text-navy-700">{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca o, si así lo indica la tarjeta, el catálogo de motor.es (13 de diciembre de 2026); los que exigen financiación lo dicen y van al final al ordenar por precio. Autonomía de esa misma versión en el ensayo oficial WLTP; en autovía o con frío harás menos. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website or, where the card says so, the motor.es catalogue (13 December 2026); prices that require finance say so and come last when sorting by price. Range of that same version in the official WLTP test; expect less on motorways or in the cold. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
 </div>
 <script>
   import { limpiar } from '../lib/texto';
   document.querySelectorAll<HTMLElement>('[data-rejilla]').forEach((caja) => {
     const f = caja.querySelector<HTMLFormElement>('[data-filtros]'); const tarjetas = caja.querySelector<HTMLElement>('[data-tarjetas]')!;
+    /** Modelo sin página : un clic en cualquier punto de la tarjeta abre la foto grande y todos los datos. */
+    const ventana = caja.querySelector<HTMLDialogElement>('[data-ventana]');
+    const abrir = (t: HTMLElement) => {
+      const datos = t.querySelector('[data-datos]');
+      if (!ventana || !datos) return;
+      const foto = t.querySelector('img')!.cloneNode() as HTMLImageElement; foto.sizes = '(max-width: 760px) 100vw, 720px'; foto.loading = 'eager';
+      const titulo = document.createElement('h2'); titulo.id = 'ventana-nombre'; titulo.textContent = t.querySelector('h3')!.textContent;
+      ventana.querySelector('[data-contenido]')!.replaceChildren(foto, titulo, ...['.tarjeta-datos', '.tarjeta-aviso'].map((s) => t.querySelector(s)!.cloneNode(true)), datos.cloneNode(true));
+      if (!ventana.open) ventana.showModal();
+      ventana.scrollTop = 0;
+    };
+    tarjetas.addEventListener('click', (e) => {
+      const s = (e.target as HTMLElement).closest('summary');
+      if (s && ventana) { e.preventDefault(); abrir(s.closest<HTMLElement>('.tarjeta')!); }
+    });
+    ventana?.addEventListener('click', (e) => { if (e.target === ventana || (e.target as HTMLElement).closest('[data-cerrar]')) ventana.close(); });
+    // Sin el #id, el mismo enlace vuelve a abrir la ventana.
+    ventana?.addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
     const abrirAncla = () => {
       const t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
       if (!t || !tarjetas.contains(t)) return;
-      t.querySelector('details')?.setAttribute('open', ''); t.scrollIntoView({ block: 'center' });
+      t.scrollIntoView({ block: 'center', behavior: 'instant' }); abrir(t);
     };
     if (f) {
       const rango = new Map((tarjetas.dataset.rango ?? '').split(' ').map((id, i) => [id, i]));
