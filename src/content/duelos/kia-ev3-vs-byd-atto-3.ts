@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'kia-ev3', b: 'byd-atto-3', order: 19,
+  nav: 'Kia EV3 o BYD Atto 3', card: 'Un SUV compacto contra el siguiente escalón de BYD.',
+  title: 'Kia EV3 vs BYD Atto 3 Evo: tamaño, autonomía y tarifa',
+  description: 'Kia EV3 vs BYD Atto 3 Evo en España: 4,30 y 4,46 metros, 436 y 510 km WLTP, 204 y 313 CV, la tarifa de cada uno y cuándo conviene el EV3 de batería grande.',
+  h1: 'Kia EV3 o BYD Atto 3 Evo: cuándo merece la pena subir un escalón',
+  intro: (h, a, b) => `En el Kia EV3 vs BYD Atto 3 hay ${h.eur(b.tarifa - a.tarifa)} entre tarifas sin descuentos. Por ese dinero el BYD da hasta ${h.num(b.v.wltp - a.v.wltp)} km más, ${h.num(b.v.potenciaCv! - a.v.potenciaCv!)} CV extra y ${h.num((b.m.largo! - a.m.largo!) * 100)} cm de largo.`,
+  resume: (h, a, b) => `No son exactamente de la misma talla, pero en los concesionarios compiten por el mismo comprador: alguien con un presupuesto de treinta y tantos mil euros que quiere un SUV y no un urbano. El Atto 3 Evo es la versión renovada del coche con el que BYD se dio a conocer en España, y ya no se parece a aquel: ${h.num(b.v.potenciaCv!)} CV, ${h.num(b.v.bateria!, 1)} kWh y hasta ${h.km(b.v.wltp)} WLTP. El EV3 de entrada es más modesto, con ${h.num(a.v.potenciaCv!)} CV, ${h.num(a.v.bateria!, 1)} kWh y ${h.km(a.v.wltp)}. La comparación honrada pide mirar también el EV3 de 81,4 kWh: cuesta 36 000 euros en la web de Kia, casi lo que pide BYD al contado por el Atto 3, ${h.eur(b.precio)}, y homologa 605 km. Con esa versión la ventaja de autonomía cambia de lado. En espacio de carga la distancia es pequeña, ${h.num(a.m.maletero!)} y ${h.num(b.m.maletero!)} litros. Ninguno está en la Lista Blanca, así que la ayuda de un particular sería de ${h.eur(a.a!.ayuda)} en los dos casos. Hasta noviembre de 2026 se matricularon ${h.num(a.m.ventas!)} EV3 y ${h.num(b.m.ventas!)} Atto 3, cifra que mezcla el modelo antiguo y el Evo.`,
+  faqs: (h, a, b) => [
+    { q: '¿En qué se diferencia el Atto 3 Evo del Atto 3 anterior?', a: `El Evo es el que se pide nuevo hoy: ${h.num(b.v.potenciaCv!)} CV en la versión Design y una batería de ${h.num(b.v.bateria!, 1)} kWh. El Atto 3 que verás de ocasión tiene menos potencia y menos autonomía. Si comparas con un anuncio de segunda mano, pide la fecha de matriculación y la capacidad de la batería.` },
+    { q: '¿Qué tiene más autonomía, el Kia EV3 o el Atto 3?', a: `Depende de la versión. En las de entrada, el BYD, con hasta ${h.km(b.v.wltp)} frente a ${h.km(a.v.wltp)}. Pero el EV3 de 81,4 kWh sube a 605 km y queda por encima de cualquier Atto 3 del catálogo. Compara siempre a igual dinero, no a igual nombre.` },
+    { q: '¿Se nota la diferencia de tamaño entre el EV3 y el Atto 3?', a: `Son ${h.num((b.m.largo! - a.m.largo!) * 100)} centímetros de largo. En el garaje, sí; en el maletero, poco: ${h.num(b.m.maletero! - a.m.maletero!)} litros más en el BYD. Donde hay que fijarse es en la plaza central trasera. Lleva a tres personas a la prueba y sal de dudas en cinco minutos.` },
+  ],
+  body: (h, a, b) => `
+<h2>Kia EV3 vs BYD Atto 3 con el mismo dinero</h2>
+<p>Pon 36 000 euros sobre la mesa. En Kia compras el EV3 Air de 81,4 kWh, con 605 km. En BYD, el Atto 3 Evo Design, con 510 y bastante más empuje. El primero es para quien viaja; el segundo, para quien valora el tamaño y la respuesta del motor. Las dos cifras salen de la web de cada marca, pero Kia no detalla qué incluye la suya, así que confírmalas.</p>
+<h2>El consumo los iguala</h2>
+<p>${h.num(a.v.consumo!, 1)} kWh cada 100 km el Kia y ${h.num(b.v.consumo!, 1)} el BYD: prácticamente lo mismo, pese a los caballos de diferencia. En el uso diario, el recibo no te dirá cuál tienes.</p>
+<h2>Cuándo no elegir ninguno</h2>
+<p>Si te basta con un coche más pequeño, el ${h.a('byd-atto-2', 'BYD Atto 2')} tiene casi la autonomía del EV3 de entrada. Si vas a depender de la ayuda, el ${h.a('skoda-elroq', 'Skoda Elroq')} es de fabricación europea y sumaría ${h.eur(4500)}, aunque su mejor precio exige financiar.</p>` });

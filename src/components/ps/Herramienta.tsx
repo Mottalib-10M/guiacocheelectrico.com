@@ -20,7 +20,7 @@ const EX = P.exemple.valeurs;
 type Fila = [string, string] | [string, string, boolean];
 const OTRO = 'otro';
 
-function Botones({ id, label, options, value, onChange, help }: { id: string; label: string; options: Array<[string, string]>; value: string; onChange: (v: string) => void; help?: string }) {
+export function Botones({ id, label, options, value, onChange, help }: { id: string; label: string; options: Array<[string, string]>; value: string; onChange: (v: string) => void; help?: string }) {
   return (
     <div className="grid grid-rows-subgrid row-span-3 content-start gap-y-0 sm:col-span-2">
       <p aria-hidden="true" className="mb-1 block text-sm font-medium text-navy-700">{label}</p>

@@ -1,7 +1,7 @@
 /** Comparación de dos o tres modelos : tabla, veredicto y « para quién », la misma en los duelos escritos (build) y en la
  *  herramienta « Tu duelo » (navegador). Un dato que falta se escribe « no publicado » ; un criterio sin dato en algún
  *  modelo no se decide, y un empate tampoco. Versiones de entrada. */
-import { nombre, entrada, ayudaEntrada, num, eur, km, kmVersion, type Modelo, type Lang, type Categoria } from './engine/autoplus';
+import { nombre, entrada, ayudaEntrada, deduccionCoche, num, eur, km, kmVersion, type Modelo, type Lang, type Categoria } from './engine/autoplus';
 
 const T = (l: Lang, es: string, en: string) => (l === 'es' ? es : en);
 export const NP = (l: Lang) => T(l, 'no publicado', 'not published');
@@ -20,6 +20,7 @@ export const DATOS: Array<{ id: string; l: { es: string; en: string }; f: (m: Mo
   { id: 'tarifa', l: { es: 'Tarifa sin descuentos', en: 'List price before discounts' }, f: (m, l) => (m.tarifa == null ? T(l, 'no encontrada para esta versión', 'not found for this version') : eur(m.tarifa, l)) },
   { id: 'ayuda', l: { es: 'Plan Auto+ de un particular (lista de espera)', en: 'Plan Auto+ for a private buyer (waiting list)' }, f: (m, l) => { const a = ayudaEntrada(m); return !a ? T(l, 'depende del precio', 'depends on the price') : a.elegible ? eur(a.ayuda, l) : T(l, 'sin ayuda: pasa del tope de precio', 'none: over the price cap'); } },
   { id: 'neto', l: { es: 'Coste si se cobra la ayuda', en: 'Cost if the grant is paid' }, f: (m, l) => { const a = ayudaEntrada(m); return a ? eur(a.neto, l) : NP(l); } },
+  { id: 'irpf', l: { es: 'Deducción del IRPF si lo matriculas en 2026, sin otra ayuda', en: 'Income-tax deduction if registered in 2026, with no other grant' }, f: (m, l) => { const p = entrada(m).precio; return p == null ? NP(l) : eur(deduccionCoche(p), l); } },
   { id: 'wltp', l: { es: 'Autonomía WLTP combinada', en: 'Combined WLTP range' }, f: (m, l) => kmVersion(entrada(m), l) },
   { id: 'bateria', l: { es: 'Batería', en: 'Battery' }, f: bat },
   { id: 'consumo', l: { es: 'Consumo WLTP', en: 'WLTP consumption' }, f: (m, l) => { const c = entrada(m).consumo; return c == null ? NP(l) : `${num(c, l, 1)} kWh/100 km`; } },

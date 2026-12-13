@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'tesla-model-y', b: 'byd-sealion-7', order: 16,
+  nav: 'Model Y o Sealion 7', card: 'El SUV de referencia contra el más potente de BYD.',
+  title: 'Tesla Model Y vs BYD Sealion 7: consumo, precio y ayuda',
+  description: 'Tesla Model Y vs BYD Sealion 7 en España: 525 km WLTP frente a 482, 14 y 19,9 kWh cada 100 km, 7000 euros entre tarifas, potencia de carga y Plan Auto+.',
+  h1: 'Tesla Model Y o BYD Sealion 7: más batería no siempre es más autonomía',
+  intro: (h, a, b) => `En el Tesla Model Y vs BYD Sealion 7, la tarifa del Tesla es ${h.eur(b.tarifa - a.tarifa)} más baja y su autonomía, ${h.num(a.v.wltp - b.v.wltp)} km mayor. El BYD responde con más potencia de motor y de carga, y con una oferta al contado de ${h.eur(b.precio)}.`,
+  resume: (h, a, b) => `El Sealion 7 es el coche con el que BYD quiere quitarle clientes al Model Y, y sobre el papel tiene con qué: ${h.num(b.v.potenciaCv!)} CV en la versión de acceso, una batería de ${h.num(b.v.bateria!, 1)} kWh y hasta ${h.num(b.v.dc!)} kW en carga rápida. El problema aparece en la fila del consumo. Homologa ${h.num(b.v.consumo!, 1)} kWh cada 100 km, contra ${h.num(a.v.consumo!, 1)} del Tesla, es decir, un ${h.num((b.v.consumo! / a.v.consumo! - 1) * 100)} % más. Por eso, con una batería de las mayores de su precio, se queda en ${h.km(b.v.wltp)} y el Model Y llega a ${h.km(a.v.wltp)}. Esa diferencia se paga dos veces: en cada recarga y en la ayuda, porque el Model Y se monta en la Unión Europea y suma ${h.eur(a.a!.ayuda)} del Plan Auto+, mientras que el BYD, que no está en la Lista Blanca y pasa de ${h.eur(35000)} sin IVA, baja a ${h.eur(b.a!.ayuda)}. BYD lo compensa con promociones: su web pide ${h.eur(b.precio)} al contado sobre una tarifa de ${h.eur(b.tarifa)}. Entre enero y noviembre de 2026 se matricularon ${h.num(a.m.ventas!)} Model Y y ${h.num(b.m.ventas!)} Sealion 7.`,
+  faqs: (h, a, b) => [
+    { q: '¿Cuánto más gasta el Sealion 7 que el Model Y?', a: `${h.num(b.v.consumo! - a.v.consumo!, 1)} kWh cada 100 km, según la homologación WLTP. En 15 000 km al año son casi ${h.num((b.v.consumo! - a.v.consumo!) * 150)} kWh más. Multiplícalo por lo que pagas en casa o en la calle: en cargadores rápidos de autovía, donde el kWh es caro, la diferencia pesa de verdad.` },
+    { q: '¿Cuál carga más deprisa, el Tesla Model Y o el Sealion 7?', a: `Por potencia máxima, el BYD: ${h.num(b.v.dc!)} kW contra ${h.num(a.v.dc!)} según los datos que publican. Pero el tiempo del 10 al 80 % no lo hemos encontrado para estas versiones, y es el que cuenta. El Tesla, además, necesita meter menos energía para hacer los mismos kilómetros.` },
+    { q: '¿El BYD Sealion 7 pierde parte del Plan Auto+ por su precio?', a: `Sí. Al contado se queda en ${h.eur(h.M.sinIva(b.precio))} sin IVA, por encima de los ${h.eur(35000)} del tramo alto. Un particular tendría derecho a ${h.eur(b.a!.ayuda)}, y no a 3375. Para bajar de ese escalón haría falta un descuento de más de ${h.eur(h.M.sinIva(b.precio) - 35000)} sin IVA.` },
+  ],
+  body: (h, a, b) => `
+<h2>Tesla Model Y vs BYD Sealion 7 por dentro</h2>
+<p>Miden casi lo mismo, ${h.num(a.m.largo!, 2)} y ${h.num(b.m.largo!, 2)} metros, y los dos son de cinco plazas. El Tesla concentra casi todos los mandos en la pantalla central, y hay quien se adapta en un día y quien no lo soporta. Conduce media hora cada uno antes de decidir. Los litros de maletero no los comparamos: no tenemos una cifra homologada igual para los dos.</p>
+<h2>La potencia que no vas a usar</h2>
+<p>Con ${h.num(b.v.potenciaCv!)} CV el Sealion 7 sobra para cualquier uso normal. Si la aceleración no es tu criterio, no pagues por ella. El Sealion 7 de tracción total sube de precio y baja a 456 km.</p>
+<h2>Si quieres un BYD más sensato</h2>
+<p>El ${h.a('byd-atto-3', 'Atto 3 Evo')} cuesta menos, gasta menos y homologa más kilómetros que el Sealion 7, con un maletero de 490 litros. Y si lo que te convence es el tamaño, el ${h.a('xpeng-g6', 'Xpeng G6')} está en la Lista Blanca.</p>` });

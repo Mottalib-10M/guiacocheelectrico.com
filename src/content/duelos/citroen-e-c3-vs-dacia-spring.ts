@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'citroen-e-c3', b: 'dacia-spring', order: 29,
+  nav: 'Citroën ë-C3 o Spring', card: 'Un coche de cinco plazas por el precio de uno de cuatro.',
+  title: 'Citroën ë-C3 vs Dacia Spring: más coche por igual dinero',
+  description: 'Citroën ë-C3 vs Dacia Spring en España: tarifas iguales, 212 y 225 km WLTP, cinco plazas frente a cuatro, 400 litros contra 308 y 1125 euros más de ayuda.',
+  h1: 'Citroën ë-C3 o Dacia Spring: treinta centímetros que no se pagan',
+  intro: (h, a, b) => `En el Citroën ë-C3 vs Dacia Spring las tarifas son casi iguales, ${h.eur(a.tarifa)} y ${h.eur(b.tarifa)}. El Citroën es ${h.num((a.m.largo! - b.m.largo!) * 100)} cm más largo, tiene una plaza más y sumaría ${h.eur(a.a!.ayuda - b.a!.ayuda)} más de ayuda; el Dacia llega un poco más lejos.`,
+  resume: (h, a, b) => `Esta comparación sale muchas veces en los buscadores porque los dos son sinónimo de eléctrico barato, pero no son el mismo tipo de coche. El Spring es un urbano de ${h.num(b.m.largo!, 2)} metros y cuatro plazas, ligero y fácil de dejar en cualquier sitio. El ë-C3 es un utilitario completo de ${h.num(a.m.largo!, 2)} metros, con cinco plazas y ${h.num(a.m.maletero!)} litros de maletero. Lo llamativo es que la tarifa sin descuentos sea prácticamente la misma. En la batería tampoco hay un abismo: ${h.num(a.v.bateria!)} kWh el Citroën y ${h.num(b.v.bateria!, 1)} el Dacia. El coche más grande gasta más y por eso se queda en ${h.km(a.v.wltp)}, ${h.num(b.v.wltp - a.v.wltp)} menos que el Spring. La ayuda agranda la ventaja del francés: se fabrica en Europa con batería europea y tendría derecho a ${h.eur(a.a!.ayuda)}, contra ${h.eur(b.a!.ayuda)} del Dacia. Los compradores lo han entendido: ${h.num(a.m.ventas!)} ë-C3 matriculados entre enero y noviembre de 2026, frente a ${h.num(b.m.ventas!)} Spring. Al Dacia le queda un argumento serio, el tamaño, para quien aparca cada noche en una calle del centro y va casi siempre solo.`,
+  faqs: (h, a, b) => [
+    { q: '¿Qué ë-C3 comprar si quiero más autonomía que un Spring?', a: `El de autonomía confort, con 44 kWh y 322 km WLTP en el catálogo de motor.es. Su tarifa empieza en 23 266 euros, unos 2600 más que el de 30 kWh. Admite 100 kW de carga rápida en lugar de ${h.num(a.v.dc!)}. Para quien sale de la ciudad, es el ë-C3 que tiene sentido.` },
+    { q: '¿El Spring gasta menos que el ë-C3?', a: `Tiene que gastar menos, porque es más corto, más ligero y con menos batería llega más lejos. Para el ë-C3 la homologación da ${h.num(a.v.consumo!, 1)} kWh cada 100 km. Para el Spring de 100 CV no hemos encontrado la cifra publicada en España, así que no ponemos una. En euros al año la diferencia será pequeña.` },
+    { q: '¿Cuál es mejor como segundo coche, el ë-C3 o el Spring?', a: `Si el primer coche es grande, el Spring hace bien el papel de recadero: ocupa poco y consume poco. Si el segundo coche lleva niños al colegio a diario, el ë-C3, por la quinta plaza y los ${h.num(a.m.maletero!)} litros. A igualdad de tarifa, pagar lo mismo por menos coche solo compensa si el tamaño es tu problema.` },
+  ],
+  body: (h, a, b) => `
+<h2>Citroën ë-C3 vs Dacia Spring: las ofertas engañan al revés</h2>
+<p>El anuncio del Spring, 11 559 euros, deja muy atrás al del Citroën. Pero resta la ayuda del Estado, 800 euros de certificado de ahorro energético y exige financiar. Citroën anuncia 17 250 al contado con el certificado incluido. Pide los dos sin préstamo y sin ayudas y verás que la distancia desaparece o cambia de signo.</p>
+<h2>Seguridad y confort</h2>
+<p>Son coches de dos generaciones distintas. Consulta los resultados de Euro NCAP de cada uno en su web, con el año de la prueba, porque las exigencias cambian y una puntuación de hace cinco años no se compara con una actual. Es un minuto y vale más que cualquier opinión.</p>
+<h2>Si el presupuesto es este</h2>
+<p>Entre 20 000 y 25 000 euros hay más candidatos: el ${h.a('fiat-grande-panda', 'Fiat Grande Panda')}, que comparte base con el ë-C3, o el ${h.a('renault-twingo', 'Renault Twingo')}. Los tienes ordenados en ${h.a('coches-electricos-baratos', 'coches eléctricos baratos')}.</p>` });

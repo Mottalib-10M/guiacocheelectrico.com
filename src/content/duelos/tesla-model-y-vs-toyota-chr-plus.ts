@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'tesla-model-y', b: 'toyota-chr-plus', order: 17,
+  nav: 'Model Y o C-HR+', card: 'El superventas de Tesla y el eléctrico que Toyota ha hecho bien.',
+  title: 'Tesla Model Y vs Toyota C-HR+: autonomía, tamaño y ayuda',
+  description: 'Tesla Model Y vs Toyota C-HR+ en España: 525 km WLTP y hasta 607, veintiséis centímetros de diferencia, tarifas sin descuentos, carga rápida y Plan Auto+.',
+  h1: 'Tesla Model Y o Toyota C-HR+: espacio para todos o kilómetros para dos',
+  intro: (h, a, b) => `En el Tesla Model Y vs Toyota C-HR+, las tarifas se parecen, ${h.eur(a.tarifa)} y ${h.eur(b.tarifa)}, y el Toyota homologa hasta ${h.num(b.v.wltp - a.v.wltp)} km más. El Tesla es ${h.num((a.m.largo! - b.m.largo!) * 100)} cm más largo y se monta en Europa.`,
+  resume: (h, a, b) => `Durante años Toyota llegó tarde al coche eléctrico; con el C-HR+ ha recuperado terreno. Es ya uno de los cinco eléctricos más matriculados de España, con ${h.num(b.m.ventas!)} unidades de enero a noviembre de 2026, y su argumento es la batería: ${h.num(b.v.bateria!)} kWh que le dan hasta ${h.km(b.v.wltp)} WLTP. El Model Y, con ${h.num(a.m.ventas!)}, responde con ${h.km(a.v.wltp)} y bastante más coche. Ahí está el verdadero dilema. El Toyota mide ${h.num(b.m.largo!, 2)} metros, tiene la caída del techo de un cupé y declara ${h.num(b.m.maletero!)} litros; es un coche de pareja que admite niños. El Tesla, con ${h.num(a.m.largo!, 2)} metros, es un coche familiar. En consumo están muy cerca, ${h.num(b.v.consumo!, 1)} contra ${h.num(a.v.consumo!, 1)} kWh cada 100 km. En precio, la tarifa del Toyota es algo más baja y la marca la rebaja a ${h.eur(b.precio)} al contado. El Plan Auto+ juega al revés: el Model Y está en la Lista Blanca por su montaje europeo y sumaría ${h.eur(a.a!.ayuda)}; el C-HR+ no figura y se queda en ${h.eur(b.a!.ayuda)}, en los dos casos con lista de espera.`,
+  faqs: (h, a, b) => [
+    { q: '¿Qué autonomía real tiene el Toyota C-HR+?', a: `Toyota anuncia hasta ${h.km(b.v.wltp)} en ciclo WLTP para el Advance de 77 kWh. Ese «hasta» depende de la configuración: el catálogo de motor.es da 600 km a la misma versión. En autovía o con frío harás menos, como con cualquier eléctrico, y Toyota no publica esa cifra.` },
+    { q: '¿Cuánto tarda en cargar el Toyota C-HR+?', a: `La marca da ${h.num(b.v.dcMin!)} minutos del 10 al 80 % en un cargador rápido que entregue ${h.num(b.v.dc!)} kW. Para el Model Y de entrada no hemos encontrado un tiempo equivalente publicado, solo la potencia máxima, ${h.num(a.v.dc!)} kW. Con baterías tan grandes, en casa cargarás una vez por semana.` },
+    { q: '¿El Toyota C-HR+ es lo mismo que el C-HR híbrido?', a: 'No. Comparten nombre y aire de familia, pero el C-HR+ es eléctrico puro y algo más largo. El C-HR sin el signo «más» sigue siendo híbrido, con gasolina. En los portales de ocasión se mezclan a menudo: comprueba que el anuncio diga 77 kWh o «100 % eléctrico».' },
+  ],
+  body: (h, a, b) => `
+<h2>Tesla Model Y vs Toyota C-HR+ para una familia</h2>
+<p>Con dos sillas infantiles y maletas, gana el Tesla sin discusión: hay más sitio para las rodillas y el portón abre un hueco mayor. En el Toyota la ventanilla trasera sube y el techo baja, así que un adolescente alto irá encogido. Si los asientos de atrás los usa el perro o la compra, esa pega desaparece.</p>
+<h2>Dos maneras de comprar</h2>
+<p>Tesla vende por internet con precio cerrado. Toyota vende en concesionario, con una oferta al contado y otra más baja si financias: la propia web cita 34 875 euros en ese caso. Pide las dos cifras por escrito. Y cuenta los talleres que tienes a menos de media hora: ahí Toyota parte con muchos años de ventaja.</p>
+<h2>Alternativas a medio camino</h2>
+<p>El ${h.a('kia-ev3', 'Kia EV3')} con la batería grande llega a 605 km y mide 4,30 metros. El ${h.a('toyota-bz4x', 'Toyota bZ4X')} es el hermano amplio del C-HR+, con 452 litros de maletero. Y si el Tesla te convence pero no su forma de SUV, el ${h.a('tesla-model-3', 'Model 3')} cuesta menos y gasta menos.</p>` });

@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'byd-dolphin-surf', b: 'renault-5', order: 15,
+  nav: 'Dolphin Surf o Renault 5', card: 'El urbano chino barato contra el francés de moda.',
+  title: 'BYD Dolphin Surf vs Renault 5: lo que pagas de más y por qué',
+  description: 'BYD Dolphin Surf vs Renault 5 en España: 8000 euros entre sus tarifas, 220 km WLTP frente a 315, plazas, ayuda del Plan Auto+ y para quién compensa cada uno.',
+  h1: 'BYD Dolphin Surf o Renault 5: pagar por el coche o por el coche que te gusta',
+  intro: (h, a, b) => `En el BYD Dolphin Surf vs Renault 5 hay ${h.eur(b.tarifa - a.tarifa)} entre las dos tarifas sin descuentos. A cambio, el francés da ${h.num(b.v.wltp - a.v.wltp)} km más, cinco plazas y una ayuda ${h.eur(b.a!.ayuda - a.a!.ayuda)} más alta, si se cobra.`,
+  resume: (h, a, b) => `Parecen rivales porque miden casi lo mismo, ${h.num(a.m.largo!, 2)} y ${h.num(b.m.largo!, 2)} metros, pero se compran por motivos distintos. El Dolphin Surf es la respuesta a «quiero gastar lo mínimo en un eléctrico nuevo»: batería de ${h.num(a.v.bateria!)} kWh, ${h.num(a.v.potenciaCv!)} CV y cuatro plazas. El Renault 5 es la respuesta a «quiero este coche»: ${h.num(b.v.bateria!)} kWh, ${h.num(b.v.potenciaCv!)} CV, cinco plazas y un diseño por el que la gente se gira. Los números ayudan a poner precio a ese capricho. Entre tarifas hay ${h.eur(b.tarifa - a.tarifa)}. La ayuda recorta una parte, porque el Renault se fabrica en Europa con batería europea y sumaría ${h.eur(b.a!.ayuda)}, mientras que el BYD se queda en ${h.eur(a.a!.ayuda)}; hoy ese dinero está en lista de espera. El consumo también juega a favor del francés, ${h.num(b.v.consumo!, 1)} kWh cada 100 km contra ${h.num(a.v.consumo!, 1)}, aunque para pagar la diferencia con electricidad harían falta muchísimos años. Si el coche no va a salir de la ciudad, el BYD cumple. Si va a ser el único de la casa, los kilómetros extra del Renault dejan de ser un lujo.`,
+  faqs: (h, a, b) => [
+    { q: '¿Compensa pagar más por el Renault 5 que por el Dolphin Surf?', a: `Compensa si usas lo que pagas: la quinta plaza, los ${h.km(b.v.wltp)} de autonomía o viajes de vez en cuando. Para ir y volver del trabajo dentro de la ciudad, el Dolphin Surf hace lo mismo por ${h.eur(b.tarifa - a.tarifa)} menos de tarifa. El diseño vale lo que tú decidas que vale.` },
+    { q: '¿Hay un Renault 5 más barato para acercarse al BYD?', a: `Sí. El acabado Five, de 95 CV y la misma batería, tiene una tarifa de 24 588 euros en el catálogo de motor.es. La web de Renault nos dio el evolution de ${h.eur(b.tarifa)}, que es el que usamos en la tabla. Pregunta por el Five si el precio es lo único que te frena.` },
+    { q: '¿El Dolphin Surf con batería grande alcanza al Renault 5?', a: `En kilómetros, sí: el Boost de 43,2 kWh homologa 322 km según el IDAE, los mismos que el Renault sobre el papel. Pero su tarifa es de 24 140 euros en motor.es, así que la ventaja de precio se reduce a la mitad y sigue teniendo ${h.num(a.v.potenciaCv!)} CV.` },
+  ],
+  body: (h, a, b) => `
+<h2>BYD Dolphin Surf vs Renault 5 si es tu único coche</h2>
+<p>Un viaje de 200 km por autovía obliga a parar al Dolphin Surf de entrada y deja al Renault 5 en el límite. Ninguno es un coche de vacaciones, pero uno de los dos permite una escapada sin hacer cuentas en cada salida. Si tienes otro coche en casa, este punto se cae solo.</p>
+<h2>Maletero y plazas</h2>
+<p>El maletero es casi idéntico: ${h.num(a.m.maletero!)} y ${h.num(b.m.maletero!)} litros. La diferencia está en la homologación, cuatro plazas contra cinco. En el Renault la quinta es estrecha, pero existe, y eso evita el problema legal de llevar a uno más.</p>
+<h2>Qué mirar en cada oferta</h2>
+<p>Renault enseña un precio financiado, con su financiera y 800 euros de certificado de ahorro energético ya restados. BYD enseña otro, también financiado, y uno al contado más alto. Pide los dos presupuestos sin préstamo. Entre medias está el ${h.a('renault-twingo', 'Renault Twingo')}, que quizá sea el verdadero rival del BYD.</p>` });

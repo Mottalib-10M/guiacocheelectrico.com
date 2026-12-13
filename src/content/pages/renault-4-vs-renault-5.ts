@@ -27,24 +27,4 @@ export default defineGuide({
 <h2>Elegir por uso</h2>
 <p>Para ciudad y trayectos cortos, el ${h.a('renault-5', 'Renault 5')}. Para una familia con carrito, perro o maletas, el ${h.a('renault-4', 'Renault 4')}. Si vas a viajar a menudo, cualquiera de los dos con la batería de 52 kWh: con la de 40 kWh las paradas serán más frecuentes.</p>`,
   },
-  en: {
-    slug: 'renault-4-vs-renault-5', nav: 'Compare Renault 4 and 5', card: 'Same battery, two bodies: what changes and what does not.',
-    title: 'Renault 4 vs Renault 5 electric: price, boot and grant',
-    description: 'Renault 4 vs Renault 5 electric in Spain: the same 40 kWh battery in two bodies. Price without promotions, boot, WLTP range, charging and the Plan Auto+ grant.',
-    h1: 'Renault 4 or Renault 5 electric: what the extra money buys',
-    intro: (h) => { const { va, vb } = par(h); return `In the Renault 4 vs Renault 5 electric choice, with the same 40 kWh battery, the 4 costs ${h.eur(vb.precio! - va.precio!)} more without promotions and the grant is the same for both. The question is whether you need its boot.`; },
-    resume: (h) => { const { a, b, va, vb, ra } = par(h); return `In their entry versions the Renault 5 and Renault 4 E-Tech share the 40 kWh battery and the 120 hp motor, according to Renault Spain’s spec sheets, and both are on the Programa Auto+ white list with European assembly and battery. For a private buyer that means the full grant, ${h.eur(ra.ayuda)}, for both, since they also stay under €35,000 before VAT. What changes is the body: the 4 is ${h.num(b.largo!, 2)} metres long against ${h.num(a.largo!, 2)} for the 5 and has ${h.num(b.maletero! - a.maletero!)} litres more boot (${h.num(b.maletero!)} against ${h.num(a.maletero!)}). In return it costs ${h.eur(vb.precio! - va.precio!)} more on the website’s prices without promotions and quotes ${h.km(va.wltp - vb.wltp)} less WLTP range. One point in its favour that Renault only publishes for the 4 in this version: fast charging at up to ${h.num(vb.dc!)} kW. For the 40 kWh 5, the Spanish site gives no figure.`; },
-    faqs: (h) => [
-      { q: 'Do the Renault 4 and Renault 5 have the same battery?', a: 'In the entry evolution versions, yes: 40 kWh and 120 hp in both, according to Renault Spain. Both are also offered with a 52 kWh, 150 hp battery; with it the 5 quotes 430 km WLTP and the 4, 415 km.' },
-      { q: 'Which of the two gets more Plan Auto+?', a: 'Neither: both would get €4,500 as a private buyer. They are on the white list with European assembly and battery and their pre-VAT price is under €35,000, so they score 100% of the Royal Decree 609/2026 formula, the highest share any car can reach.' },
-      { q: 'Is the Renault 4 worth the extra money?', a: 'If the 5’s boot is too small for you, yes: the 4 has almost a hundred litres more and is a 4.14-metre crossover. If the car is for town and you travel alone or as a couple, the 5 is shorter, cheaper and has slightly more range on the same battery.' },
-    ],
-    body: (h) => `
-<h2>Renault 4 vs Renault 5 electric: two prices on Renault’s website</h2>
-<p>Renault advertises the 5 “from €24,863” and the 4 “from €26,673”, but those prices require Renault finance and include €800 of energy-saving certificate and December promotions. The table uses the price without promotions from the same page, which compares better with other brands.</p>
-<h2>What makes them equal for the grant</h2>
-<p>The ${h.a('coches-electricos-europeos', 'white list')} of 2 December 2026 includes “R5 E-TECH eléctrico” and “R4 E-TECH eléctrico”, with both declarations. If the ministry revoked one, both would lose the same share of the grant.</p>
-<h2>Choosing by use</h2>
-<p>For town and short trips, the ${h.a('renault-5', 'Renault 5')}. For a family with a pushchair, a dog or luggage, the ${h.a('renault-4', 'Renault 4')}. If you will travel often, either with the 52 kWh battery: with the 40 kWh one you will stop more often.</p>`,
-  },
 });

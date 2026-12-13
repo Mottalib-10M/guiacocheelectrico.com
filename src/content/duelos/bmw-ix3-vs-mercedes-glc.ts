@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'bmw-ix3', b: 'mercedes-glc', order: 30,
+  nav: 'BMW iX3 o Mercedes GLC', card: 'Dos SUV alemanes de 320 kW que cargan en veinte minutos.',
+  title: 'BMW iX3 vs Mercedes GLC eléctrico: autonomía y precio',
+  description: 'BMW iX3 vs Mercedes GLC eléctrico en España: 645 y 666 km WLTP, 21 y 22 minutos de carga rápida, 320 y 489 CV, consumo, precio de cada web y sin Plan Auto+.',
+  h1: 'BMW iX3 o Mercedes GLC eléctrico: dos versiones que no son equivalentes',
+  intro: (h, a, b) => `El BMW iX3 vs Mercedes GLC compara ${h.eur(a.precio)} en la web de BMW con un «desde» de ${h.eur(b.precio)} en la de Mercedes, que no explica qué incluye. La autonomía, la carga y el maletero son casi iguales; la potencia y la tracción, no.`,
+  resume: (h, a, b) => `Antes de mirar el precio hay que mirar la versión. El BMW es el iX3 40, de propulsión trasera y ${h.num(a.v.potenciaCv!)} CV. El Mercedes es el GLC 400 4MATIC, con tracción total y ${h.num(b.v.potenciaCv!)} CV, el único con precio en la web española el día que la leímos. Por eso no tiene sentido decir que uno es más barato que el otro: el rival lógico del GLC sería el iX3 50 xDrive, con una tarifa de 72 490 euros en motor.es. Con esa advertencia, los dos son de lo mejor que se puede comprar para viajar. Homologan ${h.km(a.v.wltp)} y ${h.km(b.v.wltp)} WLTP, aceptan ${h.num(a.v.dc!)} y ${h.num(b.v.dc!)} kW y completan del 10 al 80 % en ${h.num(a.v.dcMin!)} y ${h.num(b.v.dcMin!)} minutos según sus marcas. La diferencia técnica está en el gasto: ${h.num(a.v.consumo!, 1)} kWh cada 100 km el BMW y ${h.num(b.v.consumo!, 1)} el Mercedes, que lo compensa con una batería de ${h.num(b.v.bateria!)} kWh en lugar de ${h.num(a.v.bateria!, 1)}. El maletero es idéntico, ${h.num(a.m.maletero!)} litros. Y la ayuda no existe para ninguno, porque los dos superan los ${h.eur(45000)} sin IVA.`,
+  faqs: (h, a, b) => [
+    { q: '¿El BMW iX3 o el GLC eléctrico tienen Plan Auto+?', a: `No, ninguno. El tope para un turismo es de ${h.eur(45000)} sin IVA, y el iX3 40 queda en ${h.eur(h.M.sinIva(a.precio))} y el GLC en ${h.eur(h.M.sinIva(b.precio))}. Da igual que el BMW esté en la Lista Blanca. Como empresa o autónomo tampoco: el límite de precio es el mismo.` },
+    { q: '¿Cuál gasta menos en autopista, el iX3 o el GLC?', a: `La homologación favorece al BMW por ${h.num(b.v.consumo! - a.v.consumo!, 1)} kWh cada 100 km, en parte porque comparamos un propulsión con un tracción total más potente. En autopista los dos gastarán bastante más que esa cifra. Ninguna marca publica el consumo a 120 km/h, así que fíate de una prueba larga.` },
+    { q: '¿Qué maletero tienen el iX3 y el GLC eléctricos?', a: `Los dos declaran ${h.num(a.m.maletero!)} litros con los asientos en su sitio. Añaden un hueco delantero pequeño para los cables, que conviene usar: así no hay que sacar las maletas en cada parada. En largo tampoco se separan mucho, ${h.num(a.m.largo!, 2)} y ${h.num(b.m.largo!, 2)} metros.` },
+  ],
+  body: (h, a, b) => `
+<h2>BMW iX3 vs Mercedes GLC a igual equipamiento</h2>
+<p>En estas marcas el precio de entrada es el principio de la conversación. Configura los dos con lo mismo: asistentes, bomba de calor, techo, asientos y llantas. Imprime los dos resultados y réstalos. Es habitual que la distancia cambie en varios miles de euros respecto a los precios de la portada.</p>
+<h2>Empresa, renting y fiscalidad</h2>
+<p>Buena parte de estos coches se paga con una cuota. Si los conduces por trabajo, mira la cuota sin IVA y qué parte puedes deducir, que depende del uso profesional demostrable. Lo explicamos en ${h.a('renting-coche-electrico', 'renting de coche eléctrico')}, con una calculadora para comparar con la compra.</p>
+<h2>Alternativas por menos dinero</h2>
+<p>El ${h.a('tesla-model-y', 'Tesla Model Y')} cuesta más de veinte mil euros menos y sigue siendo el que más se vende. El ${h.a('volvo-ex60', 'Volvo EX60')} carga a 350 kW y parte de 64 900. Y si quieres un BMW sin llegar ahí, el ${h.a('bmw-ix1', 'iX1')} baja de 48 000 al contado.</p>` });

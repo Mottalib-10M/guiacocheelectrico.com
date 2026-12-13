@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'kia-ev3', b: 'byd-atto-2', order: 18,
+  nav: 'Kia EV3 o BYD Atto 2', card: 'Mismo tamaño, misma tarifa y casi la misma autonomía.',
+  title: 'Kia EV3 vs BYD Atto 2: autonomía, maletero y garantía',
+  description: 'Kia EV3 vs BYD Atto 2 en España: 436 y 430 km WLTP, 460 y 450 litros, tarifas casi iguales, qué batería grande ofrece cada uno y cómo desempatar en 2026.',
+  h1: 'Kia EV3 o BYD Atto 2: cómo se desempata un empate',
+  intro: (h, a, b) => `El Kia EV3 vs BYD Atto 2 es un empate en casi todo: tarifas de ${h.eur(a.tarifa)} y ${h.eur(b.tarifa)}, ${h.num(a.v.wltp)} y ${h.num(b.v.wltp)} km WLTP y un centímetro de diferencia. Lo que separa a los dos está en el consumo y en las versiones de arriba.`,
+  resume: (h, a, b) => `Pocas parejas se parecen tanto. Los dos son SUV de ${h.num(a.m.largo!, 2)} metros, los dos declaran unos 450 litros de maletero, ninguno figura en la Lista Blanca y los dos tendrían derecho a ${h.eur(a.a!.ayuda)} del Plan Auto+. Hasta la tarifa sin descuentos es casi calcada. El detalle está en cómo llega cada uno a su autonomía: el Kia necesita ${h.num(a.v.bateria!, 1)} kWh para hacer ${h.km(a.v.wltp)}, mientras que el BYD monta ${h.num(b.v.bateria!, 1)} para quedarse en ${h.km(b.v.wltp)}. Dicho de otro modo, el EV3 gasta ${h.num(a.v.consumo!, 1)} kWh cada 100 km y el Atto 2, ${h.num(b.v.consumo!, 1)}. La otra diferencia es el margen de crecimiento. Kia vende el mismo coche con 81,4 kWh y 605 km por 36 000 euros en su web; BYD no tiene nada por encima del Comfort en este modelo. Las matriculaciones tampoco desempatan con claridad: ${h.num(a.m.ventas!)} EV3 y ${h.num(b.m.ventas!)} Atto 2 de enero a noviembre de 2026. Con el papel tan igualado, decide lo que el papel no dice: el concesionario que tienes cerca, el plazo de entrega y cuál te resulta más cómodo.`,
+  faqs: (h, a, b) => [
+    { q: '¿Cuál es más barato hoy, el EV3 o el Atto 2?', a: `Con los precios de sus webs, el Kia parte de ${h.eur(a.precio)} y el BYD, de ${h.eur(b.precio)} al contado. Kia no explica qué promoción lleva dentro su cifra, así que no las damos por equivalentes. En tarifa sin descuentos están a menos de cien euros: lo que decidirá es el presupuesto por escrito.` },
+    { q: '¿Merece la pena el Kia EV3 de batería grande?', a: `Si viajas, sí. Pasa de ${h.num(a.v.wltp)} a 605 km WLTP por 4770 euros más según la web de Kia. Son unos 28 euros por cada kilómetro de más. Si el coche duerme en casa y hace ciudad, esos euros están mejor en un punto de carga.` },
+    { q: '¿El BYD Atto 2 barato del que hablan los anuncios es este?', a: `No siempre. Existe una versión Active con 45,1 kWh y 312 km, y otra Boost, con tarifas de unos 30 000 y 32 000 euros en motor.es. La que comparamos es la Comfort de ${h.num(b.v.bateria!, 1)} kWh, la única con precio en la web de BYD el día de la lectura.` },
+  ],
+  body: (h, a, b) => `
+<h2>Kia EV3 vs BYD Atto 2: lo que no dice la tabla</h2>
+<p>Las garantías son largas en los dos casos, pero no cubren lo mismo: pregunta por separado los años del coche, los de la batería y el porcentaje de capacidad garantizado. Pide también el precio de la primera revisión. Son tres preguntas que cualquier comercial responde en un minuto y que los folletos esconden.</p>
+<h2>El consumo, en euros</h2>
+<p>La diferencia es de ${h.num(b.v.consumo! - a.v.consumo!, 1)} kWh cada 100 km. En 15 000 km anuales son unos ${h.num((b.v.consumo! - a.v.consumo!) * 150)} kWh: con tarifa doméstica nocturna, el precio de una cena. No elijas por esto. Elige por el asiento, la postura y lo que ves por el retrovisor, que solo se juzga en la prueba.</p>
+<h2>Si ninguno te termina de convencer</h2>
+<p>El ${h.a('skoda-elroq', 'Skoda Elroq')} es más largo y se fabrica en Europa, con ${h.eur(4500)} de ayuda potencial. El ${h.a('leapmotor-b10', 'Leapmotor B10')} ofrece 20 centímetros más por menos dinero si financias. Y dentro de Kia, el ${h.a('kia-ev2', 'EV2')} baja de 27 000 euros en la web de la marca.</p>` });

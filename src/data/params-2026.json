@@ -1275,6 +1275,150 @@
         "en": "Zeekr Spain — X: price and figures (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
+    },
+    "boe_irpf": {
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+      "label": {
+        "es": "BOE — Ley 35/2006 del IRPF, disposición adicional 58.ª (deducción por vehículo eléctrico y punto de recarga), texto consolidado",
+        "en": "BOE — Income tax Act 35/2006, additional provision 58"
+      },
+      "published": "2026-12-13"
+    },
+    "aeat_irpf": {
+      "url": "https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026/principales-novedades-tributarias-introducidas-real-marzo.html",
+      "label": {
+        "es": "Agencia Tributaria — Novedades del IRPF 2026: Real Decreto-ley 7/2026",
+        "en": "Spanish tax agency — Income tax changes 2026"
+      },
+      "published": "2026-12-13"
+    },
+    "boe_iva": {
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740",
+      "label": {
+        "es": "BOE — Ley 37/1992 del IVA, artículo 95 (vehículos afectos a la actividad)",
+        "en": "BOE — VAT Act 37/1992, article 95"
+      },
+      "published": "2026-12-13"
+    },
+    "boe_haciendas": {
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-4214",
+      "label": {
+        "es": "BOE — Ley Reguladora de las Haciendas Locales, artículo 95.6 (bonificaciones del impuesto de circulación)",
+        "en": "BOE — Local finance Act, article 95.6"
+      },
+      "published": "2026-12-13"
+    },
+    "aeat_asturias": {
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-vehiculos-electricos.html",
+      "label": {
+        "es": "Agencia Tributaria — Deducción autonómica de Asturias por vehículo eléctrico (Renta 2025)",
+        "en": "Spanish tax agency — Asturias regional deduction"
+      },
+      "published": "2026-12-13"
+    },
+    "aeat_cyl": {
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-movilidad-sostenible.html",
+      "label": {
+        "es": "Agencia Tributaria — Deducción de Castilla y León por movilidad sostenible (Renta 2025)",
+        "en": "Spanish tax agency — Castile and León regional deduction"
+      },
+      "published": "2026-12-13"
+    },
+    "aeat_murcia": {
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-adquisicion-vehiculos-electricos.html",
+      "label": {
+        "es": "Agencia Tributaria — Deducción de la Región de Murcia por vehículo eléctrico (Renta 2025)",
+        "en": "Spanish tax agency — Murcia regional deduction"
+      },
+      "published": "2026-12-13"
+    },
+    "aeat_rioja": {
+      "url": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/adquisicion-vehiculos-electricos-nuevos.html",
+      "label": {
+        "es": "Agencia Tributaria — Deducción de La Rioja por vehículo eléctrico (Renta 2025)",
+        "en": "Spanish tax agency — La Rioja regional deduction"
+      },
+      "published": "2026-12-13"
+    },
+    "inega": {
+      "url": "https://www.inega.gal/es/ayudas/plan-renova-tu-vehiculo-ano-2026",
+      "label": {
+        "es": "Inega (Xunta de Galicia) — Plan Renova o teu Vehículo 2026",
+        "en": "Inega (Galicia) — Vehicle renewal plan 2026"
+      },
+      "published": "2026-12-13"
+    },
+    "cam_mueve": {
+      "url": "https://www.comunidad.madrid/medio-ambiente/plan-mueve-madrid-ayudas-fomento-movilidad-sostenible-accesible-todos-comunidad-madrid",
+      "label": {
+        "es": "Comunidad de Madrid — Plan Mueve Madrid",
+        "en": "Madrid region — Plan Mueve Madrid"
+      },
+      "published": "2026-12-13"
+    },
+    "cambia360": {
+      "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/03/19/BOCM-20260319-56.PDF",
+      "label": {
+        "es": "BOCM — Ayuntamiento de Madrid, convocatoria Cambia 360 de turismos para 2026",
+        "en": "Madrid city council — Cambia 360 call for cars, 2026"
+      },
+      "published": "2026-03-19"
+    },
+    "tximista": {
+      "url": "https://www.ecoticias.com/movilidad-electrica/plan-tximista-auto-2027-navarra-7-millones-coche-electrico",
+      "label": {
+        "es": "Ecoticias — Plan Tximista Auto 2027 anunciado por el Gobierno de Navarra (prensa)",
+        "en": "Ecoticias — Navarre’s Tximista Auto 2027 plan (press)"
+      },
+      "published": "2026-12-02"
+    },
+    "ivtm_madrid": {
+      "url": "https://transparencia.madrid.es/UnidadWeb/UGNormativas/Normativa/HUELLANORMATIVA/Fiscales/2026/IVTM/Ficheros/InformeDireccionGeneralPresupuestos20251009.pdf",
+      "label": {
+        "es": "Ayuntamiento de Madrid — Informe sobre la ordenanza del IVTM para 2026",
+        "en": "Madrid city council — Report on the 2026 road-tax ordinance"
+      },
+      "published": "2025-10-09"
+    },
+    "dgt_etiqueta": {
+      "url": "https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/distintivo-ambiental/",
+      "label": {
+        "es": "DGT — Distintivo ambiental",
+        "en": "DGT — Environmental label"
+      },
+      "published": "2026-12-13"
+    },
+    "bde_consumo": {
+      "url": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/pdf/a1903.pdf",
+      "label": {
+        "es": "Banco de España — Boletín Estadístico 19.3, tipos de nuevas operaciones de crédito a hogares (octubre de 2026)",
+        "en": "Bank of Spain — Statistical Bulletin 19.3, October 2026"
+      },
+      "published": "2026-12-13"
+    },
+    "coches_renting": {
+      "url": "https://www.coches.com/renting-coches/electricos.htm",
+      "label": {
+        "es": "Coches.com — Ofertas de renting de coches eléctricos, leídas el 13 de diciembre de 2026",
+        "en": "Coches.com — Electric car renting offers, read on 13 December 2026"
+      },
+      "published": "2026-12-13"
+    },
+    "km77_nov": {
+      "url": "https://www.km77.com/revista/ventas-de-coches/datos-ventas-de-coches-en-espana-noviembre-2026/",
+      "label": {
+        "es": "km77 — Matriculaciones en España, noviembre de 2026 (datos de ANFAC)",
+        "en": "km77 — Spanish registrations, November 2026"
+      },
+      "published": "2026-12-01"
+    },
+    "ue_derechos": {
+      "url": "https://trade.ec.europa.eu/access-to-markets/es/news/la-comision-europea-impone-derechos-compensatorios-las-importaciones-de-vehiculos-electricos-de",
+      "label": {
+        "es": "Comisión Europea — Derechos compensatorios a los vehículos eléctricos de China",
+        "en": "European Commission — Countervailing duties on electric vehicles from China"
+      },
+      "published": "2024-10-30"
     }
   },
   "autoplus": {
@@ -8334,7 +8478,60 @@
       "comprador": "particular",
       "presupuesto": 30000,
       "kmDia": 40,
-      "mesesMatriculacion": 6
+      "mesesMatriculacion": 6,
+      "gastosCoche": 900,
+      "cargador": 1200
     }
-  }
+  },
+  "irpf": {
+    "_fuente": "boe_irpf",
+    "tipo": 0.15,
+    "baseCoche": 20000,
+    "baseCargador": 4000,
+    "hasta": "2026-12-31",
+    "pagoACuenta": 0.25,
+    "limiteEntrega": "2028-12-31"
+  },
+  "financiacion": {
+    "_fuente": "bde_consumo",
+    "tedrConsumo": 6.85,
+    "mes": "2026-10"
+  },
+  "renting": [
+    {
+      "modelo": "nissan-micra",
+      "version": "Standard Range Acenta 40 kWh",
+      "cuota": 417,
+      "meses": 60,
+      "km": 10000
+    },
+    {
+      "modelo": "ford-puma",
+      "version": "Gen-E 43 kWh",
+      "cuota": 529,
+      "meses": 48,
+      "km": 10000
+    },
+    {
+      "modelo": "volvo-ex30",
+      "version": "Single Motor Core",
+      "cuota": 529,
+      "meses": 48,
+      "km": 15000
+    },
+    {
+      "modelo": "ford-explorer",
+      "version": "Style 58 kWh",
+      "cuota": 553,
+      "meses": 60,
+      "km": 10000
+    },
+    {
+      "modelo": "omoda-5",
+      "version": "EV Confort",
+      "cuota": 571,
+      "meses": 60,
+      "km": 10000
+    }
+  ]
 }

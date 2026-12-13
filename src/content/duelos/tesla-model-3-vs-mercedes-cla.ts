@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'tesla-model-3', b: 'mercedes-cla', order: 27,
+  nav: 'Model 3 o Mercedes CLA', card: 'Las dos berlinas que menos gastan, a once mil euros de distancia.',
+  title: 'Tesla Model 3 vs Mercedes CLA: consumo, carga y precio',
+  description: 'Tesla Model 3 vs Mercedes CLA eléctrico en España: 572 y 541 km WLTP, 12,2 y 12,3 kWh cada 100 km, 682 litros frente a 405, carga rápida y precio de cada uno.',
+  h1: 'Tesla Model 3 o Mercedes CLA: la eficiencia tiene dos precios',
+  intro: (h, a, b) => `En el Tesla Model 3 vs Mercedes CLA el consumo es idéntico, ${h.num(a.v.consumo!, 1)} y ${h.num(b.v.consumo!, 1)} kWh cada 100 km. El precio no: ${h.eur(a.precio)} de tarifa el Tesla y ${h.eur(b.precio)} «desde» en la web de Mercedes, que no explica qué incluye.`,
+  resume: (h, a, b) => `Hasta hace poco el Model 3 no tenía rival en eficiencia. El CLA eléctrico lo ha alcanzado: con ${h.num(b.v.bateria!)} kWh homologa ${h.km(b.v.wltp)}, mientras que el Tesla necesita ${h.num(a.v.bateria!)} para llegar a ${h.km(a.v.wltp)}. Miden lo mismo, ${h.num(a.m.largo!, 2)} metros, y los dos son berlinas bajas con asiento de viaje. A partir de ahí se separan. El Mercedes carga a ${h.num(b.v.dc!)} kW y la marca da ${h.num(b.v.dcMin!)} minutos del 10 al 80 %, un tiempo que Tesla no detalla para su versión de entrada. También se fabrica en Europa con batería europea, y está en la Lista Blanca. Pero esa ventaja choca con el precio: al pasar de ${h.eur(35000)} sin IVA cae al tramo bajo y su ayuda se queda en ${h.eur(b.a!.ayuda)}, frente a ${h.eur(a.a!.ayuda)} del Tesla. La diferencia entre las dos cifras publicadas es grande, aunque no son del mismo tipo: la del Tesla es la tarifa de catálogo y la del Mercedes, un «desde» sin nota. Donde el Model 3 gana sin discusión es en espacio de carga, ${h.num(a.m.maletero!)} litros contra ${h.num(b.m.maletero!)}. En matriculaciones, ${h.num(a.m.ventas!)} a ${h.num(b.m.ventas!)}.`,
+  faqs: (h, a, b) => [
+    { q: '¿Merece la pena pagar más por el Mercedes CLA eléctrico?', a: `Si haces muchos kilómetros de autovía, los ${h.num(b.v.dcMin!)} minutos de carga y los ${h.num(b.v.dc!)} kW son una ventaja real. También pesa tener un taller de la marca en casi cada capital. Si el coche va a dormir y cargar en casa, el Tesla hace lo mismo con el mismo gasto y deja dinero para otra cosa.` },
+    { q: '¿Cuál tiene más maletero, el Model 3 o el CLA?', a: `El Tesla: ${h.num(a.m.maletero!)} litros contra ${h.num(b.m.maletero!)}. Ojo con el método, porque la cifra de Tesla suma el compartimento delantero. Aun descontándolo sigue por delante. Los dos tienen tapa y no portón, de modo que una caja grande puede no entrar aunque sobren litros.` },
+    { q: '¿Qué Plan Auto+ le toca a un Mercedes CLA eléctrico?', a: `${h.eur(b.a!.ayuda)} para un particular, el 90 % del máximo. Tiene montaje y batería europeos, pero su precio sin IVA, ${h.eur(h.M.sinIva(b.precio))}, pasa del primer tope. Con extras hay que vigilar el segundo: por encima de ${h.eur(45000)} sin IVA no hay ayuda. Y hoy, recuerda, solo queda lista de espera.` },
+  ],
+  body: (h, a, b) => `
+<h2>Tesla Model 3 vs Mercedes CLA en un Madrid-Barcelona</h2>
+<p>Son algo más de 600 km. Ninguno llega sin parar a velocidad de autovía. El Tesla gana algo de margen antes de la primera parada; el Mercedes recupera el tiempo en el cargador, si encuentras uno que dé la potencia que admite. Esa es la condición: un coche de ${h.num(b.v.dc!)} kW en un poste de 50 carga como cualquier otro.</p>
+<h2>La red de carga</h2>
+<p>Tesla tiene la suya y la ha abierto en buena parte a otras marcas. El CLA usa un sistema de 800 voltios, así que pregunta a Mercedes en qué puntos de 400 puede cargar tu unidad. Mira después en el mapa los que hay en tus rutas habituales, antes de dar por buena la ventaja de uno u otro.</p>
+<h2>Si el presupuesto manda</h2>
+<p>Por debajo del Mercedes hay berlinas con más coche: el ${h.a('byd-seal', 'BYD Seal')}, al contado por menos de 39 000 euros, y el ${h.a('mazda-6e', 'Mazda 6e')}, de 4,92 metros. Por encima, el ${h.a('bmw-i4', 'BMW i4')} juega la carta de la tradición.</p>` });

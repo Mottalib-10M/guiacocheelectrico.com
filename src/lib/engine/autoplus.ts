@@ -153,3 +153,26 @@ export function fecha(iso: string, lang: Lang) {
   const [y, mo, d] = iso.split('-').map(Number);
   return new Intl.DateTimeFormat(TAG[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, mo - 1, d)));
 }
+
+/* ------------------------------------------------------------------ IRPF y financiación */
+/** Deducción estatal del IRPF por un coche eléctrico nuevo (Ley 35/2006, disp. adic. 58.ª) : 15 % de hasta 20 000 €, con
+ *  gastos e IVA y descontadas las ayudas públicas cobradas o por cobrar. Sin deducción si el modelo pasa del tope del Plan Auto+. */
+export function deduccionCoche(precioConIva: number, ayudas = 0) {
+  const I = P.irpf, elegible = sinIva(precioConIva) <= P.autoplus.criterios.limiteAlto;
+  return elegible ? I.tipo * Math.min(I.baseCoche, Math.max(0, precioConIva - ayudas)) : 0;
+}
+/** Deducción por el punto de recarga en un inmueble propio : 15 % de hasta 4000 € al año, sin la parte subvencionada. */
+export const deduccionCargador = (pagado: number, ayudas = 0) => P.irpf.tipo * Math.min(P.irpf.baseCargador, Math.max(0, pagado - ayudas));
+/** Cuota de un préstamo a tipo fijo (sistema francés) ; `tin` en %. */
+export function cuotaPrestamo(capital: number, tin: number, meses: number) {
+  const i = tin / 1200;
+  return meses <= 0 ? 0 : i === 0 ? capital / meses : (capital * i) / (1 - (1 + i) ** -meses);
+}
+/** Renting contra compra a plazos en el mismo tiempo. `equilibrio` = lo que tendría que valer el coche al final para que
+ *  comprar y hacer renting costaran lo mismo : si crees que valdrá más, gana la compra. */
+export function rentingOCompra(o: { cuota: number; entradaRenting: number; meses: number; precio: number; entrada: number; tin: number; gastosAnuales: number }) {
+  const mensual = cuotaPrestamo(Math.max(0, o.precio - o.entrada), o.tin, o.meses);
+  const compra = Math.min(o.entrada, o.precio) + mensual * o.meses + (o.gastosAnuales * o.meses) / 12;
+  const renting = o.entradaRenting + o.cuota * o.meses;
+  return { mensual, intereses: mensual * o.meses - Math.max(0, o.precio - o.entrada), compra, renting, equilibrio: compra - renting };
+}

@@ -46,7 +46,7 @@ const marcas = [...new Set(M.MODELOS.map((m) => m.marca))].sort((a, b) => a.loca
   const p = MARCAS.find((q) => q[lang] && M.MODELOS.some((m) => m.marca === mk && q.filtro!(m)));
   return [mk, p ? route(p.id, lang) : `${catalogo}?marca=${encodeURIComponent(mk)}`, M.MODELOS.filter((m) => m.marca === mk).length];
 });
-const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-electricos', 'coches-electricos-segunda-mano', 'coches-electricos-europeos', 'method'];
+const guias = ['ayudas-coche-electrico', 'plan-auto-plus', 'precio-coche-electrico', 'coches-electricos-chinos', 'autonomia-coches-electricos', 'coches-electricos-segunda-mano', 'coches-electricos-europeos', 'method'].filter((id) => hasRoute(id, lang));
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
   <Fragment slot="bandeau"><Marco h1={x.h1} intro={x.intro(H)} lang={lang}>
@@ -56,8 +56,9 @@ const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-ele
       <ul id="modelos" class="sugerencias" hidden>{todos.map((m) => <li hidden data-nombre={indice(M.nombre(m))}><a href={hrefModelo(m.id, lang)}>{M.nombre(m)}</a></li>)}</ul>
     </form>
     <div data-resultat class="mt-4">
+      <p class="m-0 mb-4"><a href={route('plan-auto-plus', lang)} class="boton">{es ? '¿A cuánta ayuda tengo derecho?' : 'How much grant could I get?'}</a></p>
       <p class="m-0 mb-2 text-sm font-semibold">{es ? 'Por presupuesto y necesidad' : 'By budget and need'}</p>
-      <div class="pastillas" data-chrome>{presupuestos.map((g) => <a data-lien-outil href={`${catalogo}?max=${g}`}>{es ? 'Hasta' : 'Up to'} {M.eur(g, lang)}</a>)}{NECESIDADES.filter(([id]) => ATAJOS.includes(id)).map(([id, , a, b]) => <a href={route(id, lang)}>{es ? a : b}</a>)}<a href={route('plan-auto-plus', lang)}>{es ? 'Calcular mi ayuda' : 'Work out my grant'}</a><a href={route('comparar', lang)}>{es ? 'Comparar dos coches' : 'Compare two cars'}</a></div>
+      <div class="pastillas" data-chrome>{presupuestos.map((g) => <a data-lien-outil href={`${catalogo}?max=${g}`}>{es ? 'Hasta' : 'Up to'} {M.eur(g, lang)}</a>)}{NECESIDADES.filter(([id]) => ATAJOS.includes(id)).map(([id, , a, b]) => <a href={route(id, lang)}>{es ? a : b}</a>)}<a href={route('comparar', lang)}>{es ? 'Comparar dos coches' : 'Compare two cars'}</a></div>
     </div>
   </Marco></Fragment>
   <Clamp text={x.resume(H)} lang={lang} id="clamp-home" sentences={2} class="mt-2" />
@@ -69,12 +70,14 @@ const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-ele
     <div class="rejilla corta">{baratos.map((m) => <TarjetaModelo m={m} lang={lang} />)}</div></section>
   <section class="mt-10" aria-labelledby="necesidad"><h2 id="necesidad" class="mb-4 text-2xl font-bold">{es ? '¿Para qué lo quieres?' : 'What do you need it for?'}</h2>
     <div class="necesidades">{NECESIDADES.map(([id, foto, a, b]) => <a class="necesidad" href={route(id, lang)}><img src={`/fotos/480/${M.modelo(foto).foto.file}`} width="480" height="270" alt="" loading="lazy" decoding="async" /><strong>{es ? a : b}</strong><small>{pageById(id)?.[lang]?.card}</small></a>)}</div></section>
-  <section class="mt-10" aria-labelledby="duelos"><div class="cabecera-seccion"><h2 id="duelos" class="text-2xl font-bold">{es ? 'Duelos entre los más buscados' : 'Popular models head to head'}</h2><a href={route('comparar', lang)}>{es ? 'Todos los duelos' : 'All comparisons'}</a></div>
-    <div class="duelos corta">{duelos.slice(0, 6).map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>
+  {duelos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><div class="cabecera-seccion"><h2 id="duelos" class="text-2xl font-bold">{es ? 'Duelos entre los más buscados' : 'Popular models head to head'}</h2><a href={route('comparar', lang)}>{es ? 'Todos los duelos' : 'All comparisons'}</a></div>
+    <div class="duelos corta">{duelos.slice(0, 6).map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>}
   <section class="mt-10" aria-labelledby="calculadoras"><h2 id="calculadoras" class="mb-4 text-2xl font-bold">{es ? 'Herramientas para decidir' : 'Tools to help you decide'}</h2>
     <div class="herramientas" data-chrome>
       <a href={route('plan-auto-plus', lang)}><strong>{es ? 'Calculadora del Plan Auto+' : 'Plan Auto+ calculator'}</strong><small>{es ? 'Cuánto te corresponde por tu coche y qué pasa con los fondos' : 'What your car would be due, and where the money stands'}</small></a>
       {hasRoute('coches-electricos-segunda-mano', lang) && <a href={route('coches-electricos-segunda-mano', lang)}><strong>{es ? 'Ayuda para un seminuevo' : 'Grant for a nearly new car'}</strong><small>{es ? 'Si el coche de ocasión que miras puede cobrarla' : 'Whether the used car you have in mind qualifies'}</small></a>}
+      {hasRoute('renting-coche-electrico', lang) && <a href={route('renting-coche-electrico', lang)}><strong>Renting o compra</strong><small>Cuánto tendría que valer el coche al final para que salga a cuenta</small></a>}
+      {hasRoute('deduccion-irpf-coche-electrico', lang) && <a href={route('deduccion-irpf-coche-electrico', lang)}><strong>Deducción del IRPF</strong><small>Hasta 3000 euros por el coche y 600 por el cargador, en 2026</small></a>}
       <a href={route('comparar', lang)}><strong>{es ? 'Tu duelo' : 'Your head-to-head'}</strong><small>{es ? 'Dos o tres coches cara a cara, los que tú elijas' : 'Two or three cars side by side, the ones you pick'}</small></a>
     </div></section>
   <section class="mt-10" aria-labelledby="marcas"><h2 id="marcas" class="mb-4 text-2xl font-bold">{es ? 'Por marca' : 'By brand'}</h2>

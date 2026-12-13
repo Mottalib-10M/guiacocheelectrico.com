@@ -27,24 +27,4 @@ export default defineGuide({
 <h2>Lo que no está en la tabla</h2>
 <p>Los dos son coches de cuatro plazas, según la base de datos del IDAE. Las dos marcas presentan precios que ya cuentan con una ayuda en lista de espera: pide en los dos casos el presupuesto con la ayuda separada.</p>`,
   },
-  en: {
-    slug: 'dacia-spring-vs-leapmotor-t03', nav: 'Compare Spring and T03', card: 'Two of the most searched city cars, head to head.',
-    title: 'Dacia Spring vs Leapmotor T03: price, range and grant',
-    description: 'Dacia Spring vs Leapmotor T03 in Spain: the price before grants each brand gives, battery, WLTP range, fast charging, boot and the Plan Auto+ grant for each.',
-    h1: 'Dacia Spring or Leapmotor T03: which comes out ahead in Spain',
-    intro: (h) => { const { va, vb, ra, rb } = par(h); return `In the Dacia Spring vs Leapmotor T03 match-up, before grants, the Spring’s list price is ${h.eur(va.precio!)} and the T03’s brand offer ${h.eur(vb.precio!)}; both would get ${h.eur(ra.ayuda === rb.ayuda ? ra.ayuda : Math.max(ra.ayuda, rb.ayuda))} of Plan Auto+.`; },
-    resume: (h) => { const { va, vb } = par(h); return `They are two of the most searched electric city cars in Spain according to Google’s Keyword Planner, and at first sight they look alike: just under four metres, a small battery and advertised prices under €15,000. Both adverts already deduct the Plan Auto+ grant and an energy-saving certificate, but on different terms: Dacia’s requires its own finance; Leapmotor’s applies to stock cars until 30 December. Undoing those sums leaves two different kinds of figure, a list price at Dacia and an offer at Leapmotor, which should not be subtracted: the T03 Look’s list price, according to motor.es, is ${h.eur(19774)}, very close to the Spring. Where the T03 does pull away is on the technical side: it has a bigger battery (${h.num(vb.bateria!, 1)} kWh against ${h.num(va.bateria!, 1)}), more WLTP range (${h.km(vb.wltp)} against ${h.km(va.wltp)}) and slightly faster charging. The Spring is a little longer and has more boot. On the grant they tie: neither is on the white list and both are well under €35,000 before VAT, so a private buyer would get 75% of the formula either way.`; },
-    faqs: (h) => [
-      { q: 'Which has more range, the Dacia Spring or the Leapmotor T03?', a: (() => { const { va, vb } = par(h); return `The Leapmotor T03: ${h.km(vb.wltp)} on the combined WLTP cycle with ${h.num(vb.bateria!, 1)} kWh, against ${h.km(va.wltp)} for the Spring with ${h.num(va.bateria!, 1)} kWh, according to each brand. Mind the T03’s 395 km figure: it is the city cycle, not the combined one, and cannot be compared with the Spring’s.`; })() },
-      { q: 'Why do the Spring and the T03 get the same grant?', a: 'Because they score the same on the Royal Decree 609/2026 formula: fully electric (50%), under €35,000 before VAT (25%), and not on the white list, so no European share. 75% of €4,500 is €3,375 for a private buyer, provided the application is reached before funds run out.' },
-      { q: 'Which of the two has the easier price to get?', a: 'It depends on your case. The Spring’s lowest price requires Dacia finance; the T03’s applies to stock cars until 30 December 2026. And in both, the advert already counts on Plan Auto+, which for a private buyer is on a waiting list today.' },
-    ],
-    body: (h) => `
-<h2>Dacia Spring vs Leapmotor T03 for town</h2>
-<p>For daily town driving both are plenty: at ${h.num(h.P.exemple.valeurs.kmDia)} km a day, the Spring lasts ${h.num(Math.floor(par(h).va.wltp / h.P.exemple.valeurs.kmDia))} days between charges on paper and the T03 ${h.num(Math.floor(par(h).vb.wltp / h.P.exemple.valeurs.kmDia))}. Where you will charge matters more: both charge at home on AC, at 7 kW for the Spring and 6.6 kW for the T03 according to their makers.</p>
-<h2>For the open road</h2>
-<p>Here the T03 wins, on battery and on 45 kW fast charging; the Spring’s 40 kW charger is optional according to Dacia, and without it there is no fast charging. Neither is built for frequent long trips: for that, see ${h.a('autonomia-coches-electricos', 'electric car range')}.</p>
-<h2>What the table leaves out</h2>
-<p>Both are four-seaters, according to the official IDAE database. Both brands show prices that already count on a grant now on a waiting list: in both cases ask for a quote with the grant shown separately.</p>`,
-  },
 });

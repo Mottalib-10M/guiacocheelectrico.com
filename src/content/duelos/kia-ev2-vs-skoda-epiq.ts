@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'kia-ev2', b: 'skoda-epiq', order: 24,
+  nav: 'Kia EV2 o Skoda Epiq', card: 'Los dos SUV pequeños europeos que bajan de 30 000 euros.',
+  title: 'Kia EV2 vs Skoda Epiq: precio real, autonomía y maletero',
+  description: 'Kia EV2 vs Skoda Epiq en España: tarifas casi iguales, 308 y 324 km WLTP, qué exige la oferta de Skoda, tamaño, ayuda del Plan Auto+ y la batería grande de Kia.',
+  h1: 'Kia EV2 o Skoda Epiq: dos SUV pequeños y una oferta con trampa',
+  intro: (h, a, b) => `En el Kia EV2 vs Skoda Epiq hay menos de cien euros entre tarifas, ${h.eur(a.tarifa)} y ${h.eur(b.tarifa)}. El Skoda es más largo y sumaría la ayuda completa; el Kia anuncia un precio que no obliga a pedir un préstamo.`,
+  resume: (h, a, b) => `Los dos acaban de llegar, los dos se fabrican en la Unión Europea y los dos apuntan a quien quiere altura de SUV con tamaño de utilitario. Sobre el papel el empate es casi total: ${h.num(a.v.wltp)} y ${h.num(b.v.wltp)} km WLTP, ${h.num(a.v.potenciaCv!)} y ${h.num(b.v.potenciaCv!)} CV, y unas tarifas sin descuentos que se separan menos que una rueda. La diferencia está en el anuncio. Skoda enseña 18 500 euros, una cifra espectacular que ya resta los ${h.eur(b.a!.ayuda)} del Plan Auto+ y 1000 euros del certificado de ahorro energético, y que exige financiar con la marca. Deshechas las cuentas quedan ${h.eur(b.precio)}, pero solo con préstamo. Kia publica ${h.eur(a.precio)} sin explicar qué promoción incluye. En la ayuda hay un matiz que conviene conocer: el Epiq tiene montaje y batería europeos y llega al máximo, mientras que el EV2 de ${h.num(a.v.bateria!, 1)} kWh solo tiene el montaje y se queda en ${h.eur(a.a!.ayuda)}. El Skoda mide ${h.num(b.m.largo!, 2)} metros, ${h.num((b.m.largo! - a.m.largo!) * 100)} centímetros más, y declara ${h.num(b.m.maletero!)} litros. Kia no da el dato en la página que leímos.`,
+  faqs: (h, a, b) => [
+    { q: '¿Cuesta de verdad 18 500 euros el Skoda Epiq?', a: `Solo si financias con Skoda y además cobras el Plan Auto+, que hoy está en lista de espera. Sumando la ayuda y el certificado de ahorro energético, la oferta es de ${h.eur(b.precio)}. Al contado, la referencia es la tarifa de ${h.eur(b.tarifa)} que publica motor.es. Pide siempre la cifra sin ayudas y la TAE.` },
+    { q: '¿Qué Kia EV2 llega a los 400 kilómetros?', a: `El de 61 kWh, que homologa 418 km y cuesta ${h.eur(30260)} en la web de Kia. Curiosamente, esa versión sí tiene declarada la batería europea, así que sumaría los 4500 euros completos, más que el EV2 pequeño. Si vas a viajar, es el EV2 que hay que mirar.` },
+    { q: '¿El Skoda Epiq es un coche familiar?', a: `Puede serlo con un hijo. Los ${h.num(b.m.maletero!)} litros de maletero son muchos para ${h.num(b.m.largo!, 2)} metros y el carrito entra. Con dos sillas y equipaje de vacaciones se queda corto de anchura. En ese caso, el Elroq de la misma marca tiene 4,49 metros y una autonomía claramente mayor.` },
+  ],
+  body: (h, a, b) => `
+<h2>Kia EV2 vs Skoda Epiq según cómo pagues</h2>
+<p>Si vas a financiar de todos modos, la oferta de Skoda puede ser la mejor de las dos: compara el coste total del préstamo, no la cuota. Si pagas al contado o con el préstamo de tu banco, esa oferta no existe para ti y el Kia parte con ventaja. La ${h.a('renting-coche-electrico', 'calculadora de renting y financiación')} te ayuda a poner las dos cosas en la misma línea.</p>
+<h2>Carga y viajes</h2>
+<p>Skoda da una potencia máxima de ${h.num(b.v.dc!)} kW para el Epiq de entrada, discreta. Kia no publica la del EV2 en la página leída. Con baterías de unos 40 kWh, los dos son coches de ciudad que aguantan una escapada. Para autovía frecuente, sube a la batería grande.</p>
+<h2>Quién más juega aquí</h2>
+<p>El ${h.a('renault-4', 'Renault 4')} es el tercero en discordia, con 420 litros y fabricación europea. El ${h.a('vw-id-cross', 'Volkswagen ID. Cross')} usa la misma base que el Epiq, con una tarifa de 28 580 euros. Y si el origen te da igual, el ${h.a('leapmotor-b03x', 'Leapmotor B03X')} es más barato y más largo.</p>` });

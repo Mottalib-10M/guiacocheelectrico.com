@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'leapmotor-b05', b: 'mg-4', order: 20,
+  nav: 'Leapmotor B05 o MG4', card: 'El compacto que mandaba en precio contra el que le ha quitado el sitio.',
+  title: 'Leapmotor B05 vs MG4: precio, autonomía y tamaño en 2026',
+  description: 'Leapmotor B05 vs MG4 en España: 10 000 euros entre sus tarifas, 401 km WLTP frente a 452, 14 y 17,6 kWh cada 100 km, y dónde encaja el nuevo MG4 Urban.',
+  h1: 'Leapmotor B05 o MG4: el compacto eléctrico barato ha cambiado de manos',
+  intro: (h, a, b) => `En el Leapmotor B05 vs MG4 la distancia es de ${h.eur(b.tarifa - a.tarifa)} entre tarifas. El MG lleva más batería y homologa ${h.num(b.v.wltp - a.v.wltp)} km más, pero gasta bastante más en cada kilómetro.`,
+  resume: (h, a, b) => `El MG4 fue durante años una de las respuestas habituales a «¿qué eléctrico compacto me compro sin arruinarme?». Hoy la versión Premium de ${h.num(b.v.bateria!)} kWh tiene una tarifa de ${h.eur(b.tarifa)} en motor.es, y el hueco de abajo lo ocupan otros. El Leapmotor B05 es el que mejor lo aprovecha: ${h.num(a.v.bateria!, 1)} kWh, ${h.num(a.v.potenciaCv!)} CV y ${h.km(a.v.wltp)} WLTP con una tarifa de ${h.eur(a.tarifa)}, que la marca deja en ${h.eur(a.precio)} sin contar ayudas. La cifra que más sorprende es el consumo. El B05 homologa ${h.num(a.v.consumo!, 1)} kWh cada 100 km y el MG, ${h.num(b.v.consumo!, 1)}; por eso, con ${h.num(b.v.bateria! - a.v.bateria!, 1)} kWh menos de batería, solo pierde ${h.num(b.v.wltp - a.v.wltp)} km. El Leapmotor es además ${h.num((a.m.largo! - b.m.largo!) * 100)} centímetros más largo. En la ayuda no hay diferencia: ninguno está en la Lista Blanca y un particular sumaría ${h.eur(a.a!.ayuda)} con cualquiera de los dos. El mercado ya ha tomado nota, con ${h.num(a.m.ventas!)} B05 matriculados hasta noviembre de 2026 frente a ${h.num(b.m.ventas!)} MG4.`,
+  faqs: (h, a, b) => [
+    { q: '¿Por qué el MG4 cuesta ahora más que el Leapmotor B05?', a: `Porque comparamos el MG4 Premium de ${h.num(b.v.bateria!)} kWh a precio de tarifa, sin la promoción que haga cada concesionario. En la web de MG no pudimos leer un precio al contado. Antes de descartarlo, pide presupuesto: los descuentos en este modelo pueden ser grandes, y solo valen los que veas por escrito.` },
+    { q: '¿El MG4 Urban es rival del Leapmotor B05?', a: `Es el rival directo por precio. Con 43 kWh homologa 325 km y su precio recomendado es de 25 490 euros, según la nota de MG España de abril de 2026. El B05 da ${h.num(a.v.wltp - 325)} km más con una tarifa de ${h.eur(a.tarifa)}. Salvo que el Urban venga con una rebaja fuerte, las cifras van con el Leapmotor.` },
+    { q: '¿Qué maletero tiene el Leapmotor B05?', a: `${h.num(a.m.maletero!)} litros según la marca, poco para un coche de ${h.num(a.m.largo!, 2)} metros. Parte de la longitud se va en las plazas traseras. Para el MG4 no damos cifra, porque no la hemos encontrado publicada en la fuente española que usamos. Lleva tu maleta más grande y mídelo en el concesionario.` },
+  ],
+  body: (h, a, b) => `
+<h2>Leapmotor B05 vs MG4 en carretera</h2>
+<p>El MG4 puede ir un poco más lejos sin parar. El B05 repone antes los kilómetros, porque necesita menos energía para hacerlos; Leapmotor anuncia hasta ${h.num(a.v.dc!)} kW de carga rápida. En un viaje de 500 km los dos pararán una vez. Ni uno ni otro publica el tiempo del 10 al 80 % en la página que leímos, así que pídelo.</p>
+<h2>Valor dentro de cuatro años</h2>
+<p>El MG4 tiene un mercado de ocasión formado y se puede consultar por cuánto se vende uno de tres años. Leapmotor lleva poco en España y nadie sabe qué valdrá el B05. Si cambias de coche a menudo, esa incertidumbre es dinero. Si lo vas a apurar diez años, da igual.</p>
+<h2>Otros compactos que hay que mirar</h2>
+<p>El ${h.a('byd-dolphin', 'BYD Dolphin')} lleva 60,4 kWh y homologa hasta 427 km. El ${h.a('vw-id3', 'Volkswagen ID.3 Neo')} es más caro, pero se fabrica en Europa y tendría la ayuda completa. Y si solo necesitas ciudad, un ${h.a('geely-e2', 'Geely E2')} ahorra varios miles de euros.</p>` });

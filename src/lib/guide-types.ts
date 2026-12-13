@@ -34,14 +34,17 @@ export interface PageText {
   intro: (h: Helpers) => string;
   /** Bloque citable : UN párrafo de al menos 120 palabras (§21). */
   resume: (h: Helpers) => string;
+  /** Contenido de la tarjeta de arriba en una página `guia`. */
+  banda?: (h: Helpers) => string;
   faqs: (h: Helpers) => FAQ[];
   body: (h: Helpers) => string;
 }
 
 /** Qué enseña la página bajo el H1 (refundición del 2026-12-13) :
  *  ayuda / seminuevo = una herramienta (cada una en UNA sola página) ; lista = rejilla de modelos ; catalogo = todos los modelos ;
+ *  renting / irpf = otra cuenta, también en una sola página ; guia = su propio contenido (`banda`) ;
  *  comparar = « Tu duelo » ; duelo = dos modelos cara a cara ; ficha = un modelo. */
-export type Tipo = 'ayuda' | 'seminuevo' | 'lista' | 'catalogo' | 'comparar' | 'duelo' | 'ficha';
+export type Tipo = 'ayuda' | 'seminuevo' | 'renting' | 'irpf' | 'guia' | 'lista' | 'catalogo' | 'comparar' | 'duelo' | 'ficha';
 export interface PageDef {
   id: string;
   group: Group;

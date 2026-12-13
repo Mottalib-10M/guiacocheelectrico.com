@@ -1,0 +1,20 @@
+import { duelo } from '../duelo';
+export default duelo({ a: 'vw-id3', b: 'cupra-born', order: 25,
+  nav: 'ID.3 Neo o CUPRA Born', card: 'El mismo compacto del grupo Volkswagen, en dos versiones.',
+  title: 'Volkswagen ID.3 vs CUPRA Born: precio, batería y consumo',
+  description: 'Volkswagen ID.3 vs CUPRA Born en España: 415 km WLTP frente a 484, 50 y 59 kWh, tarifas sin descuentos, consumo y qué te llevas por la diferencia en 2026.',
+  h1: 'Volkswagen ID.3 Neo o CUPRA Born: la misma base, dos maneras de pagarla',
+  intro: (h, a, b) => `En el Volkswagen ID.3 vs CUPRA Born, la tarifa del CUPRA es ${h.eur(b.tarifa - a.tarifa)} más alta, pero lleva ${h.num(b.v.bateria! - a.v.bateria!)} kWh más y homologa ${h.num(b.v.wltp - a.v.wltp)} km más. Al contado, CUPRA lo rebaja a ${h.eur(b.precio)}.`,
+  resume: (h, a, b) => `Son el mismo coche por debajo: plataforma, motor trasero y casi idéntica carrocería, de ${h.num(a.m.largo!, 2)} y ${h.num(b.m.largo!, 2)} metros. Cambian el diseño, la puesta a punto y la manera de venderlos, y ahí está lo interesante. Volkswagen mantiene la tarifa del ID.3 Neo Life, ${h.eur(a.tarifa)}, y reserva las rebajas para quien financia con su banco. CUPRA publica un precio al contado con promoción, ${h.eur(b.precio)}, sobre una tarifa de ${h.eur(b.tarifa)}. El resultado es que, pagando sin préstamo, el Born queda muy cerca del Volkswagen y ofrece la batería de ${h.num(b.v.bateria!)} kWh en lugar de la de ${h.num(a.v.bateria!)}. Además gasta menos según la homologación: ${h.num(b.v.consumo!, 1)} kWh cada 100 km contra ${h.num(a.v.consumo!, 1)}. Por eso llega a ${h.km(b.v.wltp)} y el ID.3, a ${h.km(a.v.wltp)}. Los dos están en la Lista Blanca con las dos declaraciones europeas, y a los dos les corresponderían ${h.eur(a.a!.ayuda)} como particular. Los españoles han comprado más ID.3, ${h.num(a.m.ventas!)} contra ${h.num(b.m.ventas!)} Born entre enero y noviembre de 2026, aunque las cifras del Volkswagen incluyen el modelo anterior al Neo.`,
+  faqs: (h, a, b) => [
+    { q: '¿Qué diferencia hay entre el ID.3 y el ID.3 Neo?', a: `El Neo es la versión renovada, la única que se vende nueva. Si ves un ID.3 sin ese apellido, es de la generación anterior y casi siempre de ocasión. La tabla usa el Neo Life de ${h.num(a.v.bateria!)} kWh. Para un usado, pide el estado de la batería y la fecha de la última actualización del sistema.` },
+    { q: '¿Es más caro de mantener el CUPRA Born que el ID.3?', a: 'No hay motivo mecánico para ello: comparten motor, batería y frenos. La diferencia puede venir de los neumáticos, porque las versiones deportivas del Born montan medidas más anchas, y del precio de la mano de obra de cada taller. Pide el coste de las dos primeras revisiones antes de decidir.' },
+    { q: '¿Qué maletero tiene el CUPRA Born?', a: `${h.num(b.m.maletero!)} litros según la marca. Volkswagen no da el del ID.3 Neo en la página española que leímos, pero con la misma base y medidas casi iguales no esperes sorpresas. Es un maletero de compacto: suficiente para una pareja con equipaje y justo para un carrito con maletas.` },
+  ],
+  body: (h, a, b) => `
+<h2>Volkswagen ID.3 vs CUPRA Born con y sin préstamo</h2>
+<p>El anuncio del ID.3 Neo habla de unos 25 000 euros, con financiación de la marca y ayudas restadas. Sin eso vuelves a los ${h.eur(a.tarifa)}. El Born hace el camino contrario: promoción al contado, sin obligación de préstamo. Si pagas en efectivo, el CUPRA te da más coche por un dinero parecido. Si financias, pide las dos TAE y compara el total.</p>
+<h2>Diseño, postura y pantalla</h2>
+<p>Al compartir casi todo, lo que queda es personal. CUPRA busca un aire deportivo y Volkswagen, uno discreto. Siéntate en los dos el mismo día y conduce por la misma calle con baches: la puesta a punto de cada marca se nota ahí y no en la ficha.</p>
+<h2>Hermanos y rivales</h2>
+<p>El ${h.a('skoda-elroq', 'Skoda Elroq')} aprovecha la misma base para hacer un SUV con 470 litros. El ${h.a('renault-megane', 'Renault Mégane')} homologa 500 km y también se fabrica en Europa. Por debajo, el ${h.a('leapmotor-b05', 'Leapmotor B05')} cuesta bastante menos y renuncia a la ayuda europea.</p>` });

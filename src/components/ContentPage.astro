@@ -29,7 +29,8 @@ const ui = t(lang);
 const path = route(page.id, lang);
 const H = helpers(lang);
 const faqs = x.faqs(H);
-const esHerramienta = page.tipo === 'ayuda' || page.tipo === 'seminuevo' || page.tipo === 'comparar';
+const modo = page.tipo === 'ayuda' || page.tipo === 'seminuevo' || page.tipo === 'renting' || page.tipo === 'irpf' ? page.tipo : undefined;
+const esHerramienta = !!modo || page.tipo === 'comparar';
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), ...(esHerramienta ? [webApplicationSchema({ name: x.h1, description: x.description, path, lang })] : [])];
 if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id && r.paths[lang])).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang]?.card ?? '' }));
@@ -44,8 +45,9 @@ const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.
   : page.tipo === 'comparar' ? duelos : page.group === 'marcas' ? duelos.filter((p) => p.duelo!.some((i) => ms.some((m) => m.id === i))) : [];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
-  <Fragment slot="bandeau"><Marco h1={x.h1} intro={x.intro(H)} lang={lang} tarjeta={page.tipo !== 'ayuda' && page.tipo !== 'seminuevo'}>
-    {(page.tipo === 'ayuda' || page.tipo === 'seminuevo') && <Outil id={`outil-${page.id}`} lang={lang} modo={page.tipo} methodHref={route('method', lang)} suite={suite} />}
+  <Fragment slot="bandeau"><Marco h1={x.h1} intro={x.intro(H)} lang={lang} tarjeta={!modo}>
+    {modo && <Outil id={`outil-${page.id}`} lang={lang} modo={modo} methodHref={route('method', lang)} suite={suite} />}
+    {page.tipo === 'guia' && <div data-resultat set:html={x.banda!(H)} />}
     {page.tipo === 'comparar' && <TuDuelo client:load lang={lang} inicio={['tesla-model-3', 'byd-seal']} escritos={escritos(lang)} enlaces={enlaces} />}
     {page.tipo === 'duelo' && (
       <ElegirRival m={ms[0]} lang={lang} />

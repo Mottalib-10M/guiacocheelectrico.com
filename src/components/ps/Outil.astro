@@ -1,7 +1,9 @@
 ---
-/** Herramienta del Plan Auto+ : solo en su página (ayuda) y en la de segunda mano (seminuevo). */
+/** Las herramientas, cada una en UNA sola página : Plan Auto+ (ayuda), segunda mano (seminuevo), renting e IRPF. */
 import Herramienta, { type Modo } from './Herramienta';
+import { Renting, Irpf } from './Cuentas';
 import type { Locale } from '../../i18n/routes';
-interface Props { id: string; lang: Locale; modo: Modo; methodHref?: string; suite?: [string, string, string] }
+interface Props { id: string; lang: Locale; modo: Modo | 'renting' | 'irpf'; methodHref?: string; suite?: [string, string, string] }
+const { modo, ...resto } = Astro.props;
 ---
-<Herramienta client:load {...Astro.props} />
+{modo === 'renting' ? <Renting client:load id={resto.id} /> : modo === 'irpf' ? <Irpf client:load id={resto.id} /> : <Herramienta client:load modo={modo} {...resto} />}
