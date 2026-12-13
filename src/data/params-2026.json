@@ -2603,6 +2603,7 @@
           "dc": 40,
           "ac": 7,
           "potenciaCv": 100,
+          "dcOpcional": true,
           "consumo": null,
           "dcMin": null
         }

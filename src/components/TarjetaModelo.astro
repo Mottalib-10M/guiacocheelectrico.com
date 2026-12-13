@@ -6,15 +6,15 @@ import { datosDe, CAT, NP } from '../lib/comparar';
 import { indice } from '../lib/texto';
 import { hrefModelo, tieneFicha } from '../lib/guides';
 import { route, type Locale } from '../i18n/routes';
-interface Props { m: M.Modelo; lang: Locale; eager?: boolean; datos?: boolean }
-const { m, lang, eager = false, datos = false } = Astro.props;
+interface Props { m: M.Modelo; lang: Locale; eager?: boolean; datos?: boolean; maletero?: boolean }
+const { m, lang, eager = false, datos = false, maletero = false } = Astro.props;
 const es = lang === 'es';
 const v = M.entrada(m), a = M.ayudaEntrada(m), f = m.foto;
 const pq = `/fotos/480/${f.file}`;
 const cifras: Array<[string, string]> = [
   [v.precio == null ? '—' : M.eur(v.precio, lang), v.precio == null ? (es ? 'sin publicar' : 'not published') : (es ? 'desde' : 'from')],
   [M.km(v.wltp, lang), es ? 'autonomía' : 'range'],
-  [a ? M.eur(a.ayuda, lang) : '—', es ? 'Plan Auto+' : 'grant'],
+  maletero ? [m.maletero == null ? '—' : `${M.num(m.maletero, lang)} l`, es ? 'maletero' : 'boot'] : [a ? M.eur(a.ayuda, lang) : '—', es ? 'Plan Auto+' : 'grant'],
 ];
 const Tag = datos ? 'article' : 'a';
 const ficha = tieneFicha(m.id, lang);

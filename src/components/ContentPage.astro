@@ -35,7 +35,7 @@ const related = page.related.filter((id) => ROUTES.some((r) => r.id === id && r.
 const S = P.sources as Record<string, { url: string; label: Record<string, string> }>;
 const sources = page.sources.map((k) => ({ name: S[k].label[lang], url: S[k].url }));
 const suite: [string, string, string] | undefined = page.tipo === 'seminuevo' ? [es ? '¿Cobrarás la ayuda?' : 'Will you get the grant?', es ? 'Estado de los fondos y lista de espera' : 'Funds and waiting list', `${route('plan-auto-plus', lang)}#faq`]
-  : page.tipo === 'ayuda' ? [es ? 'Para comparar:' : 'To compare:', es ? 'todos los modelos con su precio y su ayuda' : 'every model with its price and grant', route('todos-los-modelos', lang)] : undefined;
+  : page.tipo === 'ayuda' ? [es ? 'Antes de firmar:' : 'Before you sign:', es ? 'quién presenta la solicitud, con qué papeles y qué pasa con la lista de espera' : 'who files the application, with which papers, and how the waiting list works', '#faq'] : undefined;
 const ms = page.duelo ? page.duelo.map(M.modelo) : page.filtro ? M.MODELOS.filter(page.filtro) : M.MODELOS;
 const enlaces = Object.fromEntries(M.MODELOS.filter((m) => tieneFicha(m.id, lang)).map((m) => [m.id, route(m.id, lang)]));
 const duelos = DUELOS.filter((p) => p[lang] && p.id !== page.id);
@@ -51,7 +51,7 @@ const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.
       <p class="m-0 mt-4"><a href={`${route('comparar', lang)}?a=${ms[0].id}&b=${ms[1].id}`} data-lien-outil class="boton inline-block no-underline">{es ? 'Añadir un tercer coche o cambiar uno' : 'Add a third car or swap one'}</a></p>
     )}
     {page.tipo === 'catalogo' && <Clamp text={x.resume(H)} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}
-    {(page.tipo === 'lista' || page.tipo === 'catalogo') && <RejillaModelos ms={ms} lang={lang} orden={page.orden} catalogo={page.tipo === 'catalogo'} eager />}
+    {(page.tipo === 'lista' || page.tipo === 'catalogo') && <RejillaModelos ms={ms} lang={lang} orden={page.orden} catalogo={page.tipo === 'catalogo'} maletero={page.orden === 'maletero' || page.id === 'coche-electrico-familiar'} eager />}
   </Marco></Fragment>
   {page.tipo !== 'catalogo' && <Clamp text={exempleEnLigne(x.resume(H), '', lang)} lang={lang} id={`clamp-${page.id}`} sentences={page.tipo === 'duelo' ? 2 : 1} class="mb-3 mt-2" />}
   {page.tipo === 'duelo' && <article class="mt-8 space-y-10">

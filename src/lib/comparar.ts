@@ -16,12 +16,13 @@ export const listaBlanca = (m: Modelo, l: Lang) => (!m.listaBlanca ? 'No' : m.li
 export const DATOS: Array<{ id: string; l: { es: string; en: string }; f: (m: Modelo, l: Lang) => string }> = [
   { id: 'version', l: { es: 'Versión comparada', en: 'Version compared' }, f: (m) => entrada(m).nombre },
   { id: 'precio', l: { es: 'Precio con IVA, sin ayudas', en: 'Price with VAT, before grants' }, f: (m, l) => { const p = entrada(m).precio; return p == null ? NP(l) : eur(p, l); } },
+  { id: 'tipo', l: { es: 'Qué precio es', en: 'What price it is' }, f: (m, l) => ({ tarifa: T(l, 'tarifa sin promociones', 'list price, no promotions'), oferta: T(l, 'oferta de la marca, con las ayudas sumadas', 'brand offer, grants added back'), contado: T(l, 'al contado, con promoción', 'cash, with promotion'), anunciado: T(l, '«desde» de la web', '“from” price on the website') } as Record<string, string>)[m.tipoPrecio ?? ''] ?? NP(l) },
   { id: 'ayuda', l: { es: 'Plan Auto+ de un particular (lista de espera)', en: 'Plan Auto+ for a private buyer (waiting list)' }, f: (m, l) => { const a = ayudaEntrada(m); return !a ? T(l, 'depende del precio', 'depends on the price') : a.elegible ? eur(a.ayuda, l) : T(l, 'sin ayuda: pasa del tope de precio', 'none: over the price cap'); } },
   { id: 'neto', l: { es: 'Coste si se cobra la ayuda', en: 'Cost if the grant is paid' }, f: (m, l) => { const a = ayudaEntrada(m); return a ? eur(a.neto, l) : NP(l); } },
   { id: 'wltp', l: { es: 'Autonomía WLTP combinada', en: 'Combined WLTP range' }, f: (m, l) => km(entrada(m).wltp, l) },
   { id: 'bateria', l: { es: 'Batería', en: 'Battery' }, f: bat },
   { id: 'consumo', l: { es: 'Consumo WLTP', en: 'WLTP consumption' }, f: (m, l) => { const c = entrada(m).consumo; return c == null ? NP(l) : `${num(c, l, 1)} kWh/100 km`; } },
-  { id: 'dc', l: { es: 'Carga rápida, potencia máxima', en: 'Fast charging, peak power' }, f: (m, l) => { const c = entrada(m).dc; return c == null ? NP(l) : `${num(c, l, d1(c))} kW`; } },
+  { id: 'dc', l: { es: 'Carga rápida, potencia máxima', en: 'Fast charging, peak power' }, f: (m, l) => { const c = entrada(m).dc; return c == null ? NP(l) : `${num(c, l, d1(c))} kW${entrada(m).dcOpcional ? T(l, ', opcional', ', optional') : ''}`; } },
   { id: 'dcMin', l: { es: 'Carga rápida del 10 al 80 %', en: 'Fast charging from 10 to 80%' }, f: (m, l) => { const c = entrada(m).dcMin; return c == null ? NP(l) : `${num(c, l)} min`; } },
   { id: 'ac', l: { es: 'Carga en casa (corriente alterna)', en: 'Home charging (AC)' }, f: (m, l) => { const c = entrada(m).ac; return c == null ? NP(l) : `${num(c, l, d1(c))} kW`; } },
   { id: 'cv', l: { es: 'Potencia', en: 'Power' }, f: (m, l) => { const c = entrada(m).potenciaCv; return c == null ? NP(l) : T(l, `${num(c, l)} CV`, `${num(c, l)} hp`); } },
@@ -81,8 +82,10 @@ const une = (xs: string[], l: Lang) => (xs.length < 2 ? xs.join('') : `${xs.slic
 export const paraQuien = (ms: Modelo[], l: Lang): Array<[Modelo, string]> => {
   const g = ganadores(ms, l);
   return ms.map((m) => {
-    const p = g.filter((x) => x.claro && x.m.id === m.id).map((x) => PERFIL[x.id][l === 'es' ? 0 : 1]);
-    return [m, p.length ? T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`) : T(l, 'no saca ventaja clara en ninguno de estos datos: que decidan la prueba, el equipamiento y el plazo de entrega.', 'has no clear lead on any of these figures: let the test drive, equipment and delivery time decide.')];
+    const mias = g.filter((x) => x.m.id === m.id);
+    // « Viajes largos » solo con una autonomía que los permita.
+    const p = mias.filter((x) => x.claro).map((x) => (x.id === 'autonomia' && entrada(m).wltp < 400 ? T(l, 'quieres cargar con menos frecuencia', 'you want to charge less often') : PERFIL[x.id][l === 'es' ? 0 : 1]));
+    return [m, p.length ? T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`) : mias.length ? T(l, 'sus ventajas en estos datos son pequeñas: que decidan la prueba, el equipamiento y el plazo de entrega.', 'its leads on these figures are small: let the test drive, equipment and delivery time decide.') : T(l, 'no gana en ninguno de estos datos: que decidan la prueba, el equipamiento y el plazo de entrega.', 'wins on none of these figures: let the test drive, equipment and delivery time decide.')];
   });
 };
 export const clave = (ids: string[]) => [...ids].sort().join('|');

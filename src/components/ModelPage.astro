@@ -43,7 +43,7 @@ const resumen: Array<[string, string]> = [
   [v.precio == null ? np : M.eur(v.precio, lang), es ? 'desde, con IVA y sin ayudas' : 'from, VAT included, before grants'],
   [M.km(v.wltp, lang), lg.wltp > v.wltp ? (es ? `autonomía WLTP; hasta ${M.km(lg.wltp, lang)} con otra versión` : `WLTP range; up to ${M.km(lg.wltp, lang)} in another version`) : (es ? 'autonomía WLTP combinada' : 'combined WLTP range')],
   [v.bateria == null ? np : `${M.num(v.bateria, lang, v.bateria % 1 ? 1 : 0)} kWh`, es ? 'batería' : 'battery'],
-  [v.dc == null ? np : `${M.num(v.dc, lang)} kW`, v.dcMin ? (es ? `carga rápida; del 10 al 80 % en ${v.dcMin} min` : `fast charging; 10 to 80% in ${v.dcMin} min`) : (es ? 'carga rápida' : 'fast charging')],
+  [v.dc == null ? np : `${M.num(v.dc, lang)} kW`, v.dcMin ? (es ? `carga rápida; del 10 al 80 % en ${v.dcMin} min` : `fast charging; 10 to 80% in ${v.dcMin} min`) : v.dcOpcional ? (es ? 'carga rápida, opcional: comprueba que tu unidad la lleva' : 'fast charging, optional: check that your car has it') : (es ? 'carga rápida' : 'fast charging')],
   [m.maletero == null ? np : `${M.num(m.maletero, lang)} l`, es ? 'maletero' : 'boot'],
   [m.plazas == null ? np : M.num(m.plazas, lang), m.largo ? (es ? `plazas, en ${M.num(m.largo, lang, 2)} m de largo` : `seats, in ${M.num(m.largo, lang, 2)} m`) : (es ? 'plazas' : 'seats')],
 ];
@@ -55,8 +55,8 @@ const calculos: Array<[string, string]> = a ? [
   ...(a.elegible ? [
     [es ? 'Ayuda de un autónomo o microempresa' : 'Grant for the self-employed or a micro-firm', M.eur(compra('autonomo').ayuda, lang)],
   ] as Array<[string, string]> : [[es ? 'Precio sin IVA (el tope es 45 000 €)' : 'Price before VAT (the cap is €45,000)', M.eur(a.base, lang)]] as Array<[string, string]>),
-  ...(a.elegible && a.base <= C.limiteAlto ? [[es ? `Margen para extras, sin IVA, antes de ${a.base <= C.limiteBajo ? 'cobrar menos' : 'quedarse sin ayuda'}` : `Room for options, before VAT, until the grant ${a.base <= C.limiteBajo ? 'drops' : 'is lost'}`, M.eur((a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base, lang)]] as Array<[string, string]> : []),
-  [es ? 'Precio por km de autonomía WLTP' : 'Price per km of WLTP range', M.eur(v.precio! / v.wltp, lang)],
+  ...(a.elegible && (a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base < 5000 ? [[es ? `Extras que puedes añadir, sin IVA, antes de ${a.base <= C.limiteBajo ? 'perder parte de la ayuda' : 'quedarte sin ayuda'}` : `Room for options, before VAT, until the grant ${a.base <= C.limiteBajo ? 'drops' : 'is lost'}`, M.eur((a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base, lang)]] as Array<[string, string]> : []),
+  [es ? 'Precio del coche dividido entre sus km de autonomía' : 'Car price divided by its km of range', M.eur(v.precio! / v.wltp, lang)],
 ] : [];
 calculos.push([es ? `Días entre cargas con ${kmDia} km al día` : `Days between charges at ${kmDia} km a day`, M.num(Math.floor(v.wltp / kmDia), lang)]);
 if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.ac, lang, v.ac % 1 ? 1 : 0)} kW, sin pérdidas` : `Full home charge at ${M.num(v.ac, lang, v.ac % 1 ? 1 : 0)} kW, no losses`, `${M.num(v.bateria / v.ac, lang, 1)} h`]);
@@ -71,6 +71,7 @@ if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.a
       <div>
         <div data-resultat class="resumen-ficha">{resumen.map(([b, s]) => <p class="m-0"><b class={b === np ? 'texto' : undefined}>{b}</b><span>{s}</span></p>)}</div>
         <p class="m-0 mt-4"><a href={`${route('comparar', lang)}?a=${m.id}`} data-lien-outil class="boton inline-block no-underline">{es ? `Comparar el ${m.modelo} con otro coche` : `Compare the ${m.modelo} with another car`}</a></p>
+        <p class="m-0 mt-3"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold">{es ? `Calcular mi ayuda para el ${m.modelo}` : `Work out my grant for the ${m.modelo}`}</a></p>
       </div>
     </div>
   </Marco></Fragment>
@@ -83,9 +84,9 @@ if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.a
     <div class="space-y-8">
       <section aria-labelledby="calculado"><h2 id="calculado" class="mb-3 text-2xl font-bold">{es ? 'Ya calculado para ti' : 'Worked out for you'}</h2>
         <table class="ficha-datos"><tbody>{calculos.map(([k, y]) => <tr><th scope="row">{k}</th><td>{y}</td></tr>)}</tbody></table>
-        <p class="mt-2 text-sm"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold text-accent-600 underline">{es ? 'Cambiar precio o comprador' : 'Change price or buyer'}</a></p>
+        <p class="mt-2 text-sm"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold text-accent-600 underline">{es ? 'Calcular la ayuda con otro precio' : 'Work out the grant with another price'}</a></p>
       </section>
-      {ff.length > 0 && <section aria-labelledby="fuertes"><h2 id="fuertes" class="mb-3 text-2xl font-bold">{es ? 'Puntos fuertes y flojos' : 'Strong and weak points'}</h2>
+      {ff.length > 0 && <section aria-labelledby="fuertes"><h2 id="fuertes" class="mb-3 text-2xl font-bold">{ff.every((f) => f.fuerte) ? (es ? 'Puntos fuertes' : 'Strong points') : ff.some((f) => f.fuerte) ? (es ? 'Puntos fuertes y flojos' : 'Strong and weak points') : (es ? 'Puntos flojos' : 'Weak points')}</h2>
         <table class="ficha-datos"><caption class="pb-2 text-left text-sm text-navy-700">{es ? 'Puesto entre los modelos del catálogo que publican ese dato' : 'Rank among the catalogue models that publish that figure'}</caption>
           {[true, false].map((b) => { const xs = ff.filter((f) => f.fuerte === b); return xs.length > 0 && <tbody><tr><th scope="rowgroup" colspan="3" class={`border-l-4 !pl-3 !font-bold ${b ? 'border-l-[#F1BF00]' : 'border-l-navy-400'}`}>{b ? (es ? 'A favor' : 'For') : (es ? 'En contra' : 'Against')}</th></tr>{xs.map((f) => <tr><th scope="row">{f.titulo}</th><td>{f.valor}</td><td class="whitespace-nowrap !font-normal text-navy-700">{f.puesto}</td></tr>)}</tbody>; })}
         </table>

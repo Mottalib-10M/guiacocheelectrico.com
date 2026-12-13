@@ -45,7 +45,7 @@ function ficha(m: Modelo, orden: number): PageDef {
         if (a.base > h.P.autoplus.criterios.limiteBajo) return T(lang, `Con un precio de ${p} en España, el ${n} cae en el tramo bajo del Plan Auto+: ${g} para un particular, si la lista de espera avanza.`, `At ${p} in Spain, the ${n} falls in the lower Plan Auto+ band: ${g} for a private buyer, if the waiting list moves.`);
         if (lb?.bateria) return T(lang, `El ${n} parte de ${p} en España y sumaría la ayuda completa, ${g}. Hoy esos fondos están agotados y solo queda lista de espera.`, `The ${n} starts at ${p} in Spain and would be due the full grant, ${g}. Today those funds have run out and there is only a waiting list.`);
         if (lb) return T(lang, `Precio del ${n} en España: ${p}. Se monta en la UE, pero sin batería europea, y se quedaría en ${g} de ayuda, ahora en lista de espera.`, `${n} price in Spain: ${p}. It is assembled in the EU without a European battery, so it would be due ${g}, on a waiting list for now.`);
-        return T(lang, `${p} es el precio del ${n} en España sin ayudas. No está en la Lista Blanca, así que un particular optaría a ${g}, y con los fondos de 2026 agotados.`, `${p} is the ${n} price in Spain before grants. It is not on the white list, so it would be due ${g} for a private buyer, and the 2026 funds have run out.`);
+        return T(lang, `El ${n} cuesta ${p} en España sin ayudas. El Plan Auto+ daría ${g} a un particular, pero el dinero de 2026 se ha acabado: solo queda apuntarse a la lista de espera.`, `The ${n} costs ${p} in Spain before grants. Plan Auto+ would give a private buyer ${g}, but the 2026 money is gone: all you can do is join the waiting list.`);
       },
       resume: (_h: Helpers) => A[lang]!,
       faqs: () => preg,

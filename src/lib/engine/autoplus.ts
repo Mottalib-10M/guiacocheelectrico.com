@@ -74,6 +74,7 @@ export type Categoria = 'urbano' | 'compacto' | 'suv' | 'berlina' | 'monovolumen
 export interface Version { nombre: string; precio: number | null; wltp: number; bateria: number | null; dc: number | null; ac: number | null; potenciaCv: number | null;
   /** Minutos del 10 al 80 % en carga rápida, según la marca. */ dcMin?: number | null;
   /** Solo si la Lista Blanca distingue esta versión (Kia EV2 LR) : sustituye a la del modelo. */ bateriaUE?: boolean;
+  /** La carga rápida se paga aparte. */ dcOpcional?: boolean;
   /** kWh/100 km, WLTP combinado (marca o base de datos del IDAE). */ consumo?: number | null }
 export interface Modelo {
   id: string; marca: string; modelo: string; tipo: Tipo; categoria: Categoria;

@@ -5,8 +5,8 @@ import * as M from '../lib/engine/autoplus';
 import { CAT } from '../lib/comparar';
 import TarjetaModelo from './TarjetaModelo.astro';
 import type { Locale } from '../i18n/routes';
-interface Props { ms: M.Modelo[]; lang: Locale; orden?: 'interes' | 'precio' | 'wltp' | 'maletero'; catalogo?: boolean; eager?: boolean }
-const { ms, lang, orden = 'precio', catalogo = false, eager = false } = Astro.props;
+interface Props { ms: M.Modelo[]; lang: Locale; orden?: 'interes' | 'precio' | 'wltp' | 'maletero'; catalogo?: boolean; eager?: boolean; maletero?: boolean }
+const { ms, lang, orden = 'precio', catalogo = false, eager = false, maletero = false } = Astro.props;
 const es = lang === 'es';
 const precio = (m: M.Modelo) => M.entrada(m).precio ?? 999999;
 const K = { interes: M.porInteres, precio: (a: M.Modelo, b: M.Modelo) => precio(a) - precio(b), wltp: (a: M.Modelo, b: M.Modelo) => M.entrada(b).wltp - M.entrada(a).wltp, maletero: (a: M.Modelo, b: M.Modelo) => (b.maletero ?? 0) - (a.maletero ?? 0) };
@@ -30,8 +30,9 @@ const muchos = ms.length > 4;
     </select></label>
   </form>}
   <div data-resultat aria-live="polite" class="mt-4"><p class="text-base font-semibold text-navy-900"><span data-cuenta>{es ? `${lista.length} modelos` : `${lista.length} models`}</span></p>
+  {!maletero && <p class="mt-1 text-sm text-navy-800">{es ? 'Plan Auto+: hoy no hay fondos, solo lista de espera. No lo restes del precio.' : 'Grant: no funds today, waiting list only. Do not deduct it from the price.'}</p>}
   <p data-nada hidden class="mt-2 text-navy-900">{es ? 'Ningún modelo cumple todo. Sube el precio o baja la autonomía.' : 'No model meets every filter. Raise the price or lower the range.'}</p></div>
-  <div class="rejilla mt-3" data-tarjetas data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} eager={eager && i < 4} />)}</div>
+  <div class="rejilla mt-3" data-tarjetas data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} maletero={maletero} eager={eager && i < 4} />)}</div>
   <p class="mt-4 text-sm text-navy-700">{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca; autonomía de esa misma versión en el ensayo oficial WLTP; en autovía o con frío harás menos. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website; range of that same version in the official WLTP test; expect less on motorways or in the cold. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
 </div>
 <script>
