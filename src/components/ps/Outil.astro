@@ -1,12 +1,7 @@
 ---
-/** La herramienta de la página, ajustada a su pregunta ; enlaces a las fichas calculados aquí (rutas). */
+/** Herramienta del Plan Auto+ : solo en su página (ayuda) y en la de segunda mano (seminuevo). */
 import Herramienta, { type Modo } from './Herramienta';
-import { route, type Locale } from '../../i18n/routes';
-import { MODELOS } from '../../lib/engine/autoplus';
-import type { Modelo } from '../../lib/engine/autoplus';
-import type * as M from '../../lib/engine/autoplus';
-interface Props { id: string; lang: Locale; modo: Modo; methodHref?: string; modelo?: string; duelo?: [string, string]; categorias?: Modelo['categoria'][]; soloUE?: boolean; suite?: [string, string, string]; defaults?: { presupuesto?: number; orden?: M.Orden } }
-const p = Astro.props;
-const fichas = Object.fromEntries(MODELOS.map((m) => [m.id, route(m.id, p.lang)]));
+import type { Locale } from '../../i18n/routes';
+interface Props { id: string; lang: Locale; modo: Modo; methodHref?: string; suite?: [string, string, string] }
 ---
-<Herramienta client:load {...p} fichas={fichas} />
+<Herramienta client:load {...Astro.props} />

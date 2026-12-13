@@ -1,0 +1,88 @@
+/** Comparación de dos o tres modelos : tabla, veredicto y « para quién », la misma en los duelos escritos (build) y en la
+ *  herramienta « Tu duelo » (navegador). Un dato que falta se escribe « no publicado » ; un criterio sin dato en algún
+ *  modelo no se decide, y un empate tampoco. Versiones de entrada. */
+import { nombre, entrada, ayudaEntrada, num, eur, km, type Modelo, type Lang, type Categoria } from './engine/autoplus';
+
+const T = (l: Lang, es: string, en: string) => (l === 'es' ? es : en);
+export const NP = (l: Lang) => T(l, 'no publicado', 'not published');
+export const CAT: Record<Categoria, { es: string; en: string }> = {
+  urbano: { es: 'Urbano', en: 'City car' }, compacto: { es: 'Compacto', en: 'Compact' }, suv: { es: 'SUV', en: 'SUV' }, berlina: { es: 'Berlina', en: 'Saloon' }, monovolumen: { es: 'Monovolumen', en: 'People carrier' },
+};
+const d1 = (n: number) => (n % 1 ? 1 : 0);
+const bat = (m: Modelo, l: Lang) => { const v = entrada(m); return v.bateria == null ? NP(l) : `${num(v.bateria, l, d1(v.bateria))} kWh${m.bateriaNota ? ` (${m.bateriaNota[l]})` : ''}`; };
+export const listaBlanca = (m: Modelo, l: Lang) => (!m.listaBlanca ? 'No' : m.listaBlanca.bateria ? T(l, 'Sí, con batería europea', 'Yes, with European battery') : T(l, 'Sí, sin batería europea', 'Yes, battery not European'));
+
+/** Los datos de un modelo, en el mismo orden en todas partes (ficha, catálogo, duelos). */
+export const DATOS: Array<{ id: string; l: { es: string; en: string }; f: (m: Modelo, l: Lang) => string }> = [
+  { id: 'version', l: { es: 'Versión comparada', en: 'Version compared' }, f: (m) => entrada(m).nombre },
+  { id: 'precio', l: { es: 'Precio con IVA, sin ayudas', en: 'Price with VAT, before grants' }, f: (m, l) => { const p = entrada(m).precio; return p == null ? NP(l) : eur(p, l); } },
+  { id: 'ayuda', l: { es: 'Plan Auto+ de un particular (lista de espera)', en: 'Plan Auto+ for a private buyer (waiting list)' }, f: (m, l) => { const a = ayudaEntrada(m); return !a ? T(l, 'depende del precio', 'depends on the price') : a.elegible ? eur(a.ayuda, l) : T(l, 'sin ayuda: pasa del tope de precio', 'none: over the price cap'); } },
+  { id: 'neto', l: { es: 'Coste si se cobra la ayuda', en: 'Cost if the grant is paid' }, f: (m, l) => { const a = ayudaEntrada(m); return a ? eur(a.neto, l) : NP(l); } },
+  { id: 'wltp', l: { es: 'Autonomía WLTP combinada', en: 'Combined WLTP range' }, f: (m, l) => km(entrada(m).wltp, l) },
+  { id: 'bateria', l: { es: 'Batería', en: 'Battery' }, f: bat },
+  { id: 'consumo', l: { es: 'Consumo WLTP', en: 'WLTP consumption' }, f: (m, l) => { const c = entrada(m).consumo; return c == null ? NP(l) : `${num(c, l, 1)} kWh/100 km`; } },
+  { id: 'dc', l: { es: 'Carga rápida, potencia máxima', en: 'Fast charging, peak power' }, f: (m, l) => { const c = entrada(m).dc; return c == null ? NP(l) : `${num(c, l, d1(c))} kW`; } },
+  { id: 'dcMin', l: { es: 'Carga rápida del 10 al 80 %', en: 'Fast charging from 10 to 80%' }, f: (m, l) => { const c = entrada(m).dcMin; return c == null ? NP(l) : `${num(c, l)} min`; } },
+  { id: 'ac', l: { es: 'Carga en casa (corriente alterna)', en: 'Home charging (AC)' }, f: (m, l) => { const c = entrada(m).ac; return c == null ? NP(l) : `${num(c, l, d1(c))} kW`; } },
+  { id: 'cv', l: { es: 'Potencia', en: 'Power' }, f: (m, l) => { const c = entrada(m).potenciaCv; return c == null ? NP(l) : T(l, `${num(c, l)} CV`, `${num(c, l)} hp`); } },
+  { id: 'largo', l: { es: 'Largo', en: 'Length' }, f: (m, l) => (m.largo == null ? NP(l) : `${num(m.largo, l, 2)} m`) },
+  { id: 'maletero', l: { es: 'Maletero', en: 'Boot' }, f: (m, l) => (m.maletero == null ? NP(l) : `${num(m.maletero, l)} l`) },
+  { id: 'plazas', l: { es: 'Plazas', en: 'Seats' }, f: (m, l) => (m.plazas == null ? NP(l) : num(m.plazas, l)) },
+  { id: 'lista', l: { es: 'En la Lista Blanca (montado en la UE)', en: 'On the white list (assembled in the EU)' }, f: listaBlanca },
+  { id: 'ventas', l: { es: 'Matriculados en España, enero a noviembre de 2026', en: 'Registered in Spain, January to November 2026' }, f: (m, l) => (m.ventas == null ? T(l, 'fuera de la lista publicada', 'not in the published list') : num(m.ventas, l)) },
+];
+export const datosDe = (m: Modelo, l: Lang): Array<[string, string]> => DATOS.map((d) => [d.l[l], d.f(m, l)]);
+export const filas = (ms: Modelo[], l: Lang): string[][] => DATOS.map((d) => [d.l[l], ...ms.map((m) => d.f(m, l))]);
+
+type Id = 'precio' | 'autonomia' | 'carga' | 'maletero' | 'consumo' | 'ayuda' | 'largo';
+/** `menor` : gana el valor más bajo. */
+const CRIT: Array<{ id: Id; menor: boolean; v: (m: Modelo) => number | null }> = [
+  { id: 'precio', menor: true, v: (m) => entrada(m).precio },
+  { id: 'autonomia', menor: false, v: (m) => entrada(m).wltp },
+  { id: 'carga', menor: true, v: (m) => entrada(m).dcMin ?? null },
+  { id: 'maletero', menor: false, v: (m) => m.maletero },
+  { id: 'consumo', menor: true, v: (m) => entrada(m).consumo ?? null },
+  { id: 'ayuda', menor: false, v: (m) => ayudaEntrada(m)?.ayuda ?? null },
+  { id: 'largo', menor: true, v: (m) => m.largo },
+];
+export interface Ganador { id: Id; titulo: string; m: Modelo; detalle: string }
+export function ganadores(ms: Modelo[], l: Lang): Ganador[] {
+  const out: Ganador[] = [];
+  for (const c of CRIT) {
+    const w = ms.map(c.v); if (w.some((x) => x == null)) continue;
+    const orden = (w as number[]).map((x, i) => ({ x, m: ms[i] })).sort((a, b) => (c.menor ? a.x - b.x : b.x - a.x));
+    if (orden[0].x === orden[1].x) continue;
+    const { x, m } = orden[0], y = orden[1].x, dif = Math.abs(x - y);
+    const [titulo, detalle] = ({
+      precio: [T(l, 'Más barato', 'Cheaper'), T(l, `${eur(x, l)}, ${eur(dif, l)} menos`, `${eur(x, l)}, ${eur(dif, l)} less`)],
+      autonomia: [T(l, 'Llega más lejos', 'Goes further'), T(l, `${km(x, l)} WLTP, ${km(dif, l)} más`, `${km(x, l)} WLTP, ${km(dif, l)} more`)],
+      carga: [T(l, 'Carga rápida más corta', 'Shorter fast charge'), T(l, `del 10 al 80 % en ${num(x, l)} min, el otro en ${num(y, l)}`, `10 to 80% in ${num(x, l)} min, against ${num(y, l)}`)],
+      maletero: [T(l, 'Más maletero', 'Bigger boot'), T(l, `${num(x, l)} litros frente a ${num(y, l)}`, `${num(x, l)} litres against ${num(y, l)}`)],
+      consumo: [T(l, 'Gasta menos', 'Uses less'), T(l, `${num(x, l, 1)} kWh/100 km frente a ${num(y, l, 1)}`, `${num(x, l, 1)} kWh/100 km against ${num(y, l, 1)}`)],
+      ayuda: [T(l, 'Más ayuda del Plan Auto+', 'More Plan Auto+ money'), T(l, `${eur(x, l)} frente a ${eur(y, l)}, si hay fondos`, `${eur(x, l)} against ${eur(y, l)}, if funds remain`)],
+      largo: [T(l, 'Más fácil de aparcar', 'Easier to park'), T(l, `${num(x, l, 2)} m de largo frente a ${num(y, l, 2)}`, `${num(x, l, 2)} m long against ${num(y, l, 2)}`)],
+    } as Record<Id, [string, string]>)[c.id];
+    out.push({ id: c.id, titulo, m, detalle });
+  }
+  return out;
+}
+/** Criterios que la tabla no puede decidir porque una marca no publica el dato. */
+export function sinDecidir(ms: Modelo[], l: Lang): string[] {
+  const n: Record<Id, [string, string]> = { precio: ['el precio', 'price'], autonomia: ['la autonomía', 'range'], carga: ['el tiempo de carga rápida', 'fast-charging time'], maletero: ['el maletero', 'boot space'], consumo: ['el consumo', 'consumption'], ayuda: ['la ayuda', 'the grant'], largo: ['el largo', 'length'] };
+  return CRIT.filter((c) => c.id !== 'ayuda' && ms.some((m) => c.v(m) == null)).map((c) => n[c.id][l === 'es' ? 0 : 1]);
+}
+const PERFIL: Record<Id, [string, string]> = {
+  precio: ['lo primero es pagar menos', 'paying less comes first'], autonomia: ['haces viajes largos o no quieres cargar a menudo', 'you make long trips or want to charge less often'],
+  carga: ['paras a menudo en cargadores rápidos', 'you often stop at rapid chargers'], maletero: ['llevas carrito, perro o maletas', 'you carry a pushchair, a dog or luggage'],
+  consumo: ['haces muchos kilómetros al año y miras el recibo de la luz', 'you drive a lot every year and watch the electricity bill'], ayuda: ['cuentas con cobrar el Plan Auto+', 'you are counting on Plan Auto+'], largo: ['aparcas en la calle o en un garaje justo', 'you park on the street or in a tight garage'],
+};
+const une = (xs: string[], l: Lang) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')}${T(l, ' y ', ' and ')}${xs[xs.length - 1]}`);
+export const paraQuien = (ms: Modelo[], l: Lang): Array<[Modelo, string]> => {
+  const g = ganadores(ms, l);
+  return ms.map((m) => {
+    const p = g.filter((x) => x.m.id === m.id).map((x) => PERFIL[x.id][l === 'es' ? 0 : 1]);
+    return [m, p.length ? T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`) : T(l, 'no gana en ninguno de estos datos: decide la prueba, el equipamiento y el plazo de entrega.', 'wins on none of these figures: let the test drive, equipment and delivery time decide.')];
+  });
+};
+export const clave = (ids: string[]) => [...ids].sort().join('|');
+export const uneNombres = (ms: Modelo[], l: Lang) => une(ms.map(nombre), l);

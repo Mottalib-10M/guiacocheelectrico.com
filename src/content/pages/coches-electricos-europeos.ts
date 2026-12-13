@@ -1,16 +1,19 @@
 import { defineGuide } from '../../lib/guide-types';
 import type { Helpers } from '../../lib/guide-types';
 
+const enLista = (h: Helpers, bateria: boolean) => h.M.MODELOS.filter((m) => m.listaBlanca && m.listaBlanca.bateria === bateria).sort(h.M.porInteres);
+/** Los más buscados que NO figuran : es lo que más se pregunta. */
+const fuera = (h: Helpers) => h.M.MODELOS.filter((m) => !m.listaBlanca).sort(h.M.porInteres).slice(0, 10).map((m) => h.a(m.id, h.M.nombre(m)));
 const tabla = (h: Helpers) => {
   const es = h.lang === 'es';
   return h.table(es ? ['Modelo', 'Nombre en la Lista Blanca', 'Montaje UE', 'Batería europea', 'Parte europea de la ayuda'] : ['Model', 'Name on the white list', 'EU assembly', 'European battery', 'European share of the grant'],
-    h.M.MODELOS.map((m) => { const lb = m.listaBlanca; const parte = lb ? (lb.montaje ? h.P.autoplus.criterios.montaje : 0) + (lb.bateria ? h.P.autoplus.criterios.bateria : 0) : 0;
+    [...enLista(h, true), ...enLista(h, false)].map((m) => { const lb = m.listaBlanca; const parte = lb ? (lb.montaje ? h.P.autoplus.criterios.montaje : 0) + (lb.bateria ? h.P.autoplus.criterios.bateria : 0) : 0;
       return [h.a(m.id, h.M.nombre(m)), lb ? lb.nombre : (es ? 'no figura' : 'not listed'), lb?.montaje ? (es ? 'sí' : 'yes') : 'no', lb?.bateria ? (es ? 'sí' : 'yes') : 'no', `${h.M.pct(parte, h.lang)} · ${h.eur(parte * h.P.autoplus.maximos.linea1.M1)}`]; }),
     es ? `Lista Blanca del Programa Auto+, versión del ${h.date(h.P.autoplus.listaBlancaFecha)}. Importe para un turismo comprado por un particular.` : `Programa Auto+ white list, version of ${h.date(h.P.autoplus.listaBlancaFecha)}. Amount for a car bought by a private buyer.`, ['l', 'l', 'l', 'l', 'r']);
 };
 
 export default defineGuide({
-  id: 'coches-electricos-europeos', group: 'ayudas', order: 2, modo: 'lista', soloUE: true, defaults: { presupuesto: 45000, orden: 'neto' },
+  id: 'coches-electricos-europeos', group: 'ayudas', order: 2, tipo: 'lista', orden: 'interes', filtro: (m) => !!m.listaBlanca,
   sources: ['lista_blanca', 'boe_rd609', 'mintur_qa'],
   related: ['plan-auto-plus', 'renault-5', 'volvo-ex30', 'citroen-e-c3'],
   es: {
@@ -18,7 +21,7 @@ export default defineGuide({
     title: 'Coches eléctricos fabricados en Europa: Lista Blanca 2026',
     description: 'Coches eléctricos fabricados en Europa según la Lista Blanca del Plan Auto+ (2 de diciembre de 2026): qué modelos suman el 15 % y el 10 % y cuánto da cada uno.',
     h1: 'Coches eléctricos fabricados en Europa: la Lista Blanca del Plan Auto+',
-    intro: (h) => `En los coches eléctricos fabricados en Europa, el montaje en la UE suma el ${h.M.pct(h.P.autoplus.criterios.montaje, h.lang)} del máximo; batería europea, otro ${h.M.pct(h.P.autoplus.criterios.bateria, h.lang)}. La herramienta solo muestra los modelos de la guía que figuran en la Lista Blanca.`,
+    intro: (h) => `En los coches eléctricos fabricados en Europa, el montaje en la UE suma el ${h.M.pct(h.P.autoplus.criterios.montaje, h.lang)} del máximo; batería europea, otro ${h.M.pct(h.P.autoplus.criterios.bateria, h.lang)}. Abajo, los ${h.num(enLista(h, true).length + enLista(h, false).length)} modelos del catálogo que figuran en la Lista Blanca.`,
     resume: (h) => `La Lista Blanca es el documento del Ministerio de Industria y Turismo que decide la parte «europea» del Plan Auto+. No la elabora el Ministerio mirando dónde se hace cada coche: la forman las declaraciones responsables que firman los fabricantes, una de montaje y terminación en una fábrica de la UE y, aparte, otra de contenido europeo en la batería. El Ministerio puede comprobarlas con requerimientos y visitas, y revocar la inclusión si no se cumplen. La versión que usamos es la del ${h.date(h.P.autoplus.listaBlancaFecha)}, un PDF de 23 páginas que el Ministerio actualiza a medida que llegan declaraciones. Para un particular, figurar en la lista con las dos declaraciones vale ${h.eur(h.P.autoplus.maximos.linea1.M1 * 0.25)}: la cuarta parte de la ayuda máxima de un turismo. Figurar solo con el montaje vale ${h.eur(h.P.autoplus.maximos.linea1.M1 * 0.15)}. No figurar no impide recibir la ayuda, pero la deja en el criterio eléctrico más el de precio. El nombre que aparece en la lista no siempre coincide con el comercial: Tesla figura como «Model Y Juniper», Renault separa los años modelo.`,
     faqs: (h) => [
       { q: '¿Dónde se consulta la Lista Blanca del Plan Auto+?', a: `En el Portal de Ayudas del Ministerio de Industria y Turismo, sección Programa Auto+, como un PDF con marca, modelo, motorización y dos columnas: montaje y terminación europeos, y contenido europeo en batería. La versión que usamos es la del ${h.date(h.P.autoplus.listaBlancaFecha)}; el Ministerio la actualiza periódicamente.` },
@@ -29,8 +32,8 @@ export default defineGuide({
 ${tabla(h)}
 <h2>Qué declara exactamente el fabricante</h2>
 <p>Para el 15 %, que el montaje y la terminación final previa a la venta se hacen en al menos una instalación industrial de la UE. Para el 10 %, que al menos el ensamblaje de los conjuntos de baterías se hace en la UE; en un eléctrico puro, además, que celdas, módulos o conjunto no vienen del mayor proveedor extranjero de la UE según la Comisión Europea, y que el mercurio de la batería está muy por debajo del máximo del reglamento europeo de baterías.</p>
-<h2>Los coches eléctricos fabricados en Europa de esta guía</h2>
-<p>Con las dos declaraciones: el ${h.a('renault-5', 'Renault 5')}, el ${h.a('renault-4', 'Renault 4')}, el ${h.a('citroen-e-c3', 'Citroën ë-C3')} y el ${h.a('volvo-ex30', 'Volvo EX30')}. Solo con el montaje: el ${h.a('tesla-model-y', 'Tesla Model Y')}. Los demás modelos de esta guía no figuran en la versión del ${h.date(h.P.autoplus.listaBlancaFecha)}.</p>
+<h2>Quién tiene las dos declaraciones, quién una y quién ninguna</h2>
+<p>Con las dos declaraciones hay ${h.num(enLista(h, true).length)} modelos. Solo con el montaje, sin batería europea: ${enLista(h, false).map((m) => h.a(m.id, h.M.nombre(m))).join(', ')}. Entre los más buscados que no figuran en la versión del ${h.date(h.P.autoplus.listaBlancaFecha)} están ${fuera(h).join(', ')}.</p>
 <h2>Un mismo nombre, varias líneas</h2>
 <p>La lista separa años modelo y variantes, y algunas marcas aparecen dos veces, una para la Península y otra para Canarias. Si tu coche no aparece con su nombre comercial, busca por la marca y pregunta al concesionario cuál es la línea que corresponde a tu unidad: es la que consultará la aplicación del Ministerio.</p>`,
   },
@@ -39,7 +42,7 @@ ${tabla(h)}
     title: 'Electric cars made in Europe: Spain white list 2026',
     description: 'Electric cars made in Europe according to the Spanish Plan Auto+ white list (2 December 2026): which models add the 15% and 10% shares, and what each one gets.',
     h1: 'Electric cars made in Europe: the Plan Auto+ white list',
-    intro: (h) => `For electric cars made in Europe, EU assembly adds ${h.M.pct(h.P.autoplus.criterios.montaje, h.lang)} of the cap; a European battery, another ${h.M.pct(h.P.autoplus.criterios.bateria, h.lang)}. The tool only shows the models in this guide that are on the white list.`,
+    intro: (h) => `For electric cars made in Europe, EU assembly adds ${h.M.pct(h.P.autoplus.criterios.montaje, h.lang)} of the cap; a European battery, another ${h.M.pct(h.P.autoplus.criterios.bateria, h.lang)}. Below, the ${h.num(enLista(h, true).length + enLista(h, false).length)} catalogue models that are on the white list.`,
     resume: (h) => `The white list (Lista Blanca) is the Ministry of Industry and Tourism document that decides the “European” share of Plan Auto+. The ministry does not draw it up by checking where each car is built: it is made of sworn declarations signed by the makers, one for assembly and finishing in an EU plant and, separately, one for European battery content. The ministry can check them with information requests and site visits, and remove a model if they do not hold. We use the version of ${h.date(h.P.autoplus.listaBlancaFecha)}, a 23-page PDF the ministry updates as declarations come in. For a private buyer, being listed with both declarations is worth ${h.eur(h.P.autoplus.maximos.linea1.M1 * 0.25)}: a quarter of the maximum grant for a car. Being listed with assembly only is worth ${h.eur(h.P.autoplus.maximos.linea1.M1 * 0.15)}. Not being listed does not rule out the grant, but leaves it at the electric share plus the price share. The name on the list does not always match the trade name: Tesla appears as “Model Y Juniper”, Renault separates model years.`,
     faqs: (h) => [
       { q: 'Where can I see the Plan Auto+ white list?', a: `On the Ministry of Industry and Tourism aid portal, Programa Auto+ section, as a PDF listing brand, model, powertrain and two columns: European assembly and finishing, and European battery content. We use the version of ${h.date(h.P.autoplus.listaBlancaFecha)}; the ministry updates it periodically.` },
@@ -50,8 +53,8 @@ ${tabla(h)}
 ${tabla(h)}
 <h2>What exactly the maker declares</h2>
 <p>For the 15%: that assembly and final finishing before sale take place in at least one EU industrial plant. For the 10%: that at least the assembly of the battery packs takes place in the EU; for a fully electric car, also that cells, modules or pack do not come from the EU’s largest foreign supplier as identified by the European Commission, and that the battery’s mercury content is well below the maximum in the EU battery regulation.</p>
-<h2>The electric cars made in Europe in this guide</h2>
-<p>With both declarations: the ${h.a('renault-5', 'Renault 5')}, ${h.a('renault-4', 'Renault 4')}, ${h.a('citroen-e-c3', 'Citroën ë-C3')} and ${h.a('volvo-ex30', 'Volvo EX30')}. With assembly only: the ${h.a('tesla-model-y', 'Tesla Model Y')}. The other models in this guide are not on the version of ${h.date(h.P.autoplus.listaBlancaFecha)}.</p>
+<h2>Electric cars made in Europe: both declarations, one or none</h2>
+<p>${h.num(enLista(h, true).length)} models have both declarations. With assembly only, no European battery: ${enLista(h, false).map((m) => h.a(m.id, h.M.nombre(m))).join(', ')}. Among the most searched cars missing from the version of ${h.date(h.P.autoplus.listaBlancaFecha)} are ${fuera(h).join(', ')}.</p>
 <h2>One name, several lines</h2>
 <p>The list separates model years and variants, and some brands appear twice, once for mainland Spain and once for the Canary Islands. If your car does not appear under its trade name, search by brand and ask the dealer which line matches your car: that is the one the ministry’s system will check.</p>`,
   },

@@ -1,5 +1,6 @@
 /** Herramientas de escritura (`Helpers`) pasadas al cuerpo de cada página. */
 import { route, ROUTES, type Locale } from '../i18n/routes';
+import { hrefModelo } from './guides';
 import { P } from './engine/params';
 import * as M from './engine/autoplus';
 import type { Helpers } from './guide-types';
@@ -9,7 +10,7 @@ const S = P.sources as Record<string, { url: string; label: Record<string, strin
 export function helpers(lang: Locale): Helpers {
   return {
     lang, P, M,
-    a: (id, text) => (ROUTES.some((r) => r.id === id) ? `<a href="${route(id, lang)}">${text}</a>` : text),
+    a: (id, text) => (M.MODELOS.some((m) => m.id === id) ? `<a href="${hrefModelo(id, lang)}">${text}</a>` : ROUTES.some((r) => r.id === id && r.paths[lang]) ? `<a href="${route(id, lang)}">${text}</a>` : text),
     num: (n, d = 0) => M.num(n, lang, d),
     eur: (n, d = 0) => M.eur(n, lang, d),
     km: (n) => M.km(n, lang),

@@ -1,0 +1,12 @@
+---
+/** Cabecera común : H1 y entradilla sobre el rojo, la tarjeta de la página dentro del bandeau (filete amarillo). */
+import { exempleEnLigne } from '../lib/exemple-page';
+import type { Locale } from '../i18n/routes';
+interface Props { h1: string; intro: string; lang: Locale; tarjeta?: boolean }
+const { h1, intro, lang, tarjeta = true } = Astro.props;
+---
+<div class="pt-1">
+  <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1>
+  <p class="mt-2 text-base text-white sm:text-lg" set:html={exempleEnLigne(intro, '', lang)} />
+  <div id="outil" data-outil class:list={['mt-4 scroll-mt-24 rounded-xl border-t-[6px] border-[#F1BF00] bg-white text-navy-900', { 'p-4 sm:p-5': tarjeta }]}><slot /></div>
+</div>

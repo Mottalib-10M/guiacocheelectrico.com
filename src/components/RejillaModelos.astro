@@ -1,0 +1,68 @@
+---
+/** Rejilla de modelos con filtros y orden. Sin JavaScript se ven todas las tarjetas, en el orden de la página.
+ *  `catalogo` : buscador, marca y datos desplegables en cada tarjeta (página central del sitio). */
+import * as M from '../lib/engine/autoplus';
+import { CAT } from '../lib/comparar';
+import TarjetaModelo from './TarjetaModelo.astro';
+import type { Locale } from '../i18n/routes';
+interface Props { ms: M.Modelo[]; lang: Locale; orden?: 'interes' | 'precio' | 'wltp' | 'maletero'; catalogo?: boolean; eager?: boolean }
+const { ms, lang, orden = 'precio', catalogo = false, eager = false } = Astro.props;
+const es = lang === 'es';
+const precio = (m: M.Modelo) => M.entrada(m).precio ?? 999999;
+const K = { interes: M.porInteres, precio: (a: M.Modelo, b: M.Modelo) => precio(a) - precio(b), wltp: (a: M.Modelo, b: M.Modelo) => M.entrada(b).wltp - M.entrada(a).wltp, maletero: (a: M.Modelo, b: M.Modelo) => (b.maletero ?? 0) - (a.maletero ?? 0) };
+const rango = [...ms].sort(K.interes).map((m) => m.id);
+const lista = [...ms].sort((a, b) => K[orden](a, b) || K.interes(a, b));
+const presupuestos = [20000, 25000, 30000, 35000, 40000, 50000, 60000].filter((g) => ms.some((m) => precio(m) <= g) && ms.some((m) => precio(m) > g));
+const kms = [300, 400, 500, 600].filter((g) => ms.some((m) => M.entrada(m).wltp >= g) && ms.some((m) => M.entrada(m).wltp < g));
+const cats = (Object.keys(CAT) as M.Categoria[]).filter((c) => ms.some((m) => m.categoria === c));
+const marcas = [...new Set(ms.map((m) => m.marca))].sort((a, b) => a.localeCompare(b, 'es'));
+const muchos = ms.length > 5;
+---
+<div data-rejilla data-orden={orden}>
+  {muchos && <form data-filtros onsubmit="return false" class:list={['filtros', { seis: catalogo }]} aria-label={es ? 'Filtrar y ordenar los modelos' : 'Filter and sort the models'}>
+    {catalogo && <label class="ancho">{es ? 'Buscar' : 'Search'}<input type="search" name="q" autocomplete="off" placeholder={es ? 'Marca o modelo' : 'Brand or model'} /></label>}
+    {catalogo && <label>{es ? 'Marca' : 'Brand'}<select name="marca"><option value="">{es ? 'Todas' : 'All'}</option>{marcas.map((x) => <option>{x}</option>)}</select></label>}
+    {presupuestos.length > 0 && <label>{es ? 'Precio hasta' : 'Price up to'}<select name="max"><option value="">{es ? 'Cualquiera' : 'Any'}</option>{presupuestos.map((g) => <option value={g}>{M.eur(g, lang)}</option>)}</select></label>}
+    {cats.length > 1 && <label>{es ? 'Tipo' : 'Type'}<select name="tipo"><option value="">{es ? 'Todos' : 'All'}</option>{cats.map((c) => <option value={c}>{CAT[c][lang]}</option>)}</select></label>}
+    {kms.length > 0 && <label>{es ? 'Autonomía desde' : 'Range from'}<select name="km"><option value="">{es ? 'Cualquiera' : 'Any'}</option>{kms.map((g) => <option value={g}>{M.km(g, lang)}</option>)}</select></label>}
+    <label>{es ? 'Ordenar por' : 'Sort by'}<select name="orden">
+      {([['interes', es ? 'Más buscados' : 'Most searched'], ['precio', es ? 'Precio' : 'Price'], ['wltp', es ? 'Autonomía' : 'Range'], ['maletero', es ? 'Maletero' : 'Boot']] as const).map(([k, t]) => <option value={k} selected={k === orden}>{t}</option>)}
+    </select></label>
+  </form>}
+  <div data-resultat aria-live="polite" class="mt-4"><p class="text-base font-semibold text-navy-900"><span data-cuenta>{es ? `${lista.length} modelos` : `${lista.length} models`}</span></p>
+  <p data-nada hidden class="mt-2 text-navy-900">{es ? 'Ningún modelo cumple todo. Sube el precio o baja la autonomía.' : 'No model meets every filter. Raise the price or lower the range.'}</p></div>
+  <div class="rejilla mt-3" data-tarjetas data-chrome data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} eager={eager && i < 4} />)}</div>
+  <p class="mt-4 text-sm text-navy-700" data-chrome>{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca; autonomía WLTP combinada de esa misma versión. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website; combined WLTP range of that same version. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
+</div>
+<script>
+  import { limpiar } from '../lib/texto';
+  document.querySelectorAll<HTMLElement>('[data-rejilla]').forEach((caja) => {
+    const f = caja.querySelector<HTMLFormElement>('[data-filtros]'); const tarjetas = caja.querySelector<HTMLElement>('[data-tarjetas]')!;
+    const abrirAncla = () => {
+      const t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (!t || !tarjetas.contains(t)) return;
+      t.querySelector('details')?.setAttribute('open', ''); t.scrollIntoView({ block: 'center' });
+    };
+    if (f) {
+      const rango = new Map((tarjetas.dataset.rango ?? '').split(' ').map((id, i) => [id, i]));
+      const v = (k: string) => (f.elements.namedItem(k) as HTMLInputElement | null)?.value ?? '';
+      const aplicar = () => {
+        const q = limpiar(v('q')), max = Number(v('max')) || Infinity, km = Number(v('km')), marca = v('marca'), tipo = v('tipo'), o = v('orden');
+        const ts = [...tarjetas.children] as HTMLElement[]; let n = 0;
+        const k = (t: HTMLElement) => (o === 'precio' ? Number(t.dataset.precio) : o === 'interes' ? rango.get(t.dataset.id!) ?? 999 : -Number(t.dataset[o]));
+        ts.sort((a, b) => k(a) - k(b)).forEach((t) => {
+          const ok = (!q || q.split(' ').every((p) => t.dataset.nombre!.includes(p))) && Number(t.dataset.precio) <= max && Number(t.dataset.wltp) >= km && (!marca || t.dataset.marca === marca) && (!tipo || t.dataset.categoria === tipo);
+          t.hidden = !ok; if (ok) n++; tarjetas.appendChild(t);
+        });
+        const en = document.documentElement.lang.startsWith('en');
+        caja.querySelector('[data-cuenta]')!.textContent = en ? `${n} ${n === 1 ? 'model' : 'models'}` : `${n} ${n === 1 ? 'modelo' : 'modelos'}`;
+        caja.querySelector<HTMLElement>('[data-nada]')!.hidden = n > 0;
+      };
+      f.addEventListener('input', aplicar);
+      const url = new URLSearchParams(location.search); let hay = false;
+      for (const k of ['q', 'marca', 'max', 'tipo', 'km']) { const e = f.elements.namedItem(k) as HTMLInputElement | null; if (e && url.get(k)) { e.value = url.get(k)!; hay = true; } }
+      if (hay) aplicar();
+    }
+    abrirAncla(); addEventListener('hashchange', abrirAncla);
+  });
+</script>

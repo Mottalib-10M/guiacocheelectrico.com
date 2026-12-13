@@ -70,16 +70,20 @@ export function calculoCompra(o: { precioConIva: number; descuentoSinIva: number
 }
 
 /* ------------------------------------------------------------------ modelos */
-export interface Version { nombre: string; precio: number | null; wltp: number; bateria: number | null; dc: number | null; ac: number | null; potenciaCv: number | null }
+export type Categoria = 'urbano' | 'compacto' | 'suv' | 'berlina' | 'monovolumen';
+export interface Version { nombre: string; precio: number | null; wltp: number; bateria: number | null; dc: number | null; ac: number | null; potenciaCv: number | null;
+  /** Minutos del 10 al 80 % en carga rápida, según la marca. */ dcMin?: number | null;
+  /** kWh/100 km, WLTP combinado (marca o base de datos del IDAE). */ consumo?: number | null }
 export interface Modelo {
-  id: string; marca: string; modelo: string; tipo: Tipo; categoria: 'urbano' | 'compacto' | 'suv' | 'berlina';
+  id: string; marca: string; modelo: string; tipo: Tipo; categoria: Categoria;
+  /** Matriculaciones en España de enero a noviembre de 2026 (motor.es), o null si el modelo no sale en la lista. */
+  ventas: number | null;
   plazas: number | null; largo: number | null; maletero: number | null;
-  /** tarifa = sin promociones ; oferta = promoción de la marca con las ayudas sumadas de vuelta ; anunciado = tal cual, sin nota ; null = no publicado. */
-  tipoPrecio: 'tarifa' | 'oferta' | 'anunciado' | null;
+  /** tarifa = sin promociones ; oferta = promoción de la marca con las ayudas sumadas de vuelta ; contado = precio al contado con la promoción de la marca ; anunciado = tal cual, sin nota ; null = no publicado. */
+  tipoPrecio: 'tarifa' | 'oferta' | 'contado' | 'anunciado' | null;
   bateriaNota?: { es: string; en: string };
   /** Nombre tal cual en la Lista Blanca, o null si el modelo no figura. */
   listaBlanca: { nombre: string; montaje: boolean; bateria: boolean } | null;
-  fabrica: string | null;
   /** Precio anunciado : qué descuenta la marca (literal en `nota`) ; `precio` de cada versión = SIN ayudas descontadas. */
   precioNota: { es: string; en: string };
   versiones: Version[];
@@ -90,6 +94,7 @@ export interface Modelo {
 
 export const MODELOS = P.modelos as unknown as Modelo[];
 export const modelo = (id: string) => { const m = MODELOS.find((x) => x.id === id); if (!m) throw new Error(`modelo desconocido ${id}`); return m; };
+export const fuenteUrl = (m: Modelo) => (P.sources as Record<string, { url: string }>)[m.fuente].url;
 export const nombre = (m: Modelo) => `${m.marca} ${m.modelo}`;
 export const entrada = (m: Modelo) => m.versiones.reduce((a, b) => ((b.precio ?? Infinity) < (a.precio ?? Infinity) ? b : a));
 export const conPrecio = (m: Modelo) => entrada(m).precio != null;
@@ -102,14 +107,21 @@ export function ayudaVersion(m: Modelo, v: Version, comprador: Comprador = 'part
 }
 
 export type Orden = 'precio' | 'autonomia' | 'neto' | 'eurkm';
-export function lista(o: { orden: Orden; categoria?: Modelo['categoria'][]; presupuesto?: number; minKm?: number; todos?: boolean }) {
+export function lista(o: { orden: Orden; categoria?: Categoria[]; todos?: boolean }) {
   const rows = MODELOS.filter((m) => (o.todos || conPrecio(m)) && (!o.categoria || o.categoria.includes(m.categoria))).map((m) => {
     const v0 = entrada(m); const v = { ...v0, precio: v0.precio ?? 0 }; const a = ayudaVersion(m, v);
     return { m, v, sinPrecio: v0.precio == null, ayuda: a.ayuda, neto: a.neto, elegible: a.elegible, autonomia: v0.wltp, eurkm: v.precio / v.wltp };
-  }).filter((r) => (o.presupuesto ? r.v.precio <= o.presupuesto : true) && (o.minKm ? r.autonomia >= o.minKm : true));
+  });
   const k = { precio: (r: typeof rows[number]) => r.v.precio, neto: (r: typeof rows[number]) => r.neto, autonomia: (r: typeof rows[number]) => -r.autonomia, eurkm: (r: typeof rows[number]) => r.eurkm }[o.orden];
   return rows.sort((a, b) => (o.orden === 'autonomia' ? 0 : Number(a.sinPrecio) - Number(b.sinPrecio)) || k(a) - k(b) || a.m.id.localeCompare(b.m.id));
 }
+/** Ayuda de un particular para la versión de entrada, o null si la marca no publica el precio. */
+export const ayudaEntrada = (m: Modelo) => (conPrecio(m) ? ayudaVersion(m, entrada(m)) : null);
+
+/** Los más buscados : volumen medido en el Planificador de palabras clave (12-12-2026, España, 10 000 a 100 000 al mes), luego matriculaciones. */
+const BUSCADOS = ['tesla-model-3', 'dacia-spring', 'leapmotor-t03', 'mg-4', 'byd-dolphin-surf'];
+const puesto = (m: Modelo) => { const i = BUSCADOS.indexOf(m.id); return i < 0 ? 99 : i; };
+export const porInteres = (a: Modelo, b: Modelo) => puesto(a) - puesto(b) || (b.ventas ?? 0) - (a.ventas ?? 0) || nombre(a).localeCompare(nombre(b));
 
 /* ------------------------------------------------------------------ formato (siempre la lengua de la página) */
 const TAG: Record<Lang, string> = { es: 'es-ES', en: 'en-GB' };

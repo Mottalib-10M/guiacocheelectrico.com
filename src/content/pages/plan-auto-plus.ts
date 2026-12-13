@@ -18,14 +18,14 @@ const casos = (h: Helpers) => {
 };
 const modelos = (h: Helpers) => {
   const es = h.lang === 'es';
-  const rows = h.M.lista({ orden: 'neto' });
+  const rows = h.M.lista({ orden: 'precio' }).sort((a, b) => h.M.porInteres(a.m, b.m)).slice(0, 15);
   return h.table(es ? ['Modelo (versión más barata)', 'Precio de marca', 'Lista Blanca', 'Ayuda estimada'] : ['Model (cheapest version)', 'Brand price', 'White list', 'Estimated grant'],
     rows.map((r) => [h.a(r.m.id, h.M.nombre(r.m)), h.eur(r.v.precio), r.m.listaBlanca ? (r.m.listaBlanca.bateria ? (es ? 'sí, con batería' : 'yes, with battery') : (es ? 'sí' : 'yes')) : 'no', r.elegible ? h.eur(r.ayuda) : (es ? 'excluido' : 'excluded')]),
     es ? `Particular, sin descuento extra. Precios leídos en la web de cada marca; Lista Blanca del ${h.date(A(h).listaBlancaFecha)}.` : `Private buyer, no extra discount. Prices read on each brand’s Spanish website; white list of ${h.date(A(h).listaBlancaFecha)}.`, ['l', 'r', 'l', 'r']);
 };
 
 export default defineGuide({
-  id: 'plan-auto-plus', group: 'ayudas', order: 1, modo: 'ayuda',
+  id: 'plan-auto-plus', group: 'ayudas', order: 1, tipo: 'ayuda',
   sources: ['boe_rd609', 'boe_conv_l1', 'boe_conv_l2', 'mintur_auto', 'mintur_qa', 'lista_blanca', 'portal_ayudas', 'panel_l1', 'panel_l2', 'miteco_moves', 'prensa_agotado'],
   related: ['coches-electricos-europeos', 'coches-electricos-baratos', 'coches-electricos-segunda-mano', 'precio-coche-electrico'],
   es: {
@@ -53,8 +53,8 @@ export default defineGuide({
 ${casos(h)}
 <h2>El descuento obligatorio de la marca</h2>
 <p>En los turismos y furgonetas nuevos, la factura tiene que mostrar un descuento de al menos ${h.eur(A(h).descuentoMinimo)} sin impuestos, con un concepto que lo relacione claramente con el Programa Auto+. Ese descuento lo pone el vendedor, no el Estado, y se suma a la ayuda. No se exigía para los coches comprados antes de que abriera el plazo, el ${h.date(A(h).convocatoria2026.linea1Inicio)}. Muchas marcas lo incluyen ya en su «precio promocionado»: por eso en nuestras fichas el campo de descuento extra empieza en cero.</p>
-<h2>Cuánto daría cada modelo de esta guía</h2>
-<p>La tabla aplica la fórmula a la versión más barata de cada modelo, con el precio que anuncia la marca en su web española (sin restar ayudas) y su situación en la Lista Blanca. Es una estimación: la base real es tu factura.</p>
+<h2>Cuánto daría por los modelos más buscados</h2>
+<p>La tabla aplica la fórmula a la versión más barata de los quince modelos más buscados con precio publicado (los demás, en ${h.a('todos-los-modelos', 'el catálogo')}), con el precio que anuncia la marca en su web española (sin restar ayudas) y su situación en la Lista Blanca. Es una estimación: la base real es tu factura.</p>
 ${modelos(h)}
 <h2>Quién puede pedirlo y para qué coches</h2>
 <p>La Línea 1 es para personas mayores de edad, residentes legales en España, que no compran para una actividad económica: un solo vehículo por persona, en propiedad. Valen los coches nuevos matriculados a tu nombre desde el ${h.date(A(h).convocatoria2026.nuevosDesde)} y los «otros vehículos» comprados en un concesionario o punto de venta del grupo fabricante o importador, matriculados por primera vez en España desde el ${h.date(A(h).convocatoria2026.otrosDesde)} y con menos de ${h.num(A(h).otrosMesesMax)} meses entre esa matriculación y la factura. Lo explicamos en ${h.a('coches-electricos-segunda-mano', 'coches eléctricos de segunda mano con ayuda')}.</p>
@@ -93,8 +93,8 @@ ${modelos(h)}
 ${casos(h)}
 <h2>The discount the brand must give</h2>
 <p>On new cars and vans the invoice has to show a discount of at least ${h.eur(A(h).descuentoMinimo)} before tax, labelled as linked to Programa Auto+. The seller pays it, not the State, and it comes on top of the grant. It was not required for cars bought before the window opened on ${h.date(A(h).convocatoria2026.linea1Inicio)}. Many brands already build it into their “promotional price”, which is why the extra-discount field on our model pages starts at zero.</p>
-<h2>What each model in this guide would get</h2>
-<p>The table applies the formula to the cheapest version of each model, at the price the brand advertises on its Spanish website (before grants), with its white-list status. It is an estimate: the real basis is your invoice.</p>
+<h2>What the most searched models would get</h2>
+<p>The table applies the formula to the cheapest version of the fifteen most searched models with a published price (the rest are in ${h.a('todos-los-modelos', 'the catalogue')}), at the price the brand advertises on its Spanish website (before grants), with its white-list status. It is an estimate: the real basis is your invoice.</p>
 ${modelos(h)}
 <h2>Who can apply, and for which cars</h2>
 <p>Line 1 is for adults legally resident in Spain who are not buying for a business: one vehicle per person, bought outright. It covers new cars first registered in your name from ${h.date(A(h).convocatoria2026.nuevosDesde)}, and “other vehicles” bought from a dealer or outlet of the maker or importer, first registered in Spain from ${h.date(A(h).convocatoria2026.otrosDesde)}, with less than ${h.num(A(h).otrosMesesMax)} months between that registration and the invoice. See ${h.a('coches-electricos-segunda-mano', 'used electric cars that still qualify')}.</p>

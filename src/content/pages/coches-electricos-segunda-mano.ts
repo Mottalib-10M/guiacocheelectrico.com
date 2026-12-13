@@ -1,7 +1,7 @@
 import { defineGuide } from '../../lib/guide-types';
 
 export default defineGuide({
-  id: 'coches-electricos-segunda-mano', group: 'elegir', order: 6, modo: 'seminuevo',
+  id: 'coches-electricos-segunda-mano', group: 'elegir', order: 6, tipo: 'seminuevo',
   sources: ['boe_rd609', 'mintur_qa', 'boe_conv_l1'],
   related: ['plan-auto-plus', 'precio-coche-electrico', 'coches-electricos-baratos', 'coches-electricos-europeos'],
   es: {

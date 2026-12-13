@@ -30,6 +30,8 @@ type Choix = { label: string; choisir: string; options: Array<{ href: string; la
 // Clé lue dynamiquement : un site d'un seul pays n'exporte pas navChoix, sans avertissement de Vite au build (2026-11-26).
 const choix: Choix = (NAV as unknown as Record<string, ((l: Locale) => Choix) | undefined>)['navChoix'.toString()]?.(lang) ?? null;
 const cats = navCategories(lang) as Array<{ label: string; sub?: string; links: Array<{ href: string; label: string }> }>; const direct = navDirect(lang); const footerCols = footerColumns(lang); const popular = popularLinks(lang);
+/** Idiomas en los que existe ESTA página (refundición del 2026-12-13 : fichas nuevas, duelos y marcas solo en español). */
+const idiomas = LOCALES.filter((l) => alts?.[l]);
 const otherLocales = LOCALES.filter((l) => l !== lang);
 // Un emplacement passé sous condition ({cond && <p slot=…>}) compte comme présent pour
 // Astro.slots.has : on regarde ce qu'il rend, sinon une rangée vide de 13 px s'ajoute (/en/).
@@ -51,8 +53,8 @@ const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
     <meta name="author" content={AUTHOR_NAME} />
     {BING_VERIFY_CODE && <meta name="msvalidate.01" content={BING_VERIFY_CODE} />}
     {GOOGLE_VERIFY_CODE && <meta name="google-site-verification" content={GOOGLE_VERIFY_CODE} />}
-    {alts && LOCALES.length > 1 && (<>
-      {LOCALES.map((l) => <link rel="alternate" hreflang={LANG_TAGS[l]} href={`${SITE_URL}${alts[l]}`} />)}
+    {alts && idiomas.length > 1 && (<>
+      {idiomas.map((l) => <link rel="alternate" hreflang={LANG_TAGS[l]} href={`${SITE_URL}${alts[l]}`} />)}
       <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${alts[DEFAULT_LOCALE]}`} />
     </>)}
     <meta property="og:type" content="website" />
@@ -147,10 +149,10 @@ const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
           {direct.map((l) => <a href={l.href} class="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-white hover:bg-accent-600">{l.label}</a>)}
           {choix && <label class="ml-2"><span class="sr-only">{choix.label}</span><select data-choix-nav class="max-w-[12rem] cursor-pointer rounded-full border border-navy-300 bg-white py-1.5 pl-3 pr-7 text-sm font-medium text-navy-800 hover:border-accent-500">
             <option value="">{choix.choisir}</option>{choix.options.map((o) => <option value={o.href} selected={o.href === pathname}>{o.label}</option>)}</select></label>}
-          {otherLocales.map((l) => <a href={alts ? alts[l] : route('home', l)} hreflang={l} class="whitespace-nowrap ml-2 rounded-lg border border-white/70 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-accent-600">{LANG_NAME[l] ?? l}</a>)}
+          {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} hreflang={l} class="whitespace-nowrap ml-2 rounded-lg border border-white/70 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-accent-600">{LANG_NAME[l] ?? l}</a>)}
         </div>
         <div class="flex items-center gap-2 lg:hidden">
-          {otherLocales.map((l) => <a href={alts ? alts[l] : route('home', l)} class="rounded-lg border border-white/70 px-2 py-1 text-xs font-semibold text-white">{LANG_NAME[l] ?? l}</a>)}
+          {otherLocales.map((l) => <a href={alts?.[l] ?? route('home', l)} class="rounded-lg border border-white/70 px-2 py-1 text-xs font-semibold text-white">{LANG_NAME[l] ?? l}</a>)}
           <button id="mobile-menu-toggle" class="p-2 text-white" aria-label={ui.menuOpen} aria-expanded="false" aria-controls="mobile-menu">
             <svg class="menu-icone-ouvrir h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
             <svg class="menu-icone-fermer hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" /></svg>
@@ -199,7 +201,7 @@ const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
     <footer class="pied-sombre mt-16 border-t-4 border-[#F1BF00] bg-accent-800 text-white">
       <details open data-pied class="group mx-auto max-w-6xl px-4 py-6 md:py-12">
         <summary data-pied-titre class="flex cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-medium text-white md:hidden [&::-webkit-details-marker]:hidden"><span>{SITE_NAMES[lang]} · {libellesTrame(lang).piedDePage}</span><svg class="h-5 w-5 shrink-0 text-accent-100 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" /></svg></summary>
-        <div class="grid grid-cols-2 gap-8 max-md:mt-4 md:grid-cols-4">
+        <div class="grid grid-cols-2 gap-8 max-md:mt-4 md:grid-cols-3 lg:grid-cols-6">
           {footerCols.map((col) => (<div><PiedTitre class="mb-3 text-sm font-semibold text-white">{col.label}</PiedTitre><p class="flex flex-col gap-2 text-sm text-accent-100">{col.links.map((l) => <a href={l.href} class="hover:text-white">{l.label}</a>)}</p></div>))}
         </div>
         {popular.length > 0 && (<div class="mt-8 border-t border-navy-200 pt-6"><h2 class="mb-2 text-sm font-semibold text-navy-900">{ui.footerPopular}</h2><p class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-navy-700">{popular.map((p) => <a href={p.href} class="hover:text-navy-900">{p.label}</a>)}</p></div>)}
@@ -207,7 +209,7 @@ const LANG_NAME: Record<string, string> = { es: 'Español', en: 'English' };
           <div class="flex flex-col items-center gap-2 text-center text-sm text-accent-100">
             <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {YEAR}</span></p>
             <p>{ui.footerBrowser}</p>
-            <p>{lang === 'es' ? 'Fotos de los modelos: Wikimedia Commons, con el autor al pie de cada una; licencias' : 'Model photos: Wikimedia Commons, author credited under each one; licences'} <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener" target="_blank" class="underline">CC BY-SA 4.0</a> {lang === 'es' ? 'y' : 'and'} <a href="https://creativecommons.org/licenses/by-sa/3.0/de/" rel="nofollow noopener" target="_blank" class="underline">CC BY-SA 3.0 DE</a>{lang === 'es' ? '; recortadas (adaptación) por Radif Partners.' : '; cropped (adapted) by Radif Partners.'}</p>
+            <p>{lang === 'es' ? 'Fotos de los modelos: Wikimedia Commons, recortadas (adaptación) por Radif Partners; autor y licencia de cada una en su ficha o en el' : 'Model photos: Wikimedia Commons, cropped (adapted) by Radif Partners; author and licence of each on its page or in the'} <a href={route('todos-los-modelos', lang)} class="underline">{lang === 'es' ? 'catálogo de modelos' : 'model catalogue'}</a>.</p>
             <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-navy-900">{consentStrings(lang).manage}</button></p>}

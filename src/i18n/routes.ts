@@ -15,5 +15,5 @@ const CORE: RouteDef<Locale>[] = [
   R('terms', 'aviso-legal', 'legal-notice', true),
   R('cookies', 'cookies', 'cookies', true),
 ];
-export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...PAGES.map((p) => R(p.id, p.es.slug, p.en.slug)), ...CORE.slice(1)];
-export const { NOINDEX_PATHS, route, altPaths } = makeRouter(LOCALES, ROUTES);
+export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...PAGES.map((p): RouteDef<Locale> => ({ id: p.id, paths: { es: `/es/${p.es.slug}/`, ...(p.en ? { en: `/en/${p.en.slug}/` } : {}) } })), ...CORE.slice(1)];
+export const { NOINDEX_PATHS, route, hasRoute, altPaths } = makeRouter(LOCALES, ROUTES);

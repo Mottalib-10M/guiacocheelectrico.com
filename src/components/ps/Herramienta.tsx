@@ -1,6 +1,6 @@
 /**
- * Guía Coche Eléctrico : una herramienta, una pregunta por página (MASTERFACTORY §9.3). `modo` dice qué pregunta hace la
- * página. Cada cifra sale de lib/engine/autoplus.ts (Real Decreto 609/2026) y de los precios leídos en la web de la marca.
+ * Las dos herramientas del Plan Auto+, cada una en UNA sola página (refundición del 2026-12-13) : `ayuda` (cuánto me dan) en
+ * /plan-auto-plus/ y en el widget ; `seminuevo` (¿entra mi usado?) en /coches-electricos-segunda-mano/. Cada cifra sale de lib/engine/autoplus.ts (Real Decreto 609/2026) y de los precios leídos en la web de la marca.
  * Primer render = el ejemplo único del sitio (params.exemple) : nada se lee de la URL ni de la fecha antes de montar (§17.5).
  * shortcut: sin enlace compartible (url-state no usado) ; añadirlo si los lectores lo piden.
  */
@@ -12,18 +12,10 @@ import { REPLI, Chevron } from '../calc/MiniSim';
 import { P } from '../../lib/engine/params';
 import { annoncerSaisie } from '../../lib/mini-etat';
 import * as M from '../../lib/engine/autoplus';
-import type { Lang, Comprador, Tipo, Modelo } from '../../lib/engine/autoplus';
+import type { Lang, Comprador, Tipo } from '../../lib/engine/autoplus';
 
-export type Modo = 'ayuda' | 'ficha' | 'lista' | 'duelo' | 'seminuevo' | 'autonomia';
-interface Props {
-  id: string; lang: Lang; modo: Modo; methodHref?: string;
-  /** Ficha : modelo fijado. Duelo : los dos modelos de la página. Lista : categorías y solo Lista Blanca. */
-  modelo?: string; duelo?: [string, string]; categorias?: Modelo['categoria'][]; soloUE?: boolean;
-  /** Enlaces a las fichas, por id de modelo (la herramienta no conoce las rutas). */
-  fichas?: Record<string, string>;
-  suite?: [string, string, string];
-  defaults?: { presupuesto?: number; orden?: M.Orden };
-}
+export type Modo = 'ayuda' | 'seminuevo';
+interface Props { id: string; lang: Lang; modo: Modo; methodHref?: string; suite?: [string, string, string] }
 const EX = P.exemple.valeurs;
 type Fila = [string, string] | [string, string, boolean];
 const OTRO = 'otro';
@@ -45,11 +37,11 @@ function Botones({ id, label, options, value, onChange, help }: { id: string; la
   );
 }
 
-export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo, categorias, soloUE, fichas = {}, suite, defaults = {} }: Props) {
+export default function Herramienta({ id, lang, modo, methodHref, suite }: Props) {
   const T = (es: string, en: string) => (lang === 'es' ? es : en);
   const $ = (n: number) => M.eur(n, lang);
   const tag = lang === 'es' ? 'es-ES' : 'en-GB';
-  const inicial = modelo ?? EX.modelo;
+  const inicial = EX.modelo;
   const [car, setCar] = useState<string>(inicial);
   const [ver, setVer] = useState<number>(0);
   const [precio, setPrecio] = useState<number>(M.entrada(M.modelo(inicial)).precio ?? 0);
@@ -58,23 +50,19 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
   const [tipo, setTipo] = useState<Tipo>('BEV');
   const [montaje, setMontaje] = useState('no');
   const [bateria, setBateria] = useState('no');
-  const [presupuesto, setPresupuesto] = useState<number>(defaults.presupuesto ?? EX.presupuesto);
-  const [minKm, setMinKm] = useState<number>(0);
-  const [orden, setOrden] = useState<M.Orden>(defaults.orden ?? 'precio');
-  const [a, setA] = useState<string>(duelo?.[0] ?? EX.modelo);
-  const [b, setB] = useState<string>(duelo?.[1] ?? EX.comparar);
-  const [kmDia, setKmDia] = useState<number>(EX.kmDia);
   const [matric, setMatric] = useState<number>(EX.mesesMatriculacion);
   const [concesionario, setConcesionario] = useState('si');
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const t = (k: string) => setTouched((x) => (x[k] ? x : { ...x, [k]: true }));
+  // Enlace desde una ficha : ?coche=kia-ev3 elige el modelo al llegar.
+  useEffect(() => { const x = new URLSearchParams(location.search).get('coche'); if (x && M.MODELOS.some((y) => y.id === x)) elegirCoche(x); }, []);
   useEffect(() => { if (Object.keys(touched).length) annoncerSaisie(''); }, [touched]);
 
   const m = car === OTRO ? null : M.modelo(car);
   const v = m ? m.versiones[Math.min(ver, m.versiones.length - 1)] : null;
   const N = (k: string, label: string, value: number, set: (n: number) => void, unit: string, max: number, help: string) =>
     <NumberField id={`${id}-${k}`} lang={tag} label={label} value={value} unit={unit} max={max} onChange={(x) => { t(k); set(x); }} help={help} />;
-  const opcionesModelo = (conOtro: boolean) => [...M.lista({ orden: 'precio', todos: conOtro || modo === 'ficha' }).map((r) => ({ value: r.m.id, label: r.sinPrecio ? `${M.nombre(r.m)} · ${T('precio no publicado', 'price not published')}` : `${M.nombre(r.m)} · ${T('desde', 'from')} ${$(r.v.precio)}` })), ...(conOtro ? [{ value: OTRO, label: T('Otro coche (escribe su precio)', 'Another car (type its price)') }] : [])];
+  const opcionesModelo = (conOtro: boolean) => [...M.lista({ orden: 'precio', todos: conOtro }).sort((x, y) => M.nombre(x.m).localeCompare(M.nombre(y.m), 'es')).map((r) => ({ value: r.m.id, label: r.sinPrecio ? `${M.nombre(r.m)} · ${T('precio no publicado', 'price not published')}` : `${M.nombre(r.m)} · ${T('desde', 'from')} ${$(r.v.precio)}` })), ...(conOtro ? [{ value: OTRO, label: T('Otro coche (escribe su precio)', 'Another car (type its price)') }] : [])];
   const elegirCoche = (x: string) => { t('car'); setCar(x); setVer(0); if (x !== OTRO) setPrecio(M.entrada(M.modelo(x)).precio ?? 0); };
   const privacidad = T('Estimación indicativa: no sustituye la decisión del Ministerio de Industria y Turismo. Sin registro: lo que escribes se queda en esta página.', 'Indicative estimate: it does not replace the decision of the Ministry of Industry and Tourism. No sign-up: what you type stays on this page.');
   const detalles = (rows: Fila[], extra?: ReactNode) => (
@@ -89,7 +77,6 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
     </>
   );
   const fondos = T(`Se acabó el dinero de 2026 para particulares: se han pedido ${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} millones y había ${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} (panel del Ministerio, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). Las solicitudes nuevas van a una lista de espera, sin garantía de cobrar.`, `The 2026 money for private buyers has run out: €${M.num(P.autoplus.estado.l1Solicitado / 1e6, lang, 1)} million has been requested and there was €${M.num(P.autoplus.convocatoria2026.linea1Presupuesto / 1e6, lang)} million (ministry panel, ${M.fecha(P.autoplus.estado.panelFecha, lang)}). New applications join a waiting list, with no guarantee of payment.`);
-  const FondosCorto = () => <p data-fondos className="mt-3 text-sm font-medium text-navy-900">{T('El dinero del Plan Auto+ de 2026 para particulares se acabó: la ayuda queda en lista de espera.', 'The 2026 Plan Auto+ money for private buyers has run out: the grant sits on a waiting list.')}</p>;
   const Fondos = () => <p data-fondos className="mt-3 rounded-lg border-l-4 border-[#F1BF00] bg-white px-3 py-2 text-sm font-medium text-navy-900">{fondos}</p>;
   const siguiente = suite ? <EtapeSuivante texte={suite[0]} lien={[suite[1], suite[2]]} /> : null;
   const compradorCampo = <Botones id={`${id}-comprador`} label={T('¿Quién compra?', 'Who is buying?')} value={comprador} onChange={(x) => { t('comprador'); setComprador(x as Comprador); }}
@@ -108,14 +95,14 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
   const champs: Array<{ options?: unknown }> = [];
   const G = (...f: ReactNode[]) => <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">{f}</div>;
 
-  if (modo === 'ayuda' || modo === 'ficha') {
+  if (modo === 'ayuda') {
     const tipoEf: Tipo = m ? m.tipo : tipo;
     const mUE = m ? !!m.listaBlanca?.montaje : montaje === 'si';
     const bUE = m ? !!m.listaBlanca?.bateria : bateria === 'si';
     const r = M.calculoCompra({ precioConIva: precio, descuentoSinIva: M.sinIva(descuento), tipo: tipoEf, montajeUE: mUE, bateriaUE: bUE, comprador, plazas: m?.plazas });
     const nom = m ? `${M.nombre(m)}${v && m.versiones.length > 1 ? ` ${v.nombre}` : ''}` : T('tu coche', 'your car');
     const campos: ReactNode[] = [];
-    if (modo === 'ayuda') campos.push(<SelectField key="car" id={`${id}-car`} label={T('Coche', 'Car')} value={car} onChange={elegirCoche} options={opcionesModelo(true)} help={m ? T(`Precio leído en la web de ${m.marca} el ${M.fecha(m.leido, lang)}.`, `Price read on ${m.marca}’s Spanish site on ${M.fecha(m.leido, lang)}.`) : T('Escribe abajo el precio del presupuesto.', 'Type the price on your quote below.')} />);
+    campos.push(<SelectField key="car" id={`${id}-car`} label={T('Coche', 'Car')} value={car} onChange={elegirCoche} options={opcionesModelo(true)} help={m ? T(`Precio leído en la web de ${m.marca} el ${M.fecha(m.leido, lang)}.`, `Price read on ${m.marca}’s Spanish site on ${M.fecha(m.leido, lang)}.`) : T('Escribe abajo el precio del presupuesto.', 'Type the price on your quote below.')} />);
     if (m && m.versiones.length > 1) campos.push(<SelectField key="ver" id={`${id}-ver`} label={T('Versión', 'Version')} value={String(ver)} onChange={(x) => { t('ver'); setVer(Number(x)); setPrecio(m.versiones[Number(x)].precio ?? 0); }} options={m.versiones.map((x, i) => ({ value: String(i), label: x.precio == null ? x.nombre : `${x.nombre} · ${$(x.precio)}` }))} help={T('Precio sin ayudas, con IVA.', 'Price before grants, VAT included.')} />);
     campos.push(N('precio', T('Precio con IVA, sin ayudas', 'Price with VAT, before grants'), precio, setPrecio, '€', 500000, T('El precio de la marca con su promoción, antes de restar el Programa Auto+.', 'The brand’s price with its promotion, before taking off the grant.')));
     campos.push(N('descuento', T('Rebaja extra del concesionario, con IVA', 'Extra dealer discount, VAT included'), descuento, setDescuento, '€', 100000, T('Solo la rebaja que te hace el vendedor además del precio de la marca, tal como te la dice. Si no hay, 0.', 'Only the discount the dealer gives on top of the brand price, as they quote it. If none, 0.')));
@@ -144,71 +131,6 @@ export default function Herramienta({ id, lang, modo, methodHref, modelo, duelo,
       <Head label={T(`Programa Auto+ · ${nom}`, `Programa Auto+ · ${nom}`)} value={T('Sin ayuda', 'No grant')} sub={T(`Sin IVA y tras descuentos el precio queda en ${$(r.base)}: por encima de ${$(P.autoplus.criterios.limiteAlto)} un turismo no tiene ayuda.`, `Before VAT and after discounts the price is ${$(r.base)}: above ${$(P.autoplus.criterios.limiteAlto)} a car gets no grant.`)} />
       <Note>{T('Un descuento mayor o una versión más barata pueden bajar la base por debajo del tope.', 'A bigger discount or a cheaper version can bring the basis under the cap.')}</Note>
       {detalles([[T('Base de la ayuda', 'Grant basis'), $(r.base)], [T('Tope de precio sin IVA', 'Price cap before VAT'), $(P.autoplus.criterios.limiteAlto)]])}
-    </>;
-  } else if (modo === 'lista') {
-    const filas = M.lista({ orden, categoria: categorias, presupuesto, minKm }).filter((x) => !soloUE || x.m.listaBlanca);
-    form = G(
-      N('presupuesto', T('Presupuesto máximo, con IVA', 'Maximum budget, VAT included'), presupuesto, setPresupuesto, '€', 500000, T('Lo que pagas en el concesionario, sin contar la ayuda.', 'What you pay the dealer, not counting the grant.')),
-      N('minkm', T('Autonomía oficial (WLTP) mínima', 'Minimum official range (WLTP)'), minKm, setMinKm, 'km', 2000, T('0 para ver todos.', '0 to see them all.')),
-      <SelectField key="orden" id={`${id}-orden`} label={T('Ordenar por', 'Sort by')} value={orden} onChange={(x) => { t('orden'); setOrden(x as M.Orden); }} options={[{ value: 'precio', label: T('Lo que pagas hoy', 'What you pay today') }, { value: 'neto', label: T('Coste si cobras la ayuda', 'Cost if the grant is paid') }, { value: 'autonomia', label: T('Autonomía oficial (WLTP)', 'Official range (WLTP)') }, { value: 'eurkm', label: T('Euros por km de autonomía', 'Euros per km of range') }]} />,
-    );
-    champs.push({}, {}, { options: [] });
-    suppose = T(`Ejemplo: presupuesto de ${$(defaults.presupuesto ?? EX.presupuesto)}, compra de un particular`, `Example: budget of ${$(defaults.presupuesto ?? EX.presupuesto)}, private buyer`);
-    const primero = filas[0];
-    result = filas.length ? <>
-      <Head label={T(`${filas.length === 1 ? 'Un modelo' : `${filas.length} modelos`} dentro del presupuesto`, `${filas.length === 1 ? 'One model' : `${filas.length} models`} within budget`)} value={M.nombre(primero.m)} rappel={M.nombre(primero.m)} sub={T(`Hoy pagarías ${$(primero.v.precio)}; ${M.km(primero.autonomia, lang)} de autonomía oficial. Si llegas a cobrar el Plan Auto+ (${$(primero.ayuda)}), te quedaría en ${$(primero.neto)}.`, `You would pay ${$(primero.v.precio)} today; ${M.km(primero.autonomia, lang)} official range. If the Plan Auto+ grant (${$(primero.ayuda)}) is paid, it would come to ${$(primero.neto)}.`)} />
-      <FondosCorto />
-      <ol className="mt-4 space-y-2 text-sm">{filas.slice(0, 5).map((x) => (
-        <li key={x.m.id} className="flex items-baseline justify-between gap-3 border-b border-navy-200 pb-2">
-          <span>{fichas[x.m.id] ? <a href={fichas[x.m.id]} className="font-semibold text-accent-700 underline">{M.nombre(x.m)}</a> : <span className="font-semibold">{M.nombre(x.m)}</span>}<span className="block text-navy-700">{x.m.plazas ? T(`${x.m.plazas} plazas`, `${x.m.plazas} seats`) : T('plazas sin publicar', 'seats not published')}{x.m.largo ? ` · ${M.num(x.m.largo, lang, 2)} m` : ''} · {M.km(x.autonomia, lang)}</span><span className="block text-navy-700">{T('con ayuda (lista de espera)', 'with grant (waiting list)')} {$(x.neto)}</span></span>
-          <span className="tabular-nums shrink-0 text-right font-semibold">{$(orden === 'neto' ? x.neto : x.v.precio)}<span className="block text-xs font-normal text-navy-700">{orden === 'neto' ? T('si cobras la ayuda', 'if grant paid') : T('hoy', 'today')}</span></span>
-        </li>))}</ol>
-      {(() => { const fuera = M.lista({ orden: 'precio', categoria: categorias }).filter((x) => x.v.precio > presupuesto && (!soloUE || x.m.listaBlanca))[0]; return fuera ? <Note>{T(`Justo por encima de tu presupuesto: ${M.nombre(fuera.m)}, ${$(fuera.v.precio)}.`, `Just above your budget: ${M.nombre(fuera.m)}, ${$(fuera.v.precio)}.`)}</Note> : null; })()}
-      {siguiente}
-      {detalles([[T(`${M.nombre(primero.m)}: precio hoy`, `${M.nombre(primero.m)}: price today`), $(primero.v.precio)], [T('Ayuda que le correspondería', 'Grant it would get'), $(primero.ayuda)], [T('Coste si se cobra', 'Cost if paid'), $(primero.neto)], [T('Precio', 'Price'), T('el más barato que anuncia la marca, con IVA, sin ayudas', 'the cheapest the brand advertises, VAT included, before grants')]])}
-    </> : <>
-      <Head label={T('Modelos dentro del presupuesto', 'Models within budget')} value={T('Ninguno', 'None')} sub={T('Sube el presupuesto o baja la autonomía mínima.', 'Raise the budget or lower the minimum range.')} />
-      {detalles([[T('Presupuesto', 'Budget'), $(presupuesto)], [T('Autonomía mínima', 'Minimum range'), M.km(minKm, lang)]])}
-    </>;
-  } else if (modo === 'duelo') {
-    const ma = M.modelo(a), mb = M.modelo(b);
-    const va = M.entrada(ma), vb = M.entrada(mb);
-    const ra = M.ayudaVersion(ma, va, comprador), rb = M.ayudaVersion(mb, vb, comprador);
-    const op = opcionesModelo(false);
-    form = G(
-      <SelectField key="a" id={`${id}-a`} label={T('Primer coche', 'First car')} value={a} onChange={(x) => { t('a'); setA(x); }} options={op} />,
-      <SelectField key="b" id={`${id}-b`} label={T('Segundo coche', 'Second car')} value={b} onChange={(x) => { t('b'); setB(x); }} options={op} />,
-      compradorCampo,
-    );
-    champs.push({ options: [] }, { options: [] }, { options: [] });
-    suppose = T(`Ejemplo: ${M.nombre(ma)} frente a ${M.nombre(mb)}, versiones de entrada, particular`, `Example: ${M.nombre(ma)} against ${M.nombre(mb)}, entry versions, private buyer`);
-    const dif = ra.neto - rb.neto;
-    const barato = dif <= 0 ? ma : mb;
-    const difHoy = (va.precio ?? 0) - (vb.precio ?? 0);
-    const baratoHoy = difHoy <= 0 ? ma : mb;
-    const dato = (x: number | null, f: (n: number) => string) => (x == null ? T('no publicado', 'not published') : f(x));
-    result = <>
-      <Head label={T('Más barato hoy, en el concesionario', 'Cheaper today, at the dealer')} value={a === b ? T('El mismo coche', 'The same car') : M.nombre(baratoHoy)} rappel={M.nombre(baratoHoy)} sub={a === b ? T('Elige dos modelos distintos.', 'Pick two different models.') : T(`${$(Math.abs(difHoy))} menos que el otro, con las versiones de entrada. Si se cobra el Plan Auto+, el más barato sería ${M.nombre(barato)}.`, `${$(Math.abs(difHoy))} less than the other, entry versions. If Plan Auto+ is paid, the cheaper would be ${M.nombre(barato)}.`)} />
-      <div className="mt-4 overflow-x-auto"><table className="w-full text-sm"><thead><tr><th scope="col" className="py-1 text-left text-navy-700"></th><th scope="col" className="py-1 text-right">{M.nombre(ma)}</th><th scope="col" className="py-1 text-right">{M.nombre(mb)}</th></tr></thead><tbody className="divide-y divide-navy-200">
-        {([[T('Pagas hoy', 'You pay today'), $(va.precio ?? 0), $(vb.precio ?? 0)], [T('Ayuda que le correspondería', 'Grant it would get'), $(ra.ayuda), $(rb.ayuda)], [T('Coste si se cobra', 'Cost if paid'), $(ra.neto), $(rb.neto)], [T('Autonomía oficial (WLTP)', 'Official range (WLTP)'), M.km(va.wltp, lang), M.km(vb.wltp, lang)], [T('Batería', 'Battery'), dato(va.bateria, (n) => `${M.num(n, lang, 1)} kWh`), dato(vb.bateria, (n) => `${M.num(n, lang, 1)} kWh`)], [T('Carga rápida máx.', 'Max fast charging'), dato(va.dc, (n) => `${M.num(n, lang)} kW`), dato(vb.dc, (n) => `${M.num(n, lang)} kW`)]] as string[][]).map(([l, x, y]) => <tr key={l}><td className="py-1.5 pr-2 text-navy-700">{l}</td><td className="tabular-nums py-1.5 text-right">{x}</td><td className="tabular-nums py-1.5 text-right">{y}</td></tr>)}
-      </tbody></table></div>
-      <FondosCorto />
-      {siguiente}
-      {detalles([[T('Versiones comparadas', 'Versions compared'), `${va.nombre} / ${vb.nombre}`]])}
-    </>;
-  } else if (modo === 'autonomia') {
-    const filas = M.lista({ orden: 'autonomia', categoria: categorias, todos: true }).map((x) => { const km = M.maxAutonomia(x.m).wltp; return { ...x, autonomia: km, dias: kmDia > 0 ? Math.floor(km / kmDia) : 0 }; }).sort((a, b) => b.autonomia - a.autonomia || a.m.id.localeCompare(b.m.id));
-    form = G(N('kmdia', T('Kilómetros al día', 'Kilometres a day'), kmDia, setKmDia, 'km', 2000, T('Ida y vuelta, un día normal.', 'Round trip, on a normal day.')));
-    champs.push({});
-    suppose = T(`Ejemplo: ${M.num(EX.kmDia, lang)} km al día`, `Example: ${M.num(EX.kmDia, lang)} km a day`);
-    const peor = filas[filas.length - 1];
-    result = kmDia > 0 ? <>
-      <Head label={T('Días entre dos cargas, con la batería más pequeña que dura menos', 'Days between two charges, for the shortest range listed')} value={T(`${peor.dias === 1 ? '1 día' : `${M.num(peor.dias, lang)} días`}`, `${peor.dias === 1 ? '1 day' : `${M.num(peor.dias, lang)} days`}`)} sub={T(`${M.nombre(peor.m)}, ${M.km(peor.autonomia, lang)} WLTP. En la tabla, cada modelo con su versión de más autonomía.`, `${M.nombre(peor.m)}, ${M.km(peor.autonomia, lang)} WLTP. Below, each model with its longest-range version.`)} />
-      <ol className="mt-4 space-y-2 text-sm">{filas.slice(0, 8).map((x) => (
-        <li key={x.m.id} className="flex items-baseline justify-between gap-3 border-b border-navy-200 pb-2"><span>{fichas[x.m.id] ? <a href={fichas[x.m.id]} className="font-semibold text-accent-700 underline">{M.nombre(x.m)}</a> : M.nombre(x.m)}<span className="block text-navy-700">{M.km(x.autonomia, lang)} WLTP</span></span><span className="tabular-nums shrink-0 font-semibold">{x.dias === 1 ? T('1 día', '1 day') : T(`${M.num(x.dias, lang)} días`, `${M.num(x.dias, lang)} days`)}</span></li>))}</ol>
-      {detalles([[T('Cálculo', 'Calculation'), T('autonomía WLTP ÷ km al día, redondeado hacia abajo', 'WLTP range ÷ km a day, rounded down')], [T('Ojo', 'Mind'), T('en autopista y con frío la autonomía real baja: deja margen', 'on motorways and in the cold real range drops: keep a margin')]])}
-    </> : <>
-      <Head label={T('Días entre dos cargas', 'Days between two charges')} value={T('Escribe tus km', 'Type your km')} sub={T('Con 0 km al día no hay nada que calcular.', 'With 0 km a day there is nothing to work out.')} />
     </>;
   } else {
     // seminuevo : « otros vehículos » (art. 1.3.b y disposición transitoria primera)

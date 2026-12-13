@@ -1,8 +1,10 @@
 ---
 import ContentPage from '../../components/ContentPage.astro';
+import ModelPage from '../../components/ModelPage.astro';
 import { PAGES } from '../../lib/guides';
 import type { PageDef } from '../../lib/guide-types';
-export function getStaticPaths() { return PAGES.map((page) => ({ params: { slug: page.en.slug }, props: { page } })); }
+export function getStaticPaths() { return PAGES.filter((p) => p.en).map((page) => ({ params: { slug: page.en!.slug }, props: { page } })); }
 const { page } = Astro.props as { page: PageDef };
+const P = page.tipo === 'ficha' ? ModelPage : ContentPage;
 ---
-<ContentPage page={page} lang="en" />
+<P page={page} lang="en" />

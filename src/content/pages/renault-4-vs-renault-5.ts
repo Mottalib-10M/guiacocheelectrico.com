@@ -2,23 +2,10 @@ import { defineGuide } from '../../lib/guide-types';
 import type { Helpers } from '../../lib/guide-types';
 
 const par = (h: Helpers) => { const a = h.M.modelo('renault-5'), b = h.M.modelo('renault-4'); const va = h.M.entrada(a), vb = h.M.entrada(b); return { a, b, va, vb, ra: h.M.ayudaVersion(a, va), rb: h.M.ayudaVersion(b, vb) }; };
-const tabla = (h: Helpers) => {
-  const es = h.lang === 'es'; const { a, b, va, vb, ra, rb } = par(h);
-  const d = (x: number | null, f: (n: number) => string) => (x == null ? (es ? 'no publicado' : 'not published') : f(x));
-  return h.table(['', h.M.nombre(a), h.M.nombre(b)], [
-    [es ? 'Precio sin promociones' : 'Price without promotions', h.eur(va.precio!), h.eur(vb.precio!)],
-    [es ? 'Ayuda particular' : 'Private grant', h.eur(ra.ayuda), h.eur(rb.ayuda)],
-    [es ? 'Coste tras la ayuda' : 'Cost after grant', h.eur(ra.neto), h.eur(rb.neto)],
-    [es ? 'Autonomía WLTP (40 kWh)' : 'WLTP range (40 kWh)', h.km(va.wltp), h.km(vb.wltp)],
-    [es ? 'Carga rápida (40 kWh)' : 'Fast charging (40 kWh)', d(va.dc, (n) => `${h.num(n)} kW`), d(vb.dc, (n) => `${h.num(n)} kW`)],
-    [es ? 'Largo' : 'Length', d(a.largo, (n) => `${h.num(n, 2)} m`), d(b.largo, (n) => `${h.num(n, 2)} m`)],
-    [es ? 'Maletero' : 'Boot', d(a.maletero, (n) => `${h.num(n)} l`), d(b.maletero, (n) => `${h.num(n)} l`)],
-  ], es ? 'Versiones evolution de 40 kWh y 120 CV, web de Renault España.' : 'evolution versions, 40 kWh and 120 hp, Renault Spain website.', ['l', 'r', 'r']);
-};
 
 export default defineGuide({
-  id: 'renault-4-vs-renault-5', group: 'comparar', order: 4, modo: 'duelo', duelo: ['renault-5', 'renault-4'],
-  sources: ['renault_5', 'renault_4', 'boe_rd609', 'lista_blanca'],
+  id: 'renault-4-vs-renault-5', group: 'comparar', order: 4, tipo: 'duelo', duelo: ['renault-5', 'renault-4'],
+  sources: ['idae', 'renault_5', 'renault_4', 'boe_rd609', 'lista_blanca'],
   related: ['renault-5', 'renault-4', 'coches-electricos-europeos', 'suv-electricos'],
   es: {
     slug: 'renault-4-vs-renault-5', nav: 'Comparar Renault 4 y 5', card: 'Misma batería, dos carrocerías: qué cambia y qué no.',
@@ -33,7 +20,6 @@ export default defineGuide({
       { q: '¿Merece la pena pagar más por el Renault 4?', a: 'Si el maletero del 5 se te queda corto, sí: el 4 tiene casi cien litros más y es un crossover de 4,14 metros. Si el coche es para ciudad y vas solo o en pareja, el 5 es más corto, más barato y tiene algo más de autonomía con la misma batería.' },
     ],
     body: (h) => `
-${tabla(h)}
 <h2>Renault 4 vs Renault 5 eléctrico: dos precios en la web de Renault</h2>
 <p>Renault anuncia el 5 «desde 24 863 euros» y el 4 «desde 26 673 euros», pero esos precios exigen financiar con su financiera e incluyen 800 euros de certificado de ahorro energético y promociones de diciembre. La tabla usa el precio sin promociones de la misma página, que es lo que se compara mejor con otras marcas.</p>
 <h2>Lo que hace igual a los dos para la ayuda</h2>
@@ -54,7 +40,6 @@ ${tabla(h)}
       { q: 'Is the Renault 4 worth the extra money?', a: 'If the 5’s boot is too small for you, yes: the 4 has almost a hundred litres more and is a 4.14-metre crossover. If the car is for town and you travel alone or as a couple, the 5 is shorter, cheaper and has slightly more range on the same battery.' },
     ],
     body: (h) => `
-${tabla(h)}
 <h2>Renault 4 vs Renault 5 electric: two prices on Renault’s website</h2>
 <p>Renault advertises the 5 “from €24,863” and the 4 “from €26,673”, but those prices require Renault finance and include €800 of energy-saving certificate and December promotions. The table uses the price without promotions from the same page, which compares better with other brands.</p>
 <h2>What makes them equal for the grant</h2>
