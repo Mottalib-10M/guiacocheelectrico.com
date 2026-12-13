@@ -11,7 +11,7 @@ Seuil atteint. Erreurs de fait corrigées, donc un second et dernier tour. Le re
 
 | Difficulté | Testeurs | Décision |
 |---|---|---|
-| Kia EV3 et Citroën ë-C3 : prix donné « sin ayudas » alors que la marque ne dit pas s'il contient une aide | 1, 2 | corrigé : fiches et comparaisons disent que la marque ne le précise pas, pour les 13 modèles concernés |
+| Kia EV3 et Citroën ë-C3 : prix donné « sin ayudas » alors que la marque ne dit pas s'il contient une aide | 1, 2 | corrigé en partie : les fiches et la ligne « Qué precio es » le disent ; restent le libellé « Precio con IVA, sin ayudas » des comparaisons et la ligne « Qué precio es » du ë-C3 (vu au second tour) |
 | 3000 € de déduction présentés comme acquis, alors qu'ils sont limités par l'impôt payé ; « 15 % » sans le plafond | 1, 2, 3 | corrigé : « hasta », « según el impuesto que pagues », plafond de 20 000 € dans le tableau |
 | « A la hora de vender, el EV3 va por delante » se lit comme une meilleure revente | 1 | corrigé : « En ventas » |
 | « Antes del 31 de diciembre » contre « en 2026 » | 3 | non retenu : formule reprise du texte de la déduction |
