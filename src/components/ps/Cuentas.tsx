@@ -47,7 +47,7 @@ export function Renting({ id }: { id: string }) {
     <Head label="Comprar solo compensa si al final puedes vender el coche por más de" value={$(Math.max(0, r.equilibrio))}
       sub={r.equilibrio <= 0 ? 'El renting sale más caro aunque el coche no valiera nada al final: compra.' : pct >= 1 ? 'Es más de lo que cuesta nuevo: con estos números, gana el renting.' : `Es el ${M.pct(pct, 'es')} de lo que cuesta nuevo, dentro de ${meses} meses. El renting suma ${$(r.renting)} y devuelves el coche; comprar suma ${$(r.compra)} y te lo quedas.`} />
     <Rows rows={[['Total pagado en el renting', $(r.renting)], ['Total pagado si compras a plazos', $(r.compra), true], ['Cuota del préstamo', `${$(r.mensual)}/mes`], ['Intereses del préstamo', $(r.intereses)], ['Seguro, revisiones e impuesto en ese tiempo', $((gastos * meses) / 12)]]} />
-    <Note>Mira cuántos kilómetros incluye tu contrato: los de más se pagan aparte. Si repartes o llevas viajeros, pregunta si admite uso profesional. No contamos ayudas ni electricidad. Lo que escribes se queda en esta página.</Note>
+    <Note>Mira cuántos kilómetros incluye tu contrato: los de más se pagan aparte. Si repartes o llevas viajeros, pregunta si admite uso profesional. No contamos la electricidad ni las ayudas: si compras y matriculas en 2026, la Renta puede descontarte hasta {$(M.deduccionCoche(precio))}, y ese dinero baja la cifra de arriba. Lo que escribes se queda en esta página.</Note>
   </>;
   return <Shell id={id} lang="es" form={form} result={result} exemple={{ touched, suppose: `Ejemplo: ${M.nombre(M.modelo(O[0].modelo))} en renting a ${O[0].meses} meses o comprado con un préstamo del ${M.num(P.financiacion.tedrConsumo, 'es', 2)} %`, champs: [{ options: [] }, {}, {}, {}, {}, {}, {}, {}] }} />;
 }

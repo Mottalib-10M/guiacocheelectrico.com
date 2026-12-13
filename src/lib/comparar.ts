@@ -84,7 +84,7 @@ const PERFIL: Record<Id, [string, string]> = {
   plazas: ['alguna vez tenéis que ir todos', 'you sometimes need every seat'],
   precio: ['lo primero es pagar menos', 'paying less comes first'], autonomia: ['haces viajes largos o no quieres cargar a menudo', 'you make long trips or want to charge less often'],
   carga: ['paras a menudo en cargadores rápidos', 'you often stop at rapid chargers'], maletero: ['llevas carrito, perro o maletas', 'you carry a pushchair, a dog or luggage'],
-  consumo: ['haces muchos kilómetros al año y miras el recibo de la luz', 'you drive a lot every year and watch the electricity bill'], ayuda: ['cuentas con cobrar el Plan Auto+', 'you are counting on Plan Auto+'], largo: ['aparcas en la calle o en un garaje justo', 'you park on the street or in a tight garage'],
+  consumo: ['haces muchos kilómetros al año y miras el recibo de la luz', 'you drive a lot every year and watch the electricity bill'], ayuda: ['', ''], largo: ['aparcas en la calle o en un garaje justo', 'you park on the street or in a tight garage'],
 };
 /** El consejo tiene que ser verdad también en términos absolutos : 265 km no son para viajar aunque el otro llegue a 225. */
 const perfil = (g: Ganador, l: Lang) => {
@@ -98,7 +98,7 @@ const une = (xs: string[], l: Lang) => (xs.length < 2 ? xs.join('') : `${xs.slic
 export const paraQuien = (ms: Modelo[], l: Lang): Array<[Modelo, string]> => {
   const g = ganadores(ms, l);
   return ms.map((m) => {
-    const p = g.filter((x) => x.claro && x.m.id === m.id).map((x) => perfil(x, l));
+    const p = g.filter((x) => x.claro && x.id !== 'ayuda' && x.m.id === m.id) /* el Plan Auto+ está sin fondos : no es un motivo de compra */.map((x) => perfil(x, l));
     if (p.length) return [m, T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`)];
     // Sin ventaja clara : se dice en qué gana por poco, para no contradecir el veredicto.
     const poco = g.filter((x) => x.m.id === m.id).map((x) => x.titulo.toLowerCase().replace('plan auto+', 'Plan Auto+'));
