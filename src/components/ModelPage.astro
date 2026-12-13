@@ -74,9 +74,9 @@ if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.a
         <figcaption class="mt-1 text-xs text-navy-700">{es ? 'Foto' : 'Photo'}: {m.foto.autor}, <a href={m.foto.licenciaUrl} rel="nofollow noopener" target="_blank" class="underline">{m.foto.licencia}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">Wikimedia Commons</a>{es ? ' (recortada)' : ' (cropped)'}</figcaption>
       </figure>
       <div>
-        <div data-resultat class="marco-cifras"><p class="m-0 mb-3 font-bold">{es ? `${n} en breve` : `${n} at a glance`}</p>
+        <ElegirRival m={m} lang={lang} />
+        <div data-resultat class="marco-cifras mt-4"><p class="m-0 mb-3 font-bold">{es ? `${n} en breve` : `${n} at a glance`}</p>
           <div class="resumen-ficha">{resumen.map(([b, s]) => <p class="m-0"><b class={b === np ? 'texto' : undefined}>{b}</b><span>{s}</span></p>)}</div></div>
-        <div class="mt-4"><ElegirRival m={m} lang={lang} /></div>
         <p class="m-0 mt-3"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold">{es ? `Calcular mi ayuda para el ${m.modelo}` : `Work out my grant for the ${m.modelo}`}</a></p>
       </div>
     </div>

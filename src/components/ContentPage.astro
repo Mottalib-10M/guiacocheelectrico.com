@@ -50,8 +50,8 @@ const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.
     {page.tipo === 'guia' && <div data-resultat set:html={x.banda!(H)} />}
     {page.tipo === 'comparar' && <TuDuelo client:load lang={lang} inicio={['tesla-model-3', 'byd-seal']} escritos={escritos(lang)} enlaces={enlaces} />}
     {page.tipo === 'duelo' && (
-      <div data-resultat><Cara ms={ms} lang={lang} enlaces={enlaces} /></div>
-      <div class="mt-4"><ElegirRival m={ms[0]} lang={lang} /></div>
+      <ElegirRival m={ms[0]} lang={lang} />
+      <div data-resultat class="mt-4"><Cara ms={ms} lang={lang} enlaces={enlaces} /></div>
     )}
     {/* En el catálogo, arriba : debajo de 143 tarjetas nadie lo leería. */}
     {page.tipo === 'catalogo' && <Clamp text={x.resume(H)} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}
