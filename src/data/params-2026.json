@@ -1382,7 +1382,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": null
     },
     {
       "id": "abarth-600e",
@@ -1430,7 +1431,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": null
     },
     {
       "id": "aion-ut",
@@ -1479,7 +1481,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 31660
     },
     {
       "id": "aion-v",
@@ -1528,7 +1531,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 41260
     },
     {
       "id": "alfa-romeo-junior",
@@ -1577,7 +1581,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 38359
     },
     {
       "id": "alpine-a290",
@@ -1624,8 +1629,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": 629
+      "tipoPrecio": "tarifa",
+      "ventas": 629,
+      "tarifa": 38100
     },
     {
       "id": "alpine-a390",
@@ -1668,8 +1674,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "contado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 67500
     },
     {
       "id": "audi-a2",
@@ -1718,7 +1725,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 37458
     },
     {
       "id": "audi-a6",
@@ -1767,7 +1775,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 67939
     },
     {
       "id": "audi-e-tron-gt",
@@ -1812,7 +1821,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 111318
     },
     {
       "id": "audi-q4",
@@ -1861,7 +1871,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 49663
     },
     {
       "id": "audi-q6",
@@ -1910,7 +1921,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 66019
     },
     {
       "id": "bmw-i3",
@@ -1959,7 +1971,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 272
+      "ventas": 272,
+      "tarifa": 57740
     },
     {
       "id": "bmw-i4",
@@ -2008,7 +2021,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 328
+      "ventas": 328,
+      "tarifa": 58590
     },
     {
       "id": "bmw-i5",
@@ -2056,7 +2070,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": null
     },
     {
       "id": "bmw-ix",
@@ -2105,7 +2120,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 88940
     },
     {
       "id": "bmw-ix1",
@@ -2154,7 +2170,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1559
+      "ventas": 1559,
+      "tarifa": 49890
     },
     {
       "id": "bmw-ix2",
@@ -2202,8 +2219,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "contado",
-      "ventas": 1344
+      "tipoPrecio": "tarifa",
+      "ventas": 1344,
+      "tarifa": 51559.04
     },
     {
       "id": "bmw-ix3",
@@ -2251,8 +2269,9 @@
           "en": "front view"
         }
       },
-      "tipoPrecio": "contado",
-      "ventas": 1348
+      "tipoPrecio": "tarifa",
+      "ventas": 1348,
+      "tarifa": 63486.35
     },
     {
       "id": "byd-atto-2",
@@ -2296,7 +2315,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 4327
+      "ventas": 4327,
+      "tarifa": 36200
     },
     {
       "id": "byd-atto-3",
@@ -2341,7 +2361,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 3100
+      "ventas": 3100,
+      "tarifa": 42990
     },
     {
       "id": "byd-dolphin",
@@ -2386,7 +2407,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1066
+      "ventas": 1066,
+      "tarifa": 36690
     },
     {
       "id": "byd-dolphin-surf",
@@ -2430,7 +2452,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 5283
+      "ventas": 5283,
+      "tarifa": 20140
     },
     {
       "id": "byd-seal",
@@ -2475,7 +2498,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 2385
+      "ventas": 2385,
+      "tarifa": 41990
     },
     {
       "id": "byd-seal-u",
@@ -2519,7 +2543,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1135
+      "ventas": 1135,
+      "tarifa": 44290
     },
     {
       "id": "byd-sealion-7",
@@ -2563,7 +2588,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1515
+      "ventas": 1515,
+      "tarifa": 47990
     },
     {
       "id": "citroen-e-berlingo",
@@ -2612,7 +2638,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 36539
     },
     {
       "id": "citroen-e-c3",
@@ -2661,7 +2688,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 3175
+      "ventas": 3175,
+      "tarifa": 20666
     },
     {
       "id": "citroen-e-c3-aircross",
@@ -2709,7 +2737,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 28044
     },
     {
       "id": "citroen-e-c4",
@@ -2757,7 +2786,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 422
+      "ventas": 422,
+      "tarifa": 34414
     },
     {
       "id": "citroen-e-c4-x",
@@ -2806,7 +2836,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 34415
     },
     {
       "id": "citroen-e-c5-aircross",
@@ -2855,7 +2886,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 42706
     },
     {
       "id": "cupra-born",
@@ -2903,7 +2935,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 572
+      "ventas": 572,
+      "tarifa": 39627
     },
     {
       "id": "cupra-raval",
@@ -2951,7 +2984,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1935
+      "ventas": 1935,
+      "tarifa": 35057
     },
     {
       "id": "cupra-tavascan",
@@ -2996,7 +3030,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 460
+      "ventas": 460,
+      "tarifa": 42707
     },
     {
       "id": "dacia-spring",
@@ -3041,7 +3076,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 552
+      "ventas": 552,
+      "tarifa": 20579.99
     },
     {
       "id": "deepal-s05",
@@ -3085,7 +3121,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 4173
+      "ventas": 4173,
+      "tarifa": null
     },
     {
       "id": "dongfeng-box",
@@ -3130,7 +3167,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 179
+      "ventas": 179,
+      "tarifa": null
     },
     {
       "id": "ds-3",
@@ -3178,7 +3216,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 42241
     },
     {
       "id": "ds-n8",
@@ -3226,7 +3265,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 57310
     },
     {
       "id": "fiat-500e",
@@ -3274,7 +3314,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 240
+      "ventas": 240,
+      "tarifa": 24111
     },
     {
       "id": "fiat-600e",
@@ -3322,7 +3363,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 249
+      "ventas": 249,
+      "tarifa": 32161
     },
     {
       "id": "fiat-grande-panda",
@@ -3366,7 +3408,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 25161
     },
     {
       "id": "ford-capri",
@@ -3415,7 +3458,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 48928
     },
     {
       "id": "ford-explorer",
@@ -3464,7 +3508,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 46414
     },
     {
       "id": "ford-mustang-mach-e",
@@ -3509,7 +3554,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 53616
     },
     {
       "id": "ford-puma",
@@ -3558,7 +3604,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 34261
     },
     {
       "id": "geely-e2",
@@ -3601,8 +3648,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "contado",
-      "ventas": 1903
+      "tipoPrecio": "tarifa",
+      "ventas": 1903,
+      "tarifa": 20990
     },
     {
       "id": "geely-e5",
@@ -3646,7 +3694,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1332
+      "ventas": 1332,
+      "tarifa": 37490
     },
     {
       "id": "hyundai-inster",
@@ -3690,7 +3739,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 1371
+      "ventas": 1371,
+      "tarifa": 26950
     },
     {
       "id": "hyundai-ioniq-3",
@@ -3735,7 +3785,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 331
+      "ventas": 331,
+      "tarifa": 29995
     },
     {
       "id": "hyundai-ioniq-5",
@@ -3784,7 +3835,8 @@
       "bateriaNota": {
         "es": "bruta",
         "en": "gross"
-      }
+      },
+      "tarifa": 44790
     },
     {
       "id": "hyundai-ioniq-6",
@@ -3829,7 +3881,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 192
+      "ventas": 192,
+      "tarifa": 44770
     },
     {
       "id": "hyundai-ioniq-9",
@@ -3874,7 +3927,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 70080
     },
     {
       "id": "hyundai-kona",
@@ -3922,7 +3976,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 1143
+      "ventas": 1143,
+      "tarifa": 42510
     },
     {
       "id": "jaecoo-5",
@@ -3968,7 +4023,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 951,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 34895
     },
     {
       "id": "jeep-avenger",
@@ -4016,7 +4072,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 919
+      "ventas": 919,
+      "tarifa": null
     },
     {
       "id": "jeep-compass",
@@ -4064,7 +4121,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 54005
     },
     {
       "id": "kgm-torres",
@@ -4112,7 +4170,8 @@
       "bateriaNota": {
         "es": "bruta",
         "en": "gross"
-      }
+      },
+      "tarifa": null
     },
     {
       "id": "kia-ev2",
@@ -4172,7 +4231,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 2155
+      "ventas": 2155,
+      "tarifa": 28688
     },
     {
       "id": "kia-ev3",
@@ -4227,7 +4287,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 5085
+      "ventas": 5085,
+      "tarifa": 36278
     },
     {
       "id": "kia-ev4",
@@ -4276,7 +4337,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 785,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 37953
     },
     {
       "id": "kia-ev5",
@@ -4321,7 +4383,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 508,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 45308
     },
     {
       "id": "kia-ev6",
@@ -4366,7 +4429,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 191,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 48543
     },
     {
       "id": "kia-ev9",
@@ -4411,7 +4475,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 65713
     },
     {
       "id": "lancia-ypsilon",
@@ -4459,7 +4524,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": null
     },
     {
       "id": "leapmotor-b03x",
@@ -4503,7 +4569,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 955
+      "ventas": 955,
+      "tarifa": 25264
     },
     {
       "id": "leapmotor-b05",
@@ -4547,7 +4614,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 1775
+      "ventas": 1775,
+      "tarifa": 27264
     },
     {
       "id": "leapmotor-b10",
@@ -4592,7 +4660,8 @@
       },
       "tipoPrecio": "oferta",
       "ventas": 3035,
-      "financiado": true
+      "financiado": true,
+      "tarifa": null
     },
     {
       "id": "leapmotor-c10",
@@ -4637,7 +4706,8 @@
       },
       "tipoPrecio": "oferta",
       "ventas": 462,
-      "financiado": true
+      "financiado": true,
+      "tarifa": null
     },
     {
       "id": "leapmotor-t03",
@@ -4681,7 +4751,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 1621
+      "ventas": 1621,
+      "tarifa": null
     },
     {
       "id": "lexus-rz",
@@ -4726,7 +4797,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 656
+      "ventas": 656,
+      "tarifa": 51637
     },
     {
       "id": "lynk-co-02",
@@ -4769,8 +4841,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "contado",
-      "ventas": 478
+      "tipoPrecio": "tarifa",
+      "ventas": 478,
+      "tarifa": 35495
     },
     {
       "id": "mazda-6e",
@@ -4815,7 +4888,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 853
+      "ventas": 853,
+      "tarifa": 44725
     },
     {
       "id": "mazda-cx-6e",
@@ -4858,8 +4932,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": 561
+      "tipoPrecio": "tarifa",
+      "ventas": 561,
+      "tarifa": 46200
     },
     {
       "id": "mercedes-cla",
@@ -4907,7 +4982,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 2230
+      "ventas": 2230,
+      "tarifa": null
     },
     {
       "id": "mercedes-clase-c",
@@ -4951,7 +5027,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": null
     },
     {
       "id": "mercedes-eqe",
@@ -4998,8 +5075,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": 714
+      "tipoPrecio": "tarifa",
+      "ventas": 714,
+      "tarifa": 74654.45
     },
     {
       "id": "mercedes-eqs",
@@ -5042,8 +5120,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 111355.25
     },
     {
       "id": "mercedes-glb",
@@ -5091,7 +5170,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 993
+      "ventas": 993,
+      "tarifa": null
     },
     {
       "id": "mercedes-glc",
@@ -5135,7 +5215,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 1501
+      "ventas": 1501,
+      "tarifa": null
     },
     {
       "id": "mg-4",
@@ -5180,7 +5261,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 1197,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 37548
     },
     {
       "id": "mg-4-urban",
@@ -5224,7 +5306,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 25490
     },
     {
       "id": "mg-s5",
@@ -5269,7 +5352,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 680,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 32698
     },
     {
       "id": "mg-s6",
@@ -5324,7 +5408,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 45990
     },
     {
       "id": "mini-aceman",
@@ -5369,7 +5454,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1268
+      "ventas": 1268,
+      "tarifa": 31865
     },
     {
       "id": "mini-cooper",
@@ -5414,7 +5500,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 1014
+      "ventas": 1014,
+      "tarifa": null
     },
     {
       "id": "mini-countryman",
@@ -5462,7 +5549,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 693
+      "ventas": 693,
+      "tarifa": 37465
     },
     {
       "id": "nissan-leaf",
@@ -5508,7 +5596,8 @@
       },
       "tipoPrecio": "oferta",
       "ventas": 287,
-      "financiado": true
+      "financiado": true,
+      "tarifa": 36695
     },
     {
       "id": "nissan-micra",
@@ -5558,7 +5647,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 1009,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 28515
     },
     {
       "id": "omoda-5",
@@ -5603,7 +5693,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 1024,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 34295
     },
     {
       "id": "opel-astra",
@@ -5652,7 +5743,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 39674
     },
     {
       "id": "opel-combo",
@@ -5701,7 +5793,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 36994
     },
     {
       "id": "opel-corsa",
@@ -5750,7 +5843,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 244,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 34354
     },
     {
       "id": "opel-frontera",
@@ -5799,7 +5893,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 1508,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 30474
     },
     {
       "id": "opel-grandland",
@@ -5848,7 +5943,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 47374
     },
     {
       "id": "opel-mokka",
@@ -5897,7 +5993,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 38024
     },
     {
       "id": "peugeot-e-2008",
@@ -5946,7 +6043,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 706
+      "ventas": 706,
+      "tarifa": 39261
     },
     {
       "id": "peugeot-e-208",
@@ -5995,7 +6093,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 457
+      "ventas": 457,
+      "tarifa": 34386
     },
     {
       "id": "peugeot-e-3008",
@@ -6043,7 +6142,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 323
+      "ventas": 323,
+      "tarifa": 46106
     },
     {
       "id": "peugeot-e-308",
@@ -6067,13 +6167,14 @@
         {
           "nombre": "Style 156",
           "precio": 37440.0,
-          "wltp": 413,
-          "bateria": 54,
+          "wltp": 450,
+          "bateria": 55,
           "dc": null,
           "dcMin": null,
           "ac": 11,
           "potenciaCv": 156,
-          "consumo": 14.4
+          "consumo": null,
+          "hasta": true
         }
       ],
       "fuente": "m_peugeot_e_308",
@@ -6091,7 +6192,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 37856
     },
     {
       "id": "peugeot-e-5008",
@@ -6139,7 +6241,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 253
+      "ventas": 253,
+      "tarifa": 47956
     },
     {
       "id": "peugeot-e-rifter",
@@ -6188,7 +6291,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 38138
     },
     {
       "id": "polestar-2",
@@ -6243,8 +6347,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 48200
     },
     {
       "id": "polestar-3",
@@ -6299,8 +6404,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 81900
     },
     {
       "id": "polestar-4",
@@ -6356,7 +6462,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 711
+      "ventas": 711,
+      "tarifa": null
     },
     {
       "id": "porsche-cayenne",
@@ -6405,7 +6512,8 @@
       "bateriaNota": {
         "es": "bruta",
         "en": "gross"
-      }
+      },
+      "tarifa": 108296
     },
     {
       "id": "porsche-macan",
@@ -6454,7 +6562,8 @@
       "bateriaNota": {
         "es": "bruta",
         "en": "gross"
-      }
+      },
+      "tarifa": 83296
     },
     {
       "id": "porsche-taycan",
@@ -6503,7 +6612,8 @@
       "bateriaNota": {
         "es": "bruta",
         "en": "gross"
-      }
+      },
+      "tarifa": 106252
     },
     {
       "id": "renault-4",
@@ -6552,7 +6662,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 491
+      "ventas": 491,
+      "tarifa": 30305
     },
     {
       "id": "renault-5",
@@ -6601,7 +6712,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": 3156
+      "ventas": 3156,
+      "tarifa": 28305
     },
     {
       "id": "renault-megane",
@@ -6650,7 +6762,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 181
+      "ventas": 181,
+      "tarifa": 37458
     },
     {
       "id": "renault-scenic",
@@ -6698,7 +6811,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 516
+      "ventas": 516,
+      "tarifa": 39403
     },
     {
       "id": "renault-twingo",
@@ -6747,7 +6861,8 @@
         }
       },
       "tipoPrecio": "anunciado",
-      "ventas": 1301
+      "ventas": 1301,
+      "tarifa": 19164
     },
     {
       "id": "skoda-elroq",
@@ -6796,7 +6911,8 @@
       },
       "tipoPrecio": "oferta",
       "ventas": 2654,
-      "financiado": true
+      "financiado": true,
+      "tarifa": 38033
     },
     {
       "id": "skoda-enyaq",
@@ -6845,7 +6961,8 @@
       },
       "tipoPrecio": "oferta",
       "ventas": 663,
-      "financiado": true
+      "financiado": true,
+      "tarifa": 44722
     },
     {
       "id": "skoda-epiq",
@@ -6894,7 +7011,8 @@
       },
       "tipoPrecio": "oferta",
       "ventas": 632,
-      "financiado": true
+      "financiado": true,
+      "tarifa": 28779
     },
     {
       "id": "skoda-peaq",
@@ -6944,7 +7062,8 @@
       },
       "tipoPrecio": "oferta",
       "ventas": null,
-      "financiado": true
+      "financiado": true,
+      "tarifa": 54191
     },
     {
       "id": "smart-1",
@@ -6989,7 +7108,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 219,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 37049
     },
     {
       "id": "smart-3",
@@ -7034,7 +7154,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 41760
     },
     {
       "id": "smart-5",
@@ -7079,7 +7200,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 216,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 53510
     },
     {
       "id": "suzuki-e-vitara",
@@ -7134,7 +7256,8 @@
         }
       },
       "tipoPrecio": "tarifa",
-      "ventas": null
+      "ventas": null,
+      "tarifa": 35605
     },
     {
       "id": "tesla-model-3",
@@ -7180,7 +7303,8 @@
       "tipoPrecio": "catalogo",
       "ventas": 11926,
       "precioDe": "motor.es",
-      "fuenteDatos": "tesla_model3"
+      "fuenteDatos": "tesla_model3",
+      "tarifa": 36990
     },
     {
       "id": "tesla-model-y",
@@ -7230,7 +7354,8 @@
       "tipoPrecio": "catalogo",
       "ventas": 6166,
       "precioDe": "motor.es",
-      "fuenteDatos": "tesla_modely"
+      "fuenteDatos": "tesla_modely",
+      "tarifa": 40990
     },
     {
       "id": "toyota-bz4x",
@@ -7275,7 +7400,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": 1227
+      "ventas": 1227,
+      "tarifa": 42637
     },
     {
       "id": "toyota-chr-plus",
@@ -7324,7 +7450,8 @@
       "bateriaNota": {
         "es": "bruta",
         "en": "gross"
-      }
+      },
+      "tarifa": 39637
     },
     {
       "id": "volvo-ec40",
@@ -7372,8 +7499,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 50450
     },
     {
       "id": "volvo-es90",
@@ -7417,8 +7545,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 71250
     },
     {
       "id": "volvo-ex30",
@@ -7477,12 +7606,13 @@
           "en": "Volvo EX30, three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
+      "tipoPrecio": "tarifa",
       "bateriaNota": {
         "es": "capacidad nominal (bruta) según Volvo",
         "en": "nominal (gross) capacity according to Volvo"
       },
-      "ventas": 1945
+      "ventas": 1945,
+      "tarifa": 35800
     },
     {
       "id": "volvo-ex40",
@@ -7541,8 +7671,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": 290
+      "tipoPrecio": "tarifa",
+      "ventas": 290,
+      "tarifa": 46950
     },
     {
       "id": "volvo-ex60",
@@ -7590,8 +7721,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 64900
     },
     {
       "id": "volvo-ex90",
@@ -7635,8 +7767,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "anunciado",
-      "ventas": null
+      "tipoPrecio": "tarifa",
+      "ventas": null,
+      "tarifa": 83990
     },
     {
       "id": "vw-id-buzz",
@@ -7685,7 +7818,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 58055
     },
     {
       "id": "vw-id-cross",
@@ -7734,7 +7868,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 28580
     },
     {
       "id": "vw-id-polo",
@@ -7783,7 +7918,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 518,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 26026
     },
     {
       "id": "vw-id3",
@@ -7832,7 +7968,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 1435,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 35491
     },
     {
       "id": "vw-id4",
@@ -7881,7 +8018,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 1664,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 46256
     },
     {
       "id": "vw-id7",
@@ -7930,7 +8068,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": 283,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 55461
     },
     {
       "id": "xpeng-g6",
@@ -7989,7 +8128,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 2236
+      "ventas": 2236,
+      "tarifa": 44600
     },
     {
       "id": "xpeng-g9",
@@ -8037,7 +8177,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 179
+      "ventas": 179,
+      "tarifa": null
     },
     {
       "id": "xpeng-p7-plus",
@@ -8086,7 +8227,8 @@
       },
       "tipoPrecio": "catalogo",
       "ventas": null,
-      "precioDe": "motor.es"
+      "precioDe": "motor.es",
+      "tarifa": 45989
     },
     {
       "id": "zeekr-7x",
@@ -8130,7 +8272,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": null
     },
     {
       "id": "zeekr-x",
@@ -8174,7 +8317,8 @@
         }
       },
       "tipoPrecio": "contado",
-      "ventas": null
+      "ventas": null,
+      "tarifa": null
     }
   ],
   "exemple": {

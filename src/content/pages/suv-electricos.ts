@@ -34,7 +34,7 @@ ${tabla(h)}
 <h2>Qué SUV eléctrico en España para qué uso</h2>
 <p>Si el coche va a hacer viajes largos con la familia, mira primero la autonomía de la versión de batería grande y la potencia de carga rápida: el ${h.a('kia-ev3', 'Kia EV3')} de 81,4 kWh anuncia ${h.km(605)} WLTP, el ${h.a('volvo-ex30', 'Volvo EX30')} Long Range ${h.km(475)} con hasta 175 kW de carga. Si se queda en ciudad y alrededores, el ${h.a('renault-4', 'Renault 4')} de 40 kWh mide 4,14 metros y cobra la ayuda completa.</p>
 <h2>La Lista Blanca separa a los SUV</h2>
-<p>La diferencia de ayuda entre un SUV y otro no viene del tamaño ni de la batería, sino del origen: montaje en la UE, el 15 % del máximo; batería europea, el 10 %. Por eso el EX30, más caro que el EV3, recibe 1125 euros más. Lo explicamos en ${h.a('coches-electricos-europeos', 'coches eléctricos fabricados en Europa')}.</p>
+<p>La diferencia de ayuda entre un SUV y otro no viene del tamaño ni de la batería, sino del origen: montaje en la UE, el 15 % del máximo; batería europea, el 10 %. Por eso el EX30, con una tarifa parecida a la del EV3, recibe 1125 euros más. Lo explicamos en ${h.a('coches-electricos-europeos', 'coches eléctricos fabricados en Europa')}.</p>
 <h2>El caso del Model Y</h2>
 <p>Tesla solo enseña el precio del ${h.a('tesla-model-y', 'Model Y')} en su configurador; usamos el del catálogo de motor.es, 40 990 euros, que sin IVA queda en el tramo alto. Si el precio sin IVA de tu configuración no pasa de 35 000 euros, la ayuda de un particular sería de 4050 euros; entre 35 000 y 45 000, de 3600; por encima, nada.</p>`,
   },
@@ -55,7 +55,7 @@ ${tabla(h)}
 <h2>Which electric SUV in Spain for which use</h2>
 <p>If the car will do long family trips, look first at the big-battery range and fast-charging power: the 81.4 kWh ${h.a('kia-ev3', 'Kia EV3')} quotes ${h.km(605)} WLTP, the ${h.a('volvo-ex30', 'Volvo EX30')} Long Range ${h.km(475)} with up to 175 kW charging. If it stays in and around town, the 40 kWh ${h.a('renault-4', 'Renault 4')} is 4.14 metres long and gets the full grant.</p>
 <h2>The white list sets the SUVs apart</h2>
-<p>The grant gap between SUVs comes not from size or battery but from origin: EU assembly is worth 15% of the cap, a European battery 10%. That is why the EX30, dearer than the EV3, gets €1,125 more. We explain it on ${h.a('coches-electricos-europeos', 'electric cars made in Europe')}.</p>
+<p>The grant gap between SUVs comes not from size or battery but from origin: EU assembly is worth 15% of the cap, a European battery 10%. That is why the EX30, with a list price close to the EV3’s, gets €1,125 more. We explain it on ${h.a('coches-electricos-europeos', 'electric cars made in Europe')}.</p>
 <h2>The Model Y case</h2>
 <p>Tesla only shows the ${h.a('tesla-model-y', 'Model Y')} price in its configurator; we use the motor.es list price, €40,990, which falls in the higher band before VAT. If your configuration’s pre-VAT price stays at or under €35,000, a private buyer’s grant would be €4,050; between €35,000 and €45,000, €3,600; above that, nothing.</p>`,
   },

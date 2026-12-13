@@ -71,7 +71,7 @@ export const ANGULOS_ES: A = {
   'leapmotor-b05': {
     es: 'El B05 es un compacto de toda la vida, 4,43 metros y cinco puertas, en un mercado en el que casi todo lo nuevo es SUV. Esa forma más baja se nota en el consumo: 14 kWh/100 km WLTP, frente a 17,2 del B10, que comparte batería de 56,2 kWh. El resultado son 401 km, 40 más que su hermano. Leapmotor lo anuncia a 19 900 euros después de quitar 3375 del Plan Auto+ y 900 del CAE; sin esas ayudas son 24 175. Da 218 CV y admite 156 kW en carga rápida, una cifra alta para este precio, aunque la marca solo publica el tiempo del 30 al 80 %, 16 minutos, y no el habitual del 10 al 80. El maletero es el punto flojo: 345 litros. Va por 1775 matriculaciones en 2026.',
     preguntas: { es: [
-      ['¿Leapmotor B05 o B10?', 'Con la misma batería de 56,2 kWh, el B05 gasta menos, llega a 401 km WLTP frente a 361 y cuesta 3300 euros menos sin ayudas. El B10 es más alto, mide 4,52 metros y tiene 430 litros de maletero frente a 345. Si no necesitas ese espacio, el B05 sale mejor en cifras.'],
+      ['¿Leapmotor B05 o B10?', 'Con la misma batería de 56,2 kWh, el B05 gasta menos, llega a 401 km WLTP frente a 361 y su oferta parte de 24 175 euros sin ayudas; la del B10, de 27 475, pide financiar. El B10 es más alto, mide 4,52 metros y tiene 430 litros de maletero frente a 345. Si no necesitas ese espacio, el B05 sale mejor en cifras.'],
       ['¿A qué potencia carga el Leapmotor B05?', 'Hasta 156 kW en corriente continua con la batería de 56,2 kWh, según Leapmotor, que habla de 16 minutos para pasar del 30 al 80 %. No publica el tiempo del 10 al 80 %, el que dan casi todas las marcas, así que no lo comparamos.'] ] },
   },
   'vw-id4': {

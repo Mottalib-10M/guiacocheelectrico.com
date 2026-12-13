@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
-import { paraQuien } from './comparar';
-import { entrada, modelo, MODELOS } from './engine/autoplus';
+import { ganadores, paraQuien, sinDecidir } from './comparar';
+import { entrada, eur, modelo, MODELOS } from './engine/autoplus';
 
 const consejo = (a: string, b: string) => paraQuien([modelo(a), modelo(b)], 'es').map(([, t]) => t);
 
@@ -12,4 +12,14 @@ it('sí aconseja viajes largos con diferencia y autonomía grandes', () => expec
 it('en todo el catálogo, viajes largos solo con 450 km o más', () => {
   const ref = modelo('dacia-spring');
   for (const m of MODELOS.filter((x) => x.id !== ref.id)) if (paraQuien([m, ref], 'es')[0][1].includes('viajes largos')) expect(entrada(m).wltp).toBeGreaterThanOrEqual(450);
+});
+it('el precio se compara tarifa contra tarifa, nunca una oferta con una tarifa', () => {
+  const ms = [modelo('citroen-e-c3'), modelo('renault-5')], g = ganadores(ms, 'es').find((x) => x.id === 'precio')!;
+  expect(g.m.id).toBe('citroen-e-c3');
+  expect(g.detalle).toContain(`${eur(ms[1].tarifa! - ms[0].tarifa!, 'es')} menos`);
+});
+it('sin tarifa en uno de los dos, no hay ganador en precio y se dice por qué', () => {
+  const ms = [modelo('byd-atto-2'), modelo('leapmotor-b10')];
+  expect(ganadores(ms, 'es').some((x) => x.id === 'precio')).toBe(false);
+  expect(sinDecidir(ms, 'es').join()).toContain('una oferta no se compara con una tarifa');
 });

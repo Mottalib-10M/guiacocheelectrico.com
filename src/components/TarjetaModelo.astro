@@ -21,11 +21,11 @@ const Tag = datos ? 'article' : 'a';
 const ficha = tieneFicha(m.id, lang);
 ---
 <Tag {...(datos ? { id: m.id } : { href: hrefModelo(m.id, lang) })} class="tarjeta" data-id={m.id} data-marca={m.marca} data-nombre={indice(M.nombre(m))} data-precio={v.precio ?? 999999} data-financiado={m.financiado ? 1 : undefined} data-wltp={v.wltp} data-maletero={m.maletero ?? 0} data-categoria={m.categoria} data-ue={m.listaBlanca ? 1 : 0} data-plazas={m.plazas ?? 0}>
-  <img class="tarjeta-foto" src={pq} srcset={`${pq} 480w, /fotos/${f.file} 800w`} sizes="(max-width: 560px) 34vw, (max-width: 900px) 46vw, 280px" width="480" height="270" alt={f.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="tarjeta-foto" src={pq} srcset={`${pq} 480w, /fotos/${f.file} 800w`} sizes="(max-width: 560px) 46vw, (max-width: 900px) 46vw, 280px" width="480" height="270" alt={f.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <div class="tarjeta-texto">
     {datos && ficha ? <h3 class="m-0"><a class="tarjeta-nombre" href={route(m.id, lang)}>{M.nombre(m)}</a></h3> : <h3 class="tarjeta-nombre m-0">{M.nombre(m)}</h3>}
     <div class="tarjeta-datos">{cifras.map(([b, s, pre]) => <div><b>{pre && <small>{pre} </small>}{b}</b><span>{s}</span></div>)}</div>
-    {aviso && <p class="tarjeta-aviso">{aviso}</p>}
+    <p class="tarjeta-aviso">{aviso}</p>
   </div>
   {datos && (
     <details class="group border-t border-navy-200 px-3.5 py-2 text-sm">

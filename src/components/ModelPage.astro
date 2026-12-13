@@ -41,7 +41,7 @@ const ff = fuertes(m, lang);
 const np = NP(lang);
 const aviso = M.avisoPrecio(m, lang);
 const resumen: Array<[string, string]> = [
-  [v.precio == null ? np : M.eur(v.precio, lang), `${es ? 'desde, con IVA y sin ayudas' : 'from, VAT included, before grants'}${aviso ? `. ${aviso}` : ''}`],
+  [v.precio == null ? np : M.eur(v.precio, lang), `${es ? 'desde, con IVA y sin ayudas' : 'from, VAT included, before grants'}${`. ${aviso}`}`],
   [M.kmVersion(v, lang), lg.wltp > v.wltp ? (es ? `autonomía WLTP; hasta ${M.km(lg.wltp, lang)} con otra versión` : `WLTP range; up to ${M.km(lg.wltp, lang)} in another version`) : (es ? 'autonomía WLTP combinada' : 'combined WLTP range')],
   [v.bateria == null ? np : `${M.num(v.bateria, lang, v.bateria % 1 ? 1 : 0)} kWh`, es ? 'batería' : 'battery'],
   [v.dc == null ? np : `${M.num(v.dc, lang)} kW`, v.dcMin ? (es ? `carga rápida; del 10 al 80 % en ${v.dcMin} min` : `fast charging; 10 to 80% in ${v.dcMin} min`) : v.dcOpcional ? (es ? 'carga rápida, opcional: comprueba que tu unidad la lleva' : 'fast charging, optional: check that your car has it') : (es ? 'carga rápida' : 'fast charging')],

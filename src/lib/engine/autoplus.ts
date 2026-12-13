@@ -84,6 +84,7 @@ export interface Modelo {
   plazas: number | null; largo: number | null; maletero: number | null;
   /** tarifa = sin promociones ; oferta = promoción de la marca con las ayudas sumadas de vuelta ; contado = precio al contado con la promoción de la marca ; anunciado = tal cual, sin nota ; null = no publicado. */
   tipoPrecio: 'tarifa' | 'oferta' | 'contado' | 'anunciado' | 'catalogo' | null;
+  /** Tarifa sin descuentos de la misma versión (la de la marca, o la de motor.es) : la única base para comparar dos modelos ; null si no hay. */ tarifa: number | null;
   /** El precio no sale de la web de la marca : publicación que lo da. */ precioDe?: 'motor.es';
   /** La marca solo da ese precio a quien financia : se enseña, pero no entra en las clasificaciones por precio. */ financiado?: boolean;
   bateriaNota?: { es: string; en: string };
@@ -101,8 +102,18 @@ export const MODELOS = P.modelos as unknown as Modelo[];
 export const modelo = (id: string) => { const m = MODELOS.find((x) => x.id === id); if (!m) throw new Error(`modelo desconocido ${id}`); return m; };
 export const fuenteUrl = (m: Modelo) => (P.sources as Record<string, { url: string }>)[m.fuente].url;
 export const fuenteNombre = (m: Modelo, l: Lang) => m.precioDe ?? (m.fuente === 'idae' ? (l === 'es' ? 'base de datos del IDAE' : 'IDAE database') : l === 'es' ? `web española de ${m.marca}` : `Spanish website of ${m.marca}`);
-/** Aviso corto que acompaña al precio en tarjetas, fichas y duelos. */
-export const avisoPrecio = (m: Modelo, l: Lang) => (m.financiado ? (l === 'es' ? 'Precio con financiación' : 'Price with finance') : m.precioDe ? (l === 'es' ? `Precio: ${m.precioDe}, 13-12-2026` : `Price: ${m.precioDe}, 13 Dec 2026`) : null);
+/** De qué tipo es el precio : acompaña a la cifra en tarjetas, fichas y duelos. */
+export const avisoPrecio = (m: Modelo, l: Lang): string => {
+  const es = l === 'es';
+  if (m.financiado) return es ? 'Oferta con financiación' : 'Offer with finance';
+  if (m.precioDe) return es ? `Tarifa, ${m.precioDe}, 13-12-2026` : `List price, ${m.precioDe}, 13 Dec 2026`;
+  if (m.tipoPrecio === 'tarifa') return es ? 'Tarifa de la marca' : 'Brand’s list price';
+  if (m.tipoPrecio === 'contado') return es ? 'Oferta al contado' : 'Cash offer';
+  return m.tipoPrecio === 'oferta' || m.tarifa ? (es ? 'Oferta de la marca' : 'Brand’s offer') : es ? 'Precio de la web' : 'Website price';
+};
+export const tipoCorto = (m: Modelo, l: Lang) => (m.tipoPrecio === 'tarifa' || m.tipoPrecio === 'catalogo' ? (l === 'es' ? 'tarifa' : 'list price') : m.tipoPrecio === 'anunciado' && !m.tarifa ? (l === 'es' ? 'precio de la web' : 'website price') : l === 'es' ? 'oferta' : 'offer');
+/** Tarifas de varios modelos, o null si falta alguna : nunca se restan precios de distinto tipo. */
+export const tarifas = (ms: Modelo[]) => (ms.every((m) => m.tarifa != null) ? ms.map((m) => m.tarifa!) : null);
 export const nombre = (m: Modelo) => `${m.marca} ${m.modelo}`;
 export const entrada = (m: Modelo) => m.versiones.reduce((a, b) => ((b.precio ?? Infinity) < (a.precio ?? Infinity) ? b : a));
 export const conPrecio = (m: Modelo) => entrada(m).precio != null;

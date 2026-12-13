@@ -6,12 +6,15 @@ import { route, type Locale } from '../i18n/routes';
 interface Props { p?: PageDef; ms?: M.Modelo[]; href?: string; lang: Locale }
 const { p, lang } = Astro.props;
 const ms = Astro.props.ms ?? p!.duelo!.map(M.modelo);
+/** Tarifa contra tarifa ; si falta una, cada precio con su tipo. */
+const es = lang === 'es', tt = M.tarifas(ms);
+const precios = tt ? `${es ? 'Tarifas' : 'List prices'}: ${tt.map((x) => M.eur(x, lang)).join(' · ')}` : ms.map((m) => `${M.eur(M.entrada(m).precio!, lang)} (${M.avisoPrecio(m, lang).toLowerCase()})`).join(' · ');
 const href = Astro.props.href ?? route(p!.id, lang);
 ---
 <a href={href} class="tarjeta">
   <div class="duelo-fotos">{ms.map((m) => <img src={`/fotos/480/${m.foto.file}`} width="480" height="270" alt="" loading="lazy" decoding="async" />)}</div>
   <div class="tarjeta-texto">
     <h3 class="tarjeta-nombre m-0">{ms.map(M.nombre).join(lang === 'es' ? ' contra ' : ' vs ')}</h3>
-    <p class="mt-1 text-sm text-navy-700">{ms.map((m) => { const x = M.entrada(m).precio; return x == null ? (lang === 'es' ? 'precio sin publicar' : 'price not published') : `${lang === 'es' ? 'desde' : 'from'} ${M.eur(x, lang)}${m.financiado ? (lang === 'es' ? ' (con financiación)' : ' (with finance)') : ''}`; }).join(' · ')}</p>
+    <p class="mt-1 text-sm text-navy-700">{precios}</p>
   </div>
 </a>

@@ -3,7 +3,7 @@
 import { defineGuide, type Helpers, type FAQ } from '../lib/guide-types';
 import { modelo, entrada, ayudaEntrada } from '../lib/engine/autoplus';
 
-export const cara = (id: string) => { const m = modelo(id), v = entrada(m); return { m, v, a: ayudaEntrada(m), precio: v.precio ?? 0 }; };
+export const cara = (id: string) => { const m = modelo(id), v = entrada(m); return { m, v, a: ayudaEntrada(m), precio: v.precio ?? 0, tarifa: m.tarifa ?? NaN }; };
 type C = ReturnType<typeof cara>;
 type Fn<R> = (h: Helpers, a: C, b: C) => R;
 interface Duelo { a: string; b: string; order: number; nav: string; card: string; title: string; description: string; h1: string; intro: Fn<string>; resume: Fn<string>; faqs: Fn<FAQ[]>; body: Fn<string>; related?: string[] }

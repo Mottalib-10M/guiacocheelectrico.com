@@ -14,7 +14,7 @@ export function Cara({ ms, lang, enlaces = {} }: P & { enlaces?: Record<string, 
           <figcaption>
             {enlaces[m.id] ? <a href={enlaces[m.id]} className="cara-nombre underline">{nombre(m)}</a> : <span className="cara-nombre">{nombre(m)}</span>}
             <span className="cara-precio">{p == null ? T(lang, 'precio sin publicar', 'price not published') : `${T(lang, 'desde', 'from')} ${eur(p, lang)}`}</span>
-            {avisoPrecio(m, lang) && <span className="block text-sm font-medium text-navy-900">{avisoPrecio(m, lang)}</span>}
+            <span className="block text-sm font-medium text-navy-900">{avisoPrecio(m, lang)}{m.tarifa != null && m.tarifa !== p && <>. {T(lang, 'Tarifa', 'List price')}: <b>{eur(m.tarifa, lang)}</b></>}</span>
             <span className="block text-xs text-navy-700">{T(lang, 'Foto', 'Photo')}: {f.autor}, <a href={f.licenciaUrl} rel="nofollow noopener" target="_blank" className="underline">{f.licencia}</a>, <a href={f.pagina} rel="nofollow noopener" target="_blank" className="underline">Commons</a></span>
           </figcaption>
         </figure>); })}
@@ -26,7 +26,7 @@ export function Veredicto({ ms, lang }: P) {
   return (
     <>
       <ul className="veredicto">{g.map((x) => <li key={x.id}><span>{x.titulo}</span><b>{nombre(x.m)}</b><span>{x.detalle}</span></li>)}</ul>
-      {no.length > 0 && <p className="mt-3 text-sm text-navy-800">{T(lang, 'Sin decidir, porque alguna marca no publica el dato: ', 'Left open, because one of the brands does not publish the figure: ')}{no.join(', ')}.</p>}
+      {no.length > 0 && <p className="mt-3 text-sm text-navy-800">{T(lang, 'Sin decidir, porque falta el dato de algún modelo: ', 'Left open, because a figure is missing for one of the cars: ')}{no.join(', ')}.</p>}
     </>
   );
 }

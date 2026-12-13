@@ -217,12 +217,12 @@ summary::-webkit-details-marker { display: none; }
   @media (max-width: 900px) { .rejilla, .duelos, .necesidades { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .veredicto { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Teléfono : foto a la izquierda y texto a la derecha ; la portada enseña pocas tarjetas por sección. */
   @media (max-width: 560px) {
-    .rejilla, .duelos { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .rejilla > .tarjeta { display: grid; grid-template-columns: 33% minmax(0, 1fr); } .rejilla > .tarjeta[hidden] { display: none; }
-    .rejilla > .tarjeta:has(details[open]) { grid-column: auto; }
-    .rejilla .tarjeta-foto { height: 100%; min-height: 104px; aspect-ratio: auto; }
-    .rejilla .tarjeta-texto { padding: 9px 10px; } .rejilla .tarjeta > details { grid-column: 1 / -1; }
-    .tarjeta-nombre { font-size: 17px; } .rejilla .tarjeta-datos { margin-top: 6px; gap: 4px; } .rejilla .tarjeta-datos b { font-size: 13px; } .rejilla .tarjeta-datos span { font-size: 11.5px; } .tarjeta-aviso { margin-top: 5px; }
+    .duelos { grid-template-columns: minmax(0, 1fr); gap: 10px; } .rejilla { gap: 10px; }
+    /* Dos columnas con la foto entera en 4:3 ; abierta, la tarjeta ocupa el ancho. */
+    .rejilla .tarjeta-foto { aspect-ratio: 4 / 3; } .rejilla > .tarjeta:has(details[open]) { grid-column: 1 / -1; }
+    .rejilla .tarjeta-texto { padding: 8px 10px 10px; } .rejilla .tarjeta > details { padding-left: 10px; padding-right: 10px; }
+    .rejilla .tarjeta-datos { grid-template-columns: repeat(2, auto); justify-content: space-between; } .rejilla .tarjeta-datos > :first-child { grid-column: 1 / -1; } .rejilla .tarjeta-datos > :first-child b { font-size: 16px; }
+    .tarjeta-nombre { font-size: 16px; } .rejilla .tarjeta-datos { margin-top: 6px; gap: 4px; } .rejilla .tarjeta-datos b { font-size: 13px; } .rejilla .tarjeta-datos span { font-size: 11.5px; } .tarjeta-aviso { margin-top: 5px; }
     .necesidades { gap: 10px; } .necesidad strong { padding: 8px 10px 0; font-size: 15px; line-height: 1.25; } .necesidad small { padding: 1px 10px 9px; line-height: 1.3; }
     .herramientas, .veredicto { grid-template-columns: minmax(0, 1fr); } .herramientas a { padding: 12px 16px; }
     .filtros.volet { grid-template-columns: minmax(0, 1fr); } .filtros.volet .mas-filtros { order: 3; grid-column: auto; } .mas-filtros summary { display: block; min-height: 44px; padding: 11px 0; font-weight: 700; color: var(--color-accent-600); cursor: pointer; } .mas-filtros > div { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
