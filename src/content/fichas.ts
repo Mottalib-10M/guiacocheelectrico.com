@@ -39,7 +39,7 @@ function ficha(m: Modelo, orden: number): PageDef {
         if (a.base > h.P.autoplus.criterios.limiteBajo) return `Con un precio de ${p} en España, el ${n} cae en el tramo bajo del Plan Auto+: ${g} para un particular, si la lista de espera avanza.`;
         if (lb?.bateria) return `El ${n} parte de ${p} en España y sumaría la ayuda completa, ${g}. Hoy esos fondos están agotados y solo queda lista de espera.`;
         if (lb) return `El precio del ${n} en España es de ${p}. Se monta en la UE, pero sin batería europea, y se quedaría en ${g} de ayuda, ahora en lista de espera.`;
-        return `El ${n} cuesta ${p} en España sin ayudas. El Plan Auto+ daría ${g} a un particular, pero el dinero de 2026 se ha acabado: solo queda apuntarse a la lista de espera.`;
+        return `El ${n} cuesta ${p} en España${h.M.precioDudoso(m) ? `, según la web de ${m.marca}, que no aclara si resta alguna ayuda` : ' sin ayudas'}. El Plan Auto+ daría ${g} a un particular, pero el dinero de 2026 se ha acabado: solo queda apuntarse a la lista de espera.`;
       },
       resume: (_h: Helpers) => A.es,
       faqs: () => preg,

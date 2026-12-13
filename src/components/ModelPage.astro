@@ -42,7 +42,7 @@ const ff = fuertes(m, lang);
 const np = NP(lang);
 const aviso = M.avisoPrecio(m, lang);
 const resumen: Array<[string, string]> = [
-  [v.precio == null ? np : M.eur(v.precio, lang), `${es ? 'desde, con IVA y sin ayudas' : 'from, VAT included, before grants'}${`. ${aviso}`}`],
+  [v.precio == null ? np : M.eur(v.precio, lang), `${M.precioDudoso(m) ? (es ? 'desde, con IVA; la marca no aclara si resta ayudas' : 'from, VAT included; the brand does not say if a grant is deducted') : es ? 'desde, con IVA y sin ayudas' : 'from, VAT included, before grants'}. ${aviso}`],
   [M.kmVersion(v, lang), lg.wltp > v.wltp ? (es ? `autonomía WLTP; hasta ${M.km(lg.wltp, lang)} con otra versión` : `WLTP range; up to ${M.km(lg.wltp, lang)} in another version`) : (es ? 'autonomía WLTP combinada' : 'combined WLTP range')],
   [v.bateria == null ? np : `${M.num(v.bateria, lang, v.bateria % 1 ? 1 : 0)} kWh`, es ? 'batería' : 'battery'],
   [v.dc == null ? np : `${M.num(v.dc, lang)} kW`, v.dcMin ? (es ? `carga rápida; del 10 al 80 % en ${v.dcMin} min` : `fast charging; 10 to 80% in ${v.dcMin} min`) : v.dcOpcional ? (es ? 'carga rápida, opcional: comprueba que tu unidad la lleva' : 'fast charging, optional: check that your car has it') : (es ? 'carga rápida' : 'fast charging')],
@@ -60,7 +60,7 @@ const C = P.autoplus.criterios;
 const kmDia = P.exemple.valeurs.kmDia;
 const tope = a && a.elegible ? (a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base : 0;
 const calculos: Array<[string, string]> = a ? [
-  ...(a.elegible ? [['Menos en tu Renta si lo matriculas a tu nombre en 2026', M.eur(M.deduccionCoche(v.precio!), lang)]] as Array<[string, string]> : [['Precio sin IVA (el tope de las ayudas es 45.000 €)', M.eur(a.base, lang)]] as Array<[string, string]>),
+  ...(a.elegible ? [['Rebaja máxima en tu Renta si lo matriculas a tu nombre en 2026', M.eur(M.deduccionCoche(v.precio!), lang)]] as Array<[string, string]> : [['Precio sin IVA (el tope de las ayudas es 45.000 €)', M.eur(a.base, lang)]] as Array<[string, string]>),
   ...(tope > 0 && tope < 5000 ? [[`Extras que puedes añadir, sin IVA, antes de ${a.base <= C.limiteBajo ? 'perder parte de la ayuda' : 'quedarte sin ayuda'}`, M.eur(tope, lang)]] as Array<[string, string]> : []),
 ] : [];
 calculos.push([es ? `Días entre cargas con ${kmDia} km al día` : `Days between charges at ${kmDia} km a day`, M.num(Math.floor(v.wltp / kmDia), lang)]);

@@ -102,6 +102,8 @@ export const MODELOS = P.modelos as unknown as Modelo[];
 export const modelo = (id: string) => { const m = MODELOS.find((x) => x.id === id); if (!m) throw new Error(`modelo desconocido ${id}`); return m; };
 export const fuenteUrl = (m: Modelo) => (P.sources as Record<string, { url: string }>)[m.fuente].url;
 export const fuenteNombre = (m: Modelo, l: Lang) => m.precioDe ?? (m.fuente === 'idae' ? (l === 'es' ? 'base de datos del IDAE' : 'IDAE database') : l === 'es' ? `web española de ${m.marca}` : `Spanish website of ${m.marca}`);
+/** La marca no dice si su precio «desde» ya resta promociones o ayudas (ver precioNota) : no se afirma «sin ayudas». */
+export const precioDudoso = (m: Modelo) => m.tipoPrecio === 'anunciado' || m.id === 'citroen-e-c3';
 /** De qué tipo es el precio : acompaña a la cifra en tarjetas, fichas y duelos. */
 export const avisoPrecio = (m: Modelo, l: Lang): string => {
   const es = l === 'es';
