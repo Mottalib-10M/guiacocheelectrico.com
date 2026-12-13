@@ -52,6 +52,8 @@ export function Tabla({ ms, lang }: P) {
     </div>
   );
 }
-export function ParaQuien({ ms, lang }: P) {
-  return <ul className="m-0 list-none space-y-2 p-0">{paraQuien(ms, lang).map(([m, t]) => <li key={m.id} className="border-l-4 border-[#F1BF00] pl-3"><strong>{nombre(m)}</strong>: {t}</li>)}</ul>;
+/** `frases` : las de un duelo escrito ; sin ellas, la regla automática (« Tu duelo »). */
+export function ParaQuien({ ms, lang, frases }: P & { frases?: string[] }) {
+  const xs: Array<[Modelo, string]> = frases ? ms.map((m, i) => [m, frases[i]]) : paraQuien(ms, lang);
+  return <ul className="m-0 list-none space-y-2 p-0">{xs.map(([m, t]) => <li key={m.id} className="border-l-4 border-[#F1BF00] pl-3"><strong>{nombre(m)}</strong>: {t}</li>)}</ul>;
 }

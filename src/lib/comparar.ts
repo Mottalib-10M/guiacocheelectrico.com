@@ -102,8 +102,8 @@ export const paraQuien = (ms: Modelo[], l: Lang): Array<[Modelo, string]> => {
     if (p.length) return [m, T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`)];
     // Sin ventaja clara : se dice en qué gana por poco, para no contradecir el veredicto.
     const poco = g.filter((x) => x.m.id === m.id).map((x) => x.titulo.toLowerCase().replace('plan auto+', 'Plan Auto+'));
-    return [m, poco.length ? T(l, `gana por poco (${poco.join(', ')}): elígelo si te convence en la prueba o te lo entregan antes.`, `narrow leads only (${poco.join(', ')}): pick it if the test drive convinces you or it arrives sooner.`)
-      : T(l, 'no gana en ninguna de estas cifras: solo compensa con un precio mejor o si te gusta más.', 'leads on none of these figures: only worth it at a better price or if you simply prefer it.')];
+    return [m, poco.length ? T(l, `gana por poco: ${une(poco, l)}.`, `narrow leads: ${une(poco, l)}.`)
+      : T(l, 'no gana en ninguna de estas cifras.', 'leads on none of these figures.')];
   });
 };
 export const clave = (ids: string[]) => [...ids].sort().join('|');
