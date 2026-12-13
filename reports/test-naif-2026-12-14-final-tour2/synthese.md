@@ -1,4 +1,4 @@
-# Synthèse, second et dernier tour (2026-12-13, version 392e94a)
+# Synthèse, second et dernier tour (2026-12-14, version 392e94a)
 
 | Testeur | Persona | Clarté | Facilité | Utilité |
 |---|---|---|---|---|
