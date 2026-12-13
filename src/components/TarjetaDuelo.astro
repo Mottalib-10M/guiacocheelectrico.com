@@ -3,11 +3,12 @@
 import * as M from '../lib/engine/autoplus';
 import type { PageDef } from '../lib/guide-types';
 import { route, type Locale } from '../i18n/routes';
-interface Props { p: PageDef; lang: Locale }
+interface Props { p?: PageDef; ms?: M.Modelo[]; href?: string; lang: Locale }
 const { p, lang } = Astro.props;
-const ms = p.duelo!.map(M.modelo);
+const ms = Astro.props.ms ?? p!.duelo!.map(M.modelo);
+const href = Astro.props.href ?? route(p!.id, lang);
 ---
-<a href={route(p.id, lang)} class="tarjeta">
+<a href={href} class="tarjeta">
   <div class="duelo-fotos">{ms.map((m) => <img src={`/fotos/480/${m.foto.file}`} width="480" height="270" alt="" loading="lazy" decoding="async" />)}</div>
   <div class="tarjeta-texto">
     <h3 class="tarjeta-nombre m-0">{ms.map(M.nombre).join(lang === 'es' ? ' contra ' : ' vs ')}</h3>

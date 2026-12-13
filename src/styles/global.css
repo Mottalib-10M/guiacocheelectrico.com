@@ -149,6 +149,8 @@ summary::-webkit-details-marker { display: none; }
 .prose a { color: var(--color-accent-500); text-decoration-color: #F1BF00; text-underline-offset: 3px; }
 .bandeau a { color: #fff; text-decoration: underline; text-decoration-color: #FFE08A; text-underline-offset: 3px; }
 .pied-sombre a { color: inherit; }
+/* Listas largas y « Tu duelo » : el rojo se queda en la cabecera, no baja por toda la página. */
+.bandeau:has([data-rejilla], [data-comparativa]) { position: relative; } .bandeau:has([data-rejilla], [data-comparativa])::before { content: ''; position: absolute; inset: 30rem 0 0; background: #fff; } .bandeau > * { position: relative; }
 .bandeau [data-outil] a { color: var(--color-accent-500); text-decoration-color: #F1BF00; }
 
 /* ─── Catálogo (refundición del 2026-12-13) : tarjetas con foto, rejillas de 4 columnas (2 bajo 900 px, nunca desplazamiento

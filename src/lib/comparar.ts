@@ -45,7 +45,8 @@ const CRIT: Array<{ id: Id; menor: boolean; v: (m: Modelo) => number | null }> =
   { id: 'ayuda', menor: false, v: (m) => ayudaEntrada(m)?.ayuda ?? null },
   { id: 'largo', menor: true, v: (m) => m.largo },
 ];
-export interface Ganador { id: Id; titulo: string; m: Modelo; detalle: string }
+/** `claro` : diferencia de al menos un 5 % ; por debajo se enseña, pero no decide « para quién » es el coche. */
+export interface Ganador { id: Id; titulo: string; m: Modelo; detalle: string; claro: boolean }
 export function ganadores(ms: Modelo[], l: Lang): Ganador[] {
   const out: Ganador[] = [];
   for (const c of CRIT) {
@@ -62,7 +63,7 @@ export function ganadores(ms: Modelo[], l: Lang): Ganador[] {
       ayuda: [T(l, 'Más ayuda del Plan Auto+', 'More Plan Auto+ money'), T(l, `${eur(x, l)} frente a ${eur(y, l)}, si hay fondos`, `${eur(x, l)} against ${eur(y, l)}, if funds remain`)],
       largo: [T(l, 'Más fácil de aparcar', 'Easier to park'), T(l, `${num(x, l, 2)} m de largo frente a ${num(y, l, 2)}`, `${num(x, l, 2)} m long against ${num(y, l, 2)}`)],
     } as Record<Id, [string, string]>)[c.id];
-    out.push({ id: c.id, titulo, m, detalle });
+    out.push({ id: c.id, titulo, m, detalle, claro: dif >= 0.05 * Math.max(x, y) });
   }
   return out;
 }
@@ -80,8 +81,8 @@ const une = (xs: string[], l: Lang) => (xs.length < 2 ? xs.join('') : `${xs.slic
 export const paraQuien = (ms: Modelo[], l: Lang): Array<[Modelo, string]> => {
   const g = ganadores(ms, l);
   return ms.map((m) => {
-    const p = g.filter((x) => x.m.id === m.id).map((x) => PERFIL[x.id][l === 'es' ? 0 : 1]);
-    return [m, p.length ? T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`) : T(l, 'no gana en ninguno de estos datos: decide la prueba, el equipamiento y el plazo de entrega.', 'wins on none of these figures: let the test drive, equipment and delivery time decide.')];
+    const p = g.filter((x) => x.claro && x.m.id === m.id).map((x) => PERFIL[x.id][l === 'es' ? 0 : 1]);
+    return [m, p.length ? T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`) : T(l, 'no saca ventaja clara en ninguno de estos datos: que decidan la prueba, el equipamiento y el plazo de entrega.', 'has no clear lead on any of these figures: let the test drive, equipment and delivery time decide.')];
   });
 };
 export const clave = (ids: string[]) => [...ids].sort().join('|');

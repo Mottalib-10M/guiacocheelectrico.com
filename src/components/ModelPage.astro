@@ -35,6 +35,8 @@ const S = P.sources as Record<string, { url: string; label: Record<string, strin
 const sources = page.sources.map((k) => ({ name: S[k].label[lang], url: S[k].url }));
 const parecidos = M.MODELOS.filter((o) => o.id !== m.id && o.categoria === m.categoria && M.conPrecio(o) === true).sort((p, q) => Math.abs(M.entrada(p).precio! - (v.precio ?? 40000)) - Math.abs(M.entrada(q).precio! - (v.precio ?? 40000))).slice(0, 4);
 const duelos = duelosCon(m.id, lang);
+/** Menos de tres duelos escritos : se completa con modelos parecidos, en la herramienta « Tu duelo ». */
+const rapidos = parecidos.filter((o) => !duelos.some((p) => p.duelo!.includes(o.id))).slice(0, Math.max(0, 3 - duelos.length));
 const ff = fuertes(m, lang);
 const np = NP(lang);
 const resumen: Array<[string, string]> = [
@@ -51,9 +53,8 @@ const kmDia = P.exemple.valeurs.kmDia;
 const compra = (c: M.Comprador) => M.ayudaVersion(m, v, c);
 const calculos: Array<[string, string]> = a ? [
   ...(a.elegible ? [
-    [es ? 'Ayuda de un particular' : 'Grant for a private buyer', M.eur(a.ayuda, lang)], [es ? 'Coste si llega a cobrarla' : 'Cost if it is paid', M.eur(a.neto, lang)],
     [es ? 'Ayuda de un autónomo o microempresa' : 'Grant for the self-employed or a micro-firm', M.eur(compra('autonomo').ayuda, lang)],
-  ] as Array<[string, string]> : [[es ? 'Ayuda de un particular' : 'Grant for a private buyer', es ? 'ninguna' : 'none'], [es ? 'Precio sin IVA (el tope es 45 000 €)' : 'Price before VAT (the cap is €45,000)', M.eur(a.base, lang)]] as Array<[string, string]>),
+  ] as Array<[string, string]> : [[es ? 'Precio sin IVA (el tope es 45 000 €)' : 'Price before VAT (the cap is €45,000)', M.eur(a.base, lang)]] as Array<[string, string]>),
   ...(a.elegible && a.base <= C.limiteAlto ? [[es ? `Margen para extras, sin IVA, antes de ${a.base <= C.limiteBajo ? 'cobrar menos' : 'quedarse sin ayuda'}` : `Room for options, before VAT, until the grant ${a.base <= C.limiteBajo ? 'drops' : 'is lost'}`, M.eur((a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base, lang)]] as Array<[string, string]> : []),
   [es ? 'Precio por km de autonomía WLTP' : 'Price per km of WLTP range', M.eur(v.precio! / v.wltp, lang)],
 ] : [];
@@ -85,14 +86,14 @@ if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.a
         <p class="mt-2 text-sm"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold text-accent-600 underline">{es ? 'Cambiar precio o comprador' : 'Change price or buyer'}</a></p>
       </section>
       {ff.length > 0 && <section aria-labelledby="fuertes"><h2 id="fuertes" class="mb-3 text-2xl font-bold">{es ? 'Puntos fuertes y flojos' : 'Strong and weak points'}</h2>
-        <table class="ficha-datos"><caption class="text-left text-sm text-navy-700">{es ? 'Puesto entre los modelos del catálogo que publican ese dato' : 'Rank among the catalogue models that publish that figure'}</caption>
-          {[true, false].map((b) => { const xs = ff.filter((f) => f.fuerte === b); return xs.length > 0 && <tbody><tr><th scope="rowgroup" colspan="3" class={`border-l-4 !pl-3 !font-bold ${b ? 'border-l-[#F1BF00]' : 'border-l-navy-400'}`}>{b ? (es ? 'A favor' : 'For') : (es ? 'En contra' : 'Against')}</th></tr>{xs.map((f) => <tr><th scope="row">{f.titulo}</th><td>{f.valor}</td><td class="!font-normal text-navy-700">{f.puesto}</td></tr>)}</tbody>; })}
+        <table class="ficha-datos"><caption class="pb-2 text-left text-sm text-navy-700">{es ? 'Puesto entre los modelos del catálogo que publican ese dato' : 'Rank among the catalogue models that publish that figure'}</caption>
+          {[true, false].map((b) => { const xs = ff.filter((f) => f.fuerte === b); return xs.length > 0 && <tbody><tr><th scope="rowgroup" colspan="3" class={`border-l-4 !pl-3 !font-bold ${b ? 'border-l-[#F1BF00]' : 'border-l-navy-400'}`}>{b ? (es ? 'A favor' : 'For') : (es ? 'En contra' : 'Against')}</th></tr>{xs.map((f) => <tr><th scope="row">{f.titulo}</th><td>{f.valor}</td><td class="whitespace-nowrap !font-normal text-navy-700">{f.puesto}</td></tr>)}</tbody>; })}
         </table>
       </section>}
     </div>
   </div>
   {PARA_QUIEN[m.id]?.[lang] && <section class="mt-10" aria-labelledby="para-quien"><h2 id="para-quien" class="mb-2 text-2xl font-bold">{es ? `¿Es el ${m.modelo} para ti?` : `Is the ${m.modelo} for you?`}</h2><p>{PARA_QUIEN[m.id][lang]}</p></section>}
-  {duelos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><div class="cabecera-seccion"><h2 id="duelos" class="text-2xl font-bold">{es ? `Duelos del ${n}` : `${n} head to head`}</h2><a href={`${route('comparar', lang)}?a=${m.id}`}>{es ? 'Hacer otro duelo' : 'Make another comparison'}</a></div><div class="duelos">{duelos.map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>}
+  {duelos.length + rapidos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><div class="cabecera-seccion"><h2 id="duelos" class="text-2xl font-bold">{es ? `Duelos del ${n}` : `${n} head to head`}</h2><a href={`${route('comparar', lang)}?a=${m.id}`}>{es ? 'Hacer otro duelo' : 'Make another comparison'}</a></div><div class="duelos">{duelos.map((p) => <TarjetaDuelo p={p} lang={lang} />)}{rapidos.map((o) => <TarjetaDuelo ms={[m, o]} href={`${route('comparar', lang)}?a=${m.id}&b=${o.id}`} lang={lang} />)}</div></section>}
   {parecidos.length > 0 && <section class="mt-10" aria-labelledby="parecidos"><div class="cabecera-seccion"><h2 id="parecidos" class="text-2xl font-bold">{es ? 'De tamaño y precio parecidos' : 'Similar in size and price'}</h2><a href={route('todos-los-modelos', lang)}>{es ? 'Ver todos los modelos' : 'See every model'}</a></div><div class="rejilla">{parecidos.map((o) => <TarjetaModelo m={o} lang={lang} />)}</div></section>}
   <p data-chrome class="mt-8 text-sm text-navy-700">{ui.editore[0]}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.editore[1]} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
   <div slot="fond" set:html={x.body(H)} />

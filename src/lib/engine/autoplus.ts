@@ -126,7 +126,7 @@ export const porInteres = (a: Modelo, b: Modelo) => puesto(a) - puesto(b) || (b.
 
 /* ------------------------------------------------------------------ formato (siempre la lengua de la página) */
 const TAG: Record<Lang, string> = { es: 'es-ES', en: 'en-GB' };
-export const num = (n: number, lang: Lang, d = 0) => new Intl.NumberFormat(TAG[lang], { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true }).format(n);
+export const num = (n: number, lang: Lang, d = 0) => new Intl.NumberFormat(TAG[lang], { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
 export const eur = (n: number, lang: Lang, d = 0) => new Intl.NumberFormat(TAG[lang], { style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
 export const km = (n: number, lang: Lang) => `${num(n, lang)} km`;
 export const pct = (x: number, lang: Lang) => new Intl.NumberFormat(TAG[lang], { style: 'percent', maximumFractionDigits: 0 }).format(x);
