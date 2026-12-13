@@ -28,7 +28,7 @@ export default function TuDuelo({ lang, inicio, escritos, enlaces }: { lang: Lan
     <div>
       <form className="filtros" onSubmit={(e) => e.preventDefault()} aria-label={T('Elegir los coches', 'Choose the cars')}>
         {et.map((l, i) => (
-          <label key={l} className={i === 2 ? 'ancho' : undefined}>{l}
+          <label key={l} className="ancho-movil">{l}
             <select value={ids[i] ?? ''} onChange={(e) => poner(i, e.currentTarget.value)}>
               {i === 2 && <option value="">{T('Ninguno', 'None')}</option>}
               {OPS.map((m) => <option key={m.id} value={m.id} disabled={ids[i] !== m.id && ids.includes(m.id)}>{nombre(m)}</option>)}

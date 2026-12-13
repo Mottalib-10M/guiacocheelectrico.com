@@ -197,11 +197,12 @@ summary::-webkit-details-marker { display: none; }
   .ficha-datos { width: 100%; border-collapse: collapse; font-size: 15px; } .ficha-datos :is(th, td) { padding: 8px 10px; border-bottom: 1px solid var(--color-navy-200); text-align: left; vertical-align: top; } .ficha-datos th { width: 52%; font-weight: 500; color: var(--color-navy-700); } .ficha-datos td { font-weight: 600; font-variant-numeric: tabular-nums; }
   .tarjeta .ficha-datos { font-size: 14px; } .tarjeta .ficha-datos :is(th, td) { padding: 5px 4px; }
   .filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .filtros.seis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 560px) { .filtros .ancho-movil { grid-column: 1 / -1; } }
   .filtros label { display: block; font-size: 14px; font-weight: 600; color: var(--color-navy-900); }
   .filtros :is(select, input), .campo { display: block; width: 100%; min-height: 46px; margin-top: 4px; border: 1px solid var(--color-navy-400); border-radius: 8px; background-color: #fff; padding: 8px 12px; font-size: 16px; font-weight: 400; color: var(--color-navy-900); }
   .filtros select, select.campo { appearance: none; padding-right: 2.3rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23334155' stroke-width='1.8'%3E%3Cpath d='M5 7.5l5 5 5-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .6rem center; background-size: 1.1rem; }
-  .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 0; border-radius: 8px; background: var(--color-accent-500); color: #fff; padding: 8px 22px; font-size: 16px; font-weight: 700; cursor: pointer; } .boton:hover { background: var(--color-accent-700); }
-  .ver-mas { display: none; }
+  .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 0; border-radius: 8px; background: var(--color-accent-500); color: #fff; padding: 8px 22px; font-size: 16px; font-weight: 700; cursor: pointer; } .boton:hover { background: var(--color-accent-700); } a.boton { color: #fff !important; text-decoration: none; }
+  .sugerencias { max-width: 42rem; margin: 4px 0 0; padding: 4px; list-style: none; border: 1px solid var(--color-navy-400); border-radius: 8px; background: #fff; } .sugerencias a { display: block; padding: 11px 10px; font-size: 16px; color: var(--color-navy-900); text-decoration: none; } .sugerencias a:is(:hover, :focus) { background: var(--color-accent-50); }
   @media (max-width: 1100px) { .filtros.seis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 900px) { .rejilla, .duelos, .necesidades { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .veredicto { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Teléfono : foto a la izquierda y texto a la derecha ; la portada enseña pocas tarjetas por sección. */
@@ -214,10 +215,9 @@ summary::-webkit-details-marker { display: none; }
     .tarjeta-nombre { font-size: 17px; } .rejilla .tarjeta-datos { margin-top: 6px; } .rejilla .tarjeta-datos b { font-size: 14px; } .rejilla .tarjeta-datos span { font-size: 11.5px; }
     .necesidades { gap: 10px; } .necesidad strong { padding: 8px 10px 0; font-size: 15px; line-height: 1.25; } .necesidad small { padding: 1px 10px 9px; line-height: 1.3; }
     .herramientas, .veredicto { grid-template-columns: minmax(0, 1fr); } .herramientas a { padding: 12px 16px; }
-    .filtros, .filtros.seis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .filtros .ancho { grid-column: 1 / -1; }
+    .filtros, .filtros.seis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .filtros .ancho { grid-column: 1 / -1; } .filtros select { padding-left: 9px; padding-right: 1.75rem; background-position: right .4rem center; }
     .cara, .cara.tres { gap: 10px; } .cara-nombre { font-size: 17px; } .cara.tres .cara-nombre { font-size: 14px; }
     .corta > :nth-child(n+5) { display: none !important; }
-    .corta + .ver-mas { display: flex; width: 100%; margin-top: 12px; background: #fff; color: var(--color-accent-600); border: 1.5px solid var(--color-accent-500); }
   }
 }
 /* Tabla de un duelo : el dato encima de los valores en el teléfono, una columna por coche. */

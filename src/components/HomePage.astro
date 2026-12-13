@@ -11,6 +11,7 @@ import { route, hasRoute, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
 import { helpers } from '../lib/helpers';
+import { indice } from '../lib/texto';
 import { hrefModelo, pageById, DUELOS, MARCAS } from '../lib/guides';
 import { P } from '../lib/engine/params';
 import * as M from '../lib/engine/autoplus';
@@ -50,8 +51,8 @@ const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-ele
   <Fragment slot="bandeau"><Marco h1={x.h1} intro={x.intro(H)} lang={lang}>
     <form data-buscar action={catalogo} method="get" role="search" class="m-0">
       <label for="buscar" class="block text-base font-bold">{es ? '¿Qué coche eléctrico te interesa?' : 'Which electric car are you interested in?'}</label>
-      <div class="mt-1 flex max-w-2xl gap-2"><input id="buscar" name="q" type="search" list="modelos" autocomplete="off" class="campo !mt-0 min-w-0 flex-1" placeholder={es ? 'Por ejemplo, Kia EV3' : 'For example, Kia EV3'} /><button type="submit" class="boton">{es ? 'Ver' : 'Go'}</button></div>
-      <datalist id="modelos">{todos.map((m) => <option value={M.nombre(m)} data-href={hrefModelo(m.id, lang)} />)}</datalist>
+      <div class="mt-1 flex max-w-2xl gap-2"><input id="buscar" name="q" type="search" autocomplete="off" aria-controls="modelos" class="campo !mt-0 min-w-0 flex-1" placeholder={es ? 'Por ejemplo, Kia EV3' : 'For example, Kia EV3'} /><button type="submit" class="boton">{es ? 'Ver' : 'Go'}</button></div>
+      <ul id="modelos" class="sugerencias" hidden>{todos.map((m) => <li hidden data-nombre={indice(M.nombre(m))}><a href={hrefModelo(m.id, lang)}>{M.nombre(m)}</a></li>)}</ul>
     </form>
     <div data-resultat class="mt-4">
       <div class="pastillas" data-chrome>{presupuestos.map((g) => <a data-lien-outil href={`${catalogo}?max=${g}`}>{es ? 'Hasta' : 'Up to'} {M.eur(g, lang)}</a>)}<a href={catalogo}>{es ? `Los ${M.MODELOS.length} modelos` : `All ${M.MODELOS.length} models`}</a></div>
@@ -80,9 +81,13 @@ const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-ele
 </PageLayout>
 <script>
   import { limpiar } from '../lib/texto';
-  document.querySelector<HTMLFormElement>('form[data-buscar]')?.addEventListener('submit', (e) => {
-    const f = e.currentTarget as HTMLFormElement; const q = limpiar((f.elements.namedItem('q') as HTMLInputElement).value);
-    const o = [...f.querySelectorAll<HTMLOptionElement>('option')].find((x) => limpiar(x.value) === q);
-    if (o?.dataset.href) { e.preventDefault(); location.href = o.dataset.href; }
+  const f = document.querySelector<HTMLFormElement>('form[data-buscar]')!, campo = f.querySelector('input')!, caja = f.querySelector('ul')!;
+  const filas = [...caja.children] as HTMLElement[];
+  campo.addEventListener('input', () => {
+    const q = limpiar(campo.value); let n = 0;
+    for (const li of filas) li.hidden = !q || n >= 6 || !li.dataset.nombre!.includes(q) || (n++, false);
+    caja.hidden = n === 0;
   });
+  // Intro : si queda un solo modelo, a su ficha ; si no, el catálogo filtrado (el envío normal del formulario).
+  f.addEventListener('submit', (e) => { const v = filas.filter((li) => !li.hidden); if (v.length === 1) { e.preventDefault(); location.href = v[0].querySelector('a')!.href; } });
 </script>
