@@ -6,6 +6,7 @@
 import type { PageDef, Helpers, FAQ } from '../lib/guide-types';
 import { MODELOS, nombre, entrada, maxAutonomia, ayudaVersion, conPrecio, porInteres, type Modelo, type Lang } from '../lib/engine/autoplus';
 import { ANGULOS } from './angulos';
+import { TERCERAS } from './terceras';
 
 /** El primer candidato de 50-60 caracteres (título) o 150-160 (descripción) ; si ninguno cabe, el build falla. */
 function cabe(cands: string[], min: number, max: number, id: string) {
@@ -15,15 +16,6 @@ function cabe(cands: string[], min: number, max: number, id: string) {
 }
 
 const T = (lang: Lang, es: string, en: string) => (lang === 'es' ? es : en);
-
-/** Lo que pesa el origen en la ayuda de ESTE coche : una frase, elegida por la Lista Blanca. */
-function origen(m: Modelo, h: Helpers) {
-  const l = h.lang, f = h.date(h.P.autoplus.listaBlancaFecha), lb = h.src('lista_blanca', T(l, 'Lista Blanca', 'white list'));
-  if (!m.listaBlanca) return T(l, `El ${m.modelo} no está en la ${lb} del ${f}: no suma nada por fabricación europea. ${h.a('coches-electricos-europeos', 'Qué coches sí están')}.`, `The ${m.modelo} is not on the ${lb} of ${f}, so it earns nothing for European manufacturing. ${h.a('coches-electricos-europeos', 'See which cars are')}.`);
-  const n = m.listaBlanca.nombre;
-  return m.listaBlanca.bateria ? T(l, `En la ${lb} del ${f} figura como «${n}», montado en la UE y con batería europea: suma el 25 % por origen.`, `The ${lb} of ${f} has it as “${n}”, assembled in the EU with a European battery: it earns the full 25% for origin.`)
-    : T(l, `En la ${lb} del ${f} figura como «${n}», montado en la UE pero sin batería europea declarada: suma un 15 % por origen y pierde el 10 % restante.`, `The ${lb} of ${f} has it as “${n}”, assembled in the EU but with no European battery declared: it earns 15% for origin and misses the other 10%.`);
-}
 
 function ficha(m: Modelo, orden: number): PageDef {
   const A = ANGULOS[m.id];
@@ -41,19 +33,22 @@ function ficha(m: Modelo, orden: number): PageDef {
       ? [ `${n} en España: precio que anuncia ${m.marca} y qué incluye, ${lg.wltp} km WLTP, batería, carga y ayuda del Plan Auto+ calculada con el BOE.`, `${n} en España: el precio que anuncia ${m.marca} y su letra pequeña, ${lg.wltp} km WLTP, batería, carga y la ayuda del Plan Auto+ según el BOE.`, `${n} en España: el precio de ${m.marca} y su letra pequeña, autonomía de ${lg.wltp} km WLTP, batería, carga rápida y ayuda del Plan Auto+ según el BOE.` ]
       : [ `${n} in Spain: the price ${m.marca} advertises and what it includes, ${lg.wltp} km WLTP, battery, charging and the Plan Auto+ grant from the BOE.`, `${n} in Spain: the price ${m.marca} advertises and its small print, ${lg.wltp} km WLTP range, battery, charging and the Plan Auto+ grant from the BOE.`, `${n} in Spain: ${m.marca}’s advertised price and its small print, ${lg.wltp} km WLTP range, battery, fast charging and the Plan Auto+ grant per the BOE.` ];
     const desc = cabe(fill.flatMap((f) => bases.map((b) => b + f)), 150, 160, m.id);
-    const preg: FAQ[] = A.preguntas[lang]!.map(([q, ans]) => ({ q, a: ans }));
+    const preg: FAQ[] = [...A.preguntas[lang]!, TERCERAS[m.id][lang]!].map(([q, ans]) => ({ q, a: ans }));
     return {
       slug: m.id, nav: n, card: lang === 'es' ? `${precio ? `Desde ${v.precio?.toLocaleString('es-ES')} €` : 'Precio en el configurador'} · ${lg.wltp} km WLTP` : `${precio ? `From €${v.precio?.toLocaleString('en-GB')}` : 'Price in the configurator'} · ${lg.wltp} km WLTP`,
       title, description: desc,
       h1: lang === 'es' ? `${n}: precio en España, autonomía y ayuda del Plan Auto+` : `${n}: price in Spain, range and Plan Auto+ grant`,
-      intro: (h: Helpers) => precio
-        ? T(lang, `Precio del ${n} en España sin ayudas: <strong>${h.eur(v.precio!)}</strong>. ${a.elegible ? `Como particular le correspondería <strong>${h.eur(ay!)}</strong> del Plan Auto+, pero hoy solo hay lista de espera: el dinero de 2026 se acabó.` : 'Pasa del tope de precio del Plan Auto+, así que un particular no recibe ayuda.'}`, `${n} price in Spain before grants: <strong>${h.eur(v.precio!)}</strong>. ${a.elegible ? `As a private buyer it would be due <strong>${h.eur(ay!)}</strong> of Plan Auto+, but today there is only a waiting list: the 2026 money has run out.` : 'It is over the Plan Auto+ price cap, so a private buyer gets no grant.'}`)
-        : T(lang, `El precio del ${n} en España solo aparece en el configurador de ${m.marca}. Con esa cifra, la ${h.a('plan-auto-plus', 'calculadora del Plan Auto+')} te da la ayuda que le correspondería según el Real Decreto 609/2026.`, `The ${n} price in Spain only appears in ${m.marca}’s configurator. With that figure, the ${h.a('plan-auto-plus', 'Plan Auto+ calculator')} gives the grant it would get under Royal Decree 609/2026.`),
+      intro: (h: Helpers) => {
+        const p = `<strong>${h.eur(v.precio ?? 0)}</strong>`, g = `<strong>${h.eur(ay ?? 0)}</strong>`, lb = m.listaBlanca;
+        if (!precio) return T(lang, `El precio del ${n} en España no está en la web de ${m.marca}. Cuando lo tengas, la ${h.a('plan-auto-plus', 'calculadora del Plan Auto+')} te dirá qué ayuda le correspondería.`, `The ${n} price in Spain is not on ${m.marca}’s website. Once you have it, the ${h.a('plan-auto-plus', 'Plan Auto+ calculator')} will tell you the grant it would be due.`);
+        if (!a.elegible) return T(lang, `El ${n} cuesta en España ${p} y pasa del tope del Plan Auto+: un particular no recibe ayuda.`, `The ${n} costs ${p} in Spain and is over the Plan Auto+ cap: a private buyer gets no grant.`);
+        if (a.base > h.P.autoplus.criterios.limiteBajo) return T(lang, `Con un precio de ${p} en España, el ${n} cae en el tramo bajo del Plan Auto+: ${g} para un particular, si la lista de espera avanza.`, `At ${p} in Spain, the ${n} falls in the lower Plan Auto+ band: ${g} for a private buyer, if the waiting list moves.`);
+        if (lb?.bateria) return T(lang, `El ${n} parte de ${p} en España y sumaría la ayuda completa, ${g}. Hoy esos fondos están agotados y solo queda lista de espera.`, `The ${n} starts at ${p} in Spain and would be due the full grant, ${g}. Today those funds have run out and there is only a waiting list.`);
+        if (lb) return T(lang, `Precio del ${n} en España: ${p}. Se monta en la UE, pero sin batería europea, y se quedaría en ${g} de ayuda, ahora en lista de espera.`, `${n} price in Spain: ${p}. It is assembled in the EU without a European battery, so it would be due ${g}, on a waiting list for now.`);
+        return T(lang, `${p} es el precio del ${n} en España sin ayudas. No está en la Lista Blanca, así que un particular optaría a ${g}, y con los fondos de 2026 agotados.`, `${p} is the ${n} price in Spain before grants. It is not on the white list, so it would be due ${g} for a private buyer, and the 2026 funds have run out.`);
+      },
       resume: (_h: Helpers) => A[lang]!,
-      faqs: (h: Helpers): FAQ[] => [...preg, {
-        q: ({ tarifa: T(lang, `¿Por qué el ${m.modelo} sale más caro aquí que en el anuncio de ${m.marca}?`, `Why does the ${m.modelo} cost more here than in ${m.marca}’s advert?`), oferta: T(lang, `¿El precio del ${m.modelo} de la web de ${m.marca} lleva trampa?`, `Is there a catch in the ${m.modelo} price on ${m.marca}’s site?`), contado: T(lang, `¿Cuánto cuesta el ${m.modelo} al contado?`, `How much is the ${m.modelo} if you pay cash?`), anunciado: T(lang, `¿Qué precio del ${m.modelo} hay que mirar?`, `Which ${m.modelo} price should I look at?`), sin: T(lang, `¿Dónde está el precio del ${m.modelo}?`, `Where is the ${m.modelo} price?`) } as Record<string, string>)[m.tipoPrecio ?? 'sin'],
-        a: `${m.precioNota[lang]} ${({ tarifa: T(lang, 'Con esa tarifa comparamos todos los modelos en el mismo punto, y la ayuda va aparte.', 'That list price lets us compare every model from the same point, with the grant worked out separately.'), oferta: T(lang, 'Así el precio queda comparable con el de las demás marcas, y la ayuda se calcula aparte.', 'That makes the price comparable with other brands, with the grant worked out separately.'), contado: T(lang, 'Es el precio que hay que comparar si no vas a financiar con la marca; el que sale en grande en los anuncios suele exigir su préstamo.', 'That is the price to compare if you will not use the brand’s finance; the one in big type usually requires its loan.'), anunciado: T(lang, 'Si el concesionario te da otra cifra, escríbela en la calculadora del Plan Auto+: la ayuda se recalcula con ella al instante.', 'If the dealer quotes another figure, type it into the Plan Auto+ calculator: the grant is recalculated with it straight away.'), sin: T(lang, 'La regla de la ayuda, en cambio, es pública y la aplicamos igual.', 'The grant rule, on the other hand, is public and we apply it all the same.') } as Record<string, string>)[m.tipoPrecio ?? 'sin']} ${T(lang, `Leído el ${h.date(m.leido)}.`, `Read on ${h.date(m.leido)}.`)}`,
-      }],
+      faqs: () => preg,
       body: (h: Helpers) => {
         const filas = m.versiones.map((x) => {
           const r = x.precio != null ? ayudaVersion(m, x) : null;
@@ -61,17 +56,9 @@ function ficha(m: Modelo, orden: number): PageDef {
         });
         const tabla = h.table(T(lang, 'Versión|Precio sin ayudas|WLTP|Batería|Carga rápida|Ayuda particular', 'Version|Price before grants|WLTP|Battery|Fast charging|Private grant').split('|'), filas,
           T(lang, `${n}. Precios y datos de ${h.src(m.fuente, m.fuente === 'idae' ? 'la base del IDAE' : `la web de ${m.marca}`)}, leídos el ${h.date(m.leido)}; ayuda calculada con el Real Decreto 609/2026.`, `${n}. Prices and data from ${h.src(m.fuente, m.fuente === 'idae' ? 'the IDAE database' : `${m.marca}’s website`)}, read on ${h.date(m.leido)}; grant worked out with Royal Decree 609/2026.`), ['l', 'r', 'r', 'r', 'r', 'r']);
-        const base = precio ? h.M.sinIva(v.precio!) : 0; const C = h.P.autoplus.criterios;
-        const tramo = !precio ? T(lang, `Sin precio publicado no sabemos en qué tramo cae: hasta ${h.eur(C.limiteBajo)} sin IVA, la ayuda es mayor; por encima de ${h.eur(C.limiteAlto)}, no hay.`, `With no published price we cannot tell its band: up to ${h.eur(C.limiteBajo)} before VAT the grant is higher; above ${h.eur(C.limiteAlto)} there is none.`)
-          : base <= C.limiteBajo ? T(lang, `Sin IVA son ${h.eur(base)}: le quedan ${h.eur(C.limiteBajo - base)} de margen para extras antes de bajar de tramo en el Plan Auto+.`, `Before VAT that is ${h.eur(base)}: ${h.eur(C.limiteBajo - base)} of room for options before it drops a grant band.`)
-          : base <= C.limiteAlto ? T(lang, `Sin IVA son ${h.eur(base)}, ya en el tramo menor de la ayuda; con ${h.eur(C.limiteAlto - base)} más de extras se quedaría sin ella.`, `Before VAT that is ${h.eur(base)}, already in the lower grant band; another ${h.eur(C.limiteAlto - base)} of options would lose it altogether.`)
-          : T(lang, `Sin IVA son ${h.eur(base)}: pasa del tope de ${h.eur(C.limiteAlto)} y un particular no recibe ayuda.`, `Before VAT that is ${h.eur(base)}: over the ${h.eur(C.limiteAlto)} cap, so a private buyer gets no grant.`);
         return `<h2>${T(lang, `${n}: versiones y precio en España`, `${n}: versions and price in Spain`)}</h2>
-${tabla}
-<h2>${T(lang, `Qué incluye el precio del ${m.modelo}`, `What the ${m.modelo} price includes`)}</h2>
-<p>${m.precioNota[lang]} ${tramo}</p>
-<h2>${T(lang, `El ${m.modelo} y el Plan Auto+`, `The ${m.modelo} and Plan Auto+`)}</h2>
-<p>${origen(m, h)}</p>`;
+${m.versiones.length > 1 ? tabla : ''}
+<p>${m.precioNota[lang]}</p>`;
       },
     };
   };

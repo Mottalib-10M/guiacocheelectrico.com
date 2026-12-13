@@ -9,6 +9,7 @@ export default duelo({ a: 'tesla-model-3', b: 'byd-seal', order: 5,
   faqs: (h, a, b) => [
     { q: '¿Cuál gasta menos, el Tesla Model 3 o el BYD Seal?', a: `El Tesla: ${h.num(a.v.consumo!, 1)} kWh/100 km WLTP frente a ${h.num(b.v.consumo!, 1)} del Seal Comfort, según la base del IDAE. En 15 000 km al año son unos ${h.num((b.v.consumo! - a.v.consumo!) * 150)} kWh de diferencia; multiplícalos por lo que pagas en tu factura de la luz.` },
     { q: '¿Por qué no decís cuál de los dos es más barato?', a: 'Porque Tesla España no enseña el precio del Model 3 en la página del modelo, solo dentro del configurador, que no hemos podido leer con garantías. Pide la cifra final del Tesla y ponla frente a los 38 210 euros al contado que da BYD para el Seal Comfort.' },
+    { q: '¿Cuál corre más, el Model 3 o el Seal?', a: `En las versiones de entrada, el Tesla: ${h.num(a.v.potenciaCv!)} CV frente a ${h.num(b.v.potenciaCv!)} del Seal Comfort. Los dos van sobrados para adelantar en carretera. BYD tiene versiones más potentes del Seal, la Design y la Excellence de tracción total, pero cuestan más que los ${h.eur(b.precio)} que usamos para comparar.` },
   ],
   body: (h) => `
 <h2>Tesla Model 3 vs BYD Seal para viajar</h2>

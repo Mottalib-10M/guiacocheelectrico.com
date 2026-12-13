@@ -216,6 +216,20 @@
         "en": "Abarth Spain — 600e: price and figures (read on 13 December 2026)"
       }
     },
+    "m_aion_ut": {
+      "url": "https://gacspain.es/aion-ut/",
+      "label": {
+        "es": "GAC España — Aion UT: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "GAC Spain — Aion UT: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_aion_v": {
+      "url": "https://gacspain.es/aion-v/",
+      "label": {
+        "es": "GAC España — Aion V: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "GAC Spain — Aion V: price and figures (read on 13 December 2026)"
+      }
+    },
     "m_alpine_a290": {
       "url": "https://www.alpinecars.es/modelos-electricos/a290.html",
       "label": {
@@ -384,11 +398,11 @@
         "en": "Changan Europa Spain — S05: price and figures (read on 13 December 2026)"
       }
     },
-    "m_deepal_s07": {
-      "url": "https://www.changaneurope.com/es/modelos/changan-deepal-s07",
+    "m_dongfeng_box": {
+      "url": "https://www.dongfeng-auto.es/modelos/dongfeng-box",
       "label": {
-        "es": "Changan Europa España — S07: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Changan Europa Spain — S07: price and figures (read on 13 December 2026)"
+        "es": "Dongfeng España — Box: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Dongfeng Spain — Box: price and figures (read on 13 December 2026)"
       }
     },
     "m_ds_3": {
@@ -396,13 +410,6 @@
       "label": {
         "es": "DS España — 3: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "DS Spain — 3: price and figures (read on 13 December 2026)"
-      }
-    },
-    "m_ds_n4": {
-      "url": "https://www.dsautomobiles.es/comprar/ofertas-particulares/n4-etense.html",
-      "label": {
-        "es": "DS España — N°4: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "DS Spain — N°4: price and figures (read on 13 December 2026)"
       }
     },
     "m_ds_n8": {
@@ -482,6 +489,13 @@
         "en": "Hyundai Spain — Kona Eléctrico: price and figures (read on 13 December 2026)"
       }
     },
+    "m_jaecoo_5": {
+      "url": "https://www.omodajaecoo.es/modelos/jaecoo-5",
+      "label": {
+        "es": "Jaecoo España — 5 EV: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Jaecoo Spain — 5 EV: price and figures (read on 13 December 2026)"
+      }
+    },
     "m_jeep_avenger": {
       "url": "https://www.jeep.es/promociones-suv-4x4/oferta/nuevo-avenger-electrico",
       "label": {
@@ -494,6 +508,13 @@
       "label": {
         "es": "Jeep España — Compass eléctrico: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Jeep Spain — Compass eléctrico: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_kgm_torres": {
+      "url": "https://kgm.com.es/torres-evx",
+      "label": {
+        "es": "KGM España — Torres EVX: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "KGM Spain — Torres EVX: price and figures (read on 13 December 2026)"
       }
     },
     "m_kia_ev2": {
@@ -566,11 +587,32 @@
         "en": "Leapmotor Spain — C10: price and figures (read on 13 December 2026)"
       }
     },
+    "m_lexus_rz": {
+      "url": "https://www.lexusauto.es/modelos/rz/promociones-particulares-rz",
+      "label": {
+        "es": "Lexus España — RZ: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Lexus Spain — RZ: price and figures (read on 13 December 2026)"
+      }
+    },
     "m_lynk_co_02": {
       "url": "https://www.lynkco.com/es-es/offers",
       "label": {
         "es": "Lynk & Co España — 02: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Lynk & Co Spain — 02: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_mazda_6e": {
+      "url": "https://www.mazda.es/promociones/promociones-actuales/mazda-6e",
+      "label": {
+        "es": "Mazda España — 6e: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Mazda Spain — 6e: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_mazda_cx_6e": {
+      "url": "https://www.mazda.es/promociones/promociones-actuales/mazda-cx-6e/",
+      "label": {
+        "es": "Mazda España — CX-6e: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Mazda Spain — CX-6e: price and figures (read on 13 December 2026)"
       }
     },
     "m_mercedes_cla": {
@@ -615,6 +657,20 @@
         "en": "Mercedes Spain — GLC eléctrico: price and figures (read on 13 December 2026)"
       }
     },
+    "m_mg_4_urban": {
+      "url": "https://news.mgmotor.eu/es/press/precio-mg4-urban/",
+      "label": {
+        "es": "MG España — 4 Urban: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "MG Spain — 4 Urban: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_mg_s6": {
+      "url": "https://news.mgmotor.eu/es/press/mgs6-ev/",
+      "label": {
+        "es": "MG España — S6 EV: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "MG Spain — S6 EV: price and figures (read on 13 December 2026)"
+      }
+    },
     "m_mini_aceman": {
       "url": "https://www.mini.es/es_ES/home/range/all-electric-mini-aceman.html",
       "label": {
@@ -648,6 +704,13 @@
       "label": {
         "es": "Nissan España — Micra: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Nissan Spain — Micra: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_omoda_5": {
+      "url": "https://www.omodajaecoo.es/modelos/omoda-5",
+      "label": {
+        "es": "Omoda España — 5 EV: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Omoda Spain — 5 EV: price and figures (read on 13 December 2026)"
       }
     },
     "m_opel_astra": {
@@ -846,6 +909,27 @@
         "en": "smart Spain — #5: price and figures (read on 13 December 2026)"
       }
     },
+    "m_suzuki_e_vitara": {
+      "url": "https://auto.suzuki.es/precios/evitara",
+      "label": {
+        "es": "Suzuki España — e Vitara: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Suzuki Spain — e Vitara: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_toyota_bz4x": {
+      "url": "https://www.toyota.es/coches/gama-electrificada",
+      "label": {
+        "es": "Toyota España — bZ4X: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Toyota Spain — bZ4X: price and figures (read on 13 December 2026)"
+      }
+    },
+    "m_toyota_chr_plus": {
+      "url": "https://www.toyota.es/coches/toyota-c-hr-plus/caracteristicas",
+      "label": {
+        "es": "Toyota España — C-HR+: precio y datos (leído el 13 de diciembre de 2026)",
+        "en": "Toyota Spain — C-HR+: price and figures (read on 13 December 2026)"
+      }
+    },
     "m_volvo_ec40": {
       "url": "https://www.volvocars.com/es/cars/ec40-electric/",
       "label": {
@@ -1033,8 +1117,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Abarth publica en su web española para la versión 42 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Abarth publishes on its Spanish website for the 42 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Abarth publica en su web española para la versión 42 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Abarth publishes on its Spanish website for the 42 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1081,8 +1165,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Abarth publica en su web española para la versión Competizione, con la promoción de la marca. La nota no resta el Plan Auto+. La Turismo, menos potente, no tiene precio publicado.",
-        "en": "It is the cash price Abarth publishes on its Spanish website for the Competizione version, including its own promotion. The note does not deduct Plan Auto+. The less powerful Turismo has no published price."
+        "es": "Es el precio al contado que Abarth publica en su web española para la versión Competizione, con la promoción de la marca. La nota no dice que reste el Plan Auto+. La Turismo, menos potente, no tiene precio publicado.",
+        "en": "It is the cash price Abarth publishes on its Spanish website for the Competizione version, including its own promotion. The note does not say it deducts Plan Auto+. The less powerful Turismo has no published price."
       },
       "versiones": [
         {
@@ -1112,6 +1196,102 @@
         }
       },
       "tipoPrecio": "contado",
+      "ventas": null
+    },
+    {
+      "id": "aion-ut",
+      "marca": "GAC",
+      "modelo": "Aion UT",
+      "tipo": "BEV",
+      "categoria": "compacto",
+      "plazas": 5,
+      "largo": 4.27,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "AION UT",
+        "montaje": true,
+        "bateria": false
+      },
+      "precioNota": {
+        "es": "GAC España anuncia 30 995 euros, pero dice que esa cifra incluye un «adelanto» de 4050 euros del Plan Auto+, un préstamo que pagas tú si la ayuda no llega. No queda claro el precio al contado, así que no lo damos.",
+        "en": "GAC Spain advertises €30,995, but says that figure includes a €4,050 “advance” on Plan Auto+, a loan you repay if the grant never comes. The cash price is unclear, so we give none."
+      },
+      "versiones": [
+        {
+          "nombre": "Premium 60 kWh",
+          "precio": null,
+          "wltp": 430,
+          "bateria": 60,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 204,
+          "consumo": 16.4
+        }
+      ],
+      "fuente": "m_aion_ut",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "aion-ut.webp",
+        "autor": "Chanokchon",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2025_Aion_UT_500_Premium_%281%29.jpg",
+        "titulo": "File:2025 Aion UT 500 Premium (1).jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": null,
+      "ventas": null
+    },
+    {
+      "id": "aion-v",
+      "marca": "GAC",
+      "modelo": "Aion V",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.605,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "AION V",
+        "montaje": true,
+        "bateria": false
+      },
+      "precioNota": {
+        "es": "GAC España anuncia 37 995 euros, pero dice que esa cifra incluye un «adelanto» de 4050 euros del Plan Auto+, un préstamo que pagas tú si la ayuda no llega. No queda claro el precio al contado, así que no lo damos.",
+        "en": "GAC Spain advertises €37,995, but says that figure includes a €4,050 “advance” on Plan Auto+, a loan you repay if the grant never comes. The cash price is unclear, so we give none."
+      },
+      "versiones": [
+        {
+          "nombre": "Premium 75 kWh",
+          "precio": null,
+          "wltp": 510,
+          "bateria": 75,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 204,
+          "consumo": 16.7
+        }
+      ],
+      "fuente": "m_aion_v",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "aion-v.webp",
+        "autor": "Chanokchon",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2024_Aion_V_602_Luxury.jpg",
+        "titulo": "File:2024 Aion V 602 Luxury.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": null,
       "ventas": null
     },
     {
@@ -1173,8 +1353,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Alpine publica en su web española para la versión GT, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Alpine publishes on its Spanish website for the GT version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Alpine publica en su web española para la versión GT, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Alpine publishes on its Spanish website for the GT version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1221,8 +1401,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que BMW publica en su web española para la versión 40 xDrive, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price BMW publishes on its Spanish website for the 40 xDrive version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que BMW publica en su web española para la versión 40 xDrive, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price BMW publishes on its Spanish website for the 40 xDrive version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1244,7 +1424,7 @@
         "autor": "M 93",
         "licencia": "CC BY-SA 3.0 de",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:BMW_i3_50_xDrive_First_Edition_(NA0)_%E2%80%93_f1_20082026.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:BMW_i3_50_xDrive_First_Edition_%28NA0%29_%E2%80%93_f1_20082026.jpg",
         "titulo": "File:BMW i3 50 xDrive First Edition (NA0) – f1 20082026.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -1269,8 +1449,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive35, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive35 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive35, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive35 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1317,8 +1497,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive40 M Sport Edition, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive40 M Sport Edition version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive40 M Sport Edition, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive40 M Sport Edition version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1365,8 +1545,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que BMW publica en su web española para la versión xDrive45, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price BMW publishes on its Spanish website for the xDrive45 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que BMW publica en su web española para la versión xDrive45, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price BMW publishes on its Spanish website for the xDrive45 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1385,11 +1565,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "bmw-ix.webp",
-        "autor": "OWS Photography",
-        "licencia": "CC BY 4.0",
-        "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:BMW_iX_(I20)_Washington_DC_Metro_Area,_USA.jpg",
-        "titulo": "File:BMW iX (I20) Washington DC Metro Area, USA.jpg",
+        "autor": "Wikisympathisant",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2025-05_BMW_iX_LCI.jpg",
+        "titulo": "File:2025-05 BMW iX LCI.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -1413,8 +1593,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive20, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive20 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive20, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive20 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1461,8 +1641,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive20, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive20 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que BMW publica en su web española para la versión eDrive20, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price BMW publishes on its Spanish website for the eDrive20 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1509,8 +1689,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que BMW publica en su web española para la versión 40, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price BMW publishes on its Spanish website for the 40 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que BMW publica en su web española para la versión 40, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price BMW publishes on its Spanish website for the 40 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -1532,7 +1712,7 @@
         "autor": "Matti Blume",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:BMW_iX3,_IAA_Summit_2025,_Munich_(20250908-P1049823).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:BMW_iX3,_IAA_Summit_2025,_Munich_%2820250908-P1049823%29.jpg",
         "titulo": "File:BMW iX3, IAA Summit 2025, Munich (20250908-P1049823).jpg",
         "alt": {
           "es": "vista delantera",
@@ -1553,8 +1733,8 @@
       "maletero": 450,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no resta el Plan Auto+. La versión Active, de 45,1 kWh y 312 km, también figura en el IDAE, pero BYD no le pone precio en su web.",
-        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not deduct Plan Auto+. The Active version, with 45.1 kWh and 312 km, is also in the IDAE database, but BYD gives it no price on its website."
+        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no dice que reste el Plan Auto+. La versión Active, de 45,1 kWh y 312 km, también figura en el IDAE, pero BYD no le pone precio en su web.",
+        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not say it deducts Plan Auto+. The Active version, with 45.1 kWh and 312 km, is also in the IDAE database, but BYD gives it no price on its website."
       },
       "versiones": [
         {
@@ -1597,8 +1777,8 @@
       "maletero": 490,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que BYD publica en su web española para la versión Design, con la promoción de la marca. La nota no resta el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
-        "en": "It is the cash price BYD publishes on its Spanish website for the Design version, including its own promotion. The note does not deduct Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
+        "es": "Es el precio al contado que BYD publica en su web española para la versión Design, con la promoción de la marca. La nota no dice que reste el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
+        "en": "It is the cash price BYD publishes on its Spanish website for the Design version, including its own promotion. The note does not say it deducts Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
       },
       "versiones": [
         {
@@ -1641,8 +1821,8 @@
       "maletero": 364,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no resta el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
-        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not deduct Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
+        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no dice que reste el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
+        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not say it deducts Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
       },
       "versiones": [
         {
@@ -1729,8 +1909,8 @@
       "maletero": 485,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no resta el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
-        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not deduct Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
+        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no dice que reste el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
+        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not say it deducts Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
       },
       "versiones": [
         {
@@ -1752,7 +1932,7 @@
         "autor": "Matti Blume",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:BYD_Seal,_IAA_Open_Space_2023,_Munich_(P1120204).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:BYD_Seal,_IAA_Open_Space_2023,_Munich_%28P1120204%29.jpg",
         "titulo": "File:BYD Seal, IAA Open Space 2023, Munich (P1120204).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -1773,8 +1953,8 @@
       "maletero": 425,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no resta el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
-        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not deduct Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
+        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no dice que reste el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
+        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not say it deducts Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
       },
       "versiones": [
         {
@@ -1817,8 +1997,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no resta el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
-        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not deduct Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
+        "es": "Es el precio al contado que BYD publica en su web española para la versión Comfort, con la promoción de la marca. La nota no dice que reste el Plan Auto+. BYD cita el certificado de ahorro energético solo para el precio financiado, sin aclarar si el de contado ya lo resta.",
+        "en": "It is the cash price BYD publishes on its Spanish website for the Comfort version, including its own promotion. The note does not say it deducts Plan Auto+. BYD mentions the energy-saving certificate only for the financed price, without saying whether the cash price already deducts it."
       },
       "versiones": [
         {
@@ -1961,8 +2141,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Citroën publica en su web española para la versión You autonomía extendida, con la promoción de la marca. La nota no resta el Plan Auto+. Hay una versión Business más barata, anunciada a 22 640 euros con el Plan Auto+ y el CAE ya restados sin decir cuánto.",
-        "en": "It is the cash price Citroën publishes on its Spanish website for the You autonomía extendida version, including its own promotion. The note does not deduct Plan Auto+. There is a cheaper Business version, advertised at €22,640 with Plan Auto+ and the CAE already taken off without saying how much."
+        "es": "Es el precio al contado que Citroën publica en su web española para la versión You autonomía extendida, con la promoción de la marca. La nota no dice que reste el Plan Auto+. Hay una versión Business más barata, anunciada a 22 640 euros con el Plan Auto+ y el CAE ya restados sin decir cuánto.",
+        "en": "It is the cash price Citroën publishes on its Spanish website for the You autonomía extendida version, including its own promotion. The note does not say it deducts Plan Auto+. There is a cheaper Business version, advertised at €22,640 with Plan Auto+ and the CAE already taken off without saying how much."
       },
       "versiones": [
         {
@@ -2009,8 +2189,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Citroën publica en su web española para la versión You 50 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Citroën publishes on its Spanish website for the You 50 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Citroën publica en su web española para la versión You 50 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Citroën publishes on its Spanish website for the You 50 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2029,11 +2209,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "citroen-e-c4.webp",
-        "autor": "M 93",
-        "licencia": "CC BY-SA 3.0 de",
-        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_%C3%AB-C4_Feel_(III)_%E2%80%93_f_14042024.jpg",
-        "titulo": "File:Citroën ë-C4 Feel (III) – f 14042024.jpg",
+        "autor": "Alexander Migl (Alexander-93)",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2025_Citro%C3%ABn_C4_DSC_9296.jpg",
+        "titulo": "File:2025 Citroën C4 DSC 9296.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -2057,8 +2237,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Citroën publica en su web española para la versión You 50 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Citroën publishes on its Spanish website for the You 50 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Citroën publica en su web española para la versión You 50 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Citroën publishes on its Spanish website for the You 50 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2077,11 +2257,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "citroen-e-c4-x.webp",
-        "autor": "Alexander-93",
+        "autor": "Alexander Migl (Alexander-93)",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_e-C4_X_1X7A7279.jpg",
-        "titulo": "File:Citroën e-C4 X 1X7A7279.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2025_Citro%C3%ABn_C4_X_IMG_8283.jpg",
+        "titulo": "File:2025 Citroën C4 X IMG 8283.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -2105,8 +2285,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Citroën publica en su web española para la versión You autonomía estándar, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Citroën publishes on its Spanish website for the You autonomía estándar version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Citroën publica en su web española para la versión You autonomía estándar, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Citroën publishes on its Spanish website for the You autonomía estándar version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2153,8 +2333,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que CUPRA publica en su web española para la versión Born + 59 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price CUPRA publishes on its Spanish website for the Born + 59 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que CUPRA publica en su web española para la versión Born + 59 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price CUPRA publishes on its Spanish website for the Born + 59 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2176,7 +2356,7 @@
         "autor": "© M 93",
         "licencia": "CC BY-SA 3.0 de",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Cupra_Born_VZ_(Facelift)_%E2%80%93_f_27082026.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Cupra_Born_VZ_%28Facelift%29_%E2%80%93_f_27082026.jpg",
         "titulo": "File:Cupra Born VZ (Facelift) – f 27082026.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -2201,8 +2381,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que CUPRA publica en su web española para la versión Endurance 51,5 kWh, con la promoción de la marca. La nota no resta el Plan Auto+. La versión de entrada, de 37 kWh, no tiene precio en la web.",
-        "en": "It is the cash price CUPRA publishes on its Spanish website for the Endurance 51,5 kWh version, including its own promotion. The note does not deduct Plan Auto+. The entry version, with 37 kWh, has no price on the website."
+        "es": "Es el precio al contado que CUPRA publica en su web española para la versión Endurance 51,5 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+. La versión de entrada, de 37 kWh, no tiene precio en la web.",
+        "en": "It is the cash price CUPRA publishes on its Spanish website for the Endurance 51,5 kWh version, including its own promotion. The note does not say it deducts Plan Auto+. The entry version, with 37 kWh, has no price on the website."
       },
       "versiones": [
         {
@@ -2245,8 +2425,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que CUPRA publica en su web española para la versión 58 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price CUPRA publishes on its Spanish website for the 58 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que CUPRA publica en su web española para la versión 58 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price CUPRA publishes on its Spanish website for the 58 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2333,8 +2513,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Deepal publica en su web española para la versión Pro, con la promoción de la marca. La nota no resta el Plan Auto+. La nota completa de la oferta no se podía abrir el día de la lectura.",
-        "en": "It is the cash price Deepal publishes on its Spanish website for the Pro version, including its own promotion. The note does not deduct Plan Auto+. The full note on the offer could not be opened on the day we read it."
+        "es": "Es el precio al contado que Deepal publica en su web española para la versión Pro, con la promoción de la marca. La nota no dice que reste el Plan Auto+. La nota completa de la oferta no se podía abrir el día de la lectura.",
+        "en": "It is the cash price Deepal publishes on its Spanish website for the Pro version, including its own promotion. The note does not say it deducts Plan Auto+. The full note on the offer could not be opened on the day we read it."
       },
       "versiones": [
         {
@@ -2356,7 +2536,7 @@
         "autor": "Matti Blume",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Changan_Deepal_S05,_Munich_(20250909-P1050606).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Changan_Deepal_S05,_Munich_%2820250909-P1050606%29.jpg",
         "titulo": "File:Changan Deepal S05, Munich (20250909-P1050606).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -2365,6 +2545,50 @@
       },
       "tipoPrecio": "contado",
       "ventas": 4173
+    },
+    {
+      "id": "dongfeng-box",
+      "marca": "Dongfeng",
+      "modelo": "Box",
+      "tipo": "BEV",
+      "categoria": "urbano",
+      "plazas": 5,
+      "largo": 4.02,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio al contado que Dongfeng publica en su web española para la versión Plus 42,3 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Dongfeng publishes on its Spanish website for the Plus 42,3 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
+      },
+      "versiones": [
+        {
+          "nombre": "Plus 42,3 kWh",
+          "precio": 23859,
+          "wltp": 340,
+          "bateria": 42.3,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 95,
+          "consumo": 15.6
+        }
+      ],
+      "fuente": "m_dongfeng_box",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "dongfeng-box.webp",
+        "autor": "S5A-0043",
+        "licencia": "CC BY 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:%28SGP-Singapore%29_Private_Dongfeng_Box_SKY4566N_2026-01-20.jpg",
+        "titulo": "File:(SGP-Singapore) Private Dongfeng Box SKY4566N 2026-01-20.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "contado",
+      "ventas": 179
     },
     {
       "id": "ds-3",
@@ -2381,8 +2605,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que DS publica en su web española para la versión Pallas, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price DS publishes on its Spanish website for the Pallas version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que DS publica en su web española para la versión Pallas, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price DS publishes on its Spanish website for the Pallas version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2401,11 +2625,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "ds-3.webp",
-        "autor": "Tokumeigakarinoaoshima",
+        "autor": "Alexander Migl (Alexander-93)",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:DS_3_CROSSBACK_E-TENSE_Grand_Chic_(ZAA-D34ZK01)_front.jpg",
-        "titulo": "File:DS 3 CROSSBACK E-TENSE Grand Chic (ZAA-D34ZK01) front.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:DS_3_%282022%29_IMG_0352.jpg",
+        "titulo": "File:DS 3 (2022) IMG 0352.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -2429,8 +2653,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que DS publica en su web española para la versión Pallas FWD, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price DS publishes on its Spanish website for the Pallas FWD version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que DS publica en su web española para la versión Pallas FWD, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price DS publishes on its Spanish website for the Pallas FWD version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2477,8 +2701,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Fiat publica en su web española para la versión Pop 23,8 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Fiat publishes on its Spanish website for the Pop 23,8 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Fiat publica en su web española para la versión Pop 23,8 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Fiat publishes on its Spanish website for the Pop 23,8 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2525,8 +2749,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Fiat publica en su web española para la versión Pop 54 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Fiat publishes on its Spanish website for the Pop 54 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Fiat publica en su web española para la versión Pop 54 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Fiat publishes on its Spanish website for the Pop 54 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2569,8 +2793,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Fiat publica en su web española para la versión Pop 44 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Fiat publishes on its Spanish website for the Pop 44 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Fiat publica en su web española para la versión Pop 44 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Fiat publishes on its Spanish website for the Pop 44 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2613,8 +2837,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Geely publica en su web española para la versión Pro, con la promoción de la marca. La nota no resta el Plan Auto+. Geely cita 900 euros de certificado de ahorro energético en el precio financiado y no aclara si el de contado también los resta.",
-        "en": "It is the cash price Geely publishes on its Spanish website for the Pro version, including its own promotion. The note does not deduct Plan Auto+. Geely mentions a €900 energy-saving certificate in the financed price and does not say whether the cash price deducts it too."
+        "es": "Es el precio al contado que Geely publica en su web española para la versión Pro, con la promoción de la marca. La nota no dice que reste el Plan Auto+. Geely cita 900 euros de certificado de ahorro energético en el precio financiado y no aclara si el de contado también los resta.",
+        "en": "It is the cash price Geely publishes on its Spanish website for the Pro version, including its own promotion. The note does not say it deducts Plan Auto+. Geely mentions a €900 energy-saving certificate in the financed price and does not say whether the cash price deducts it too."
       },
       "versiones": [
         {
@@ -2657,8 +2881,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Geely publica en su web española para la versión Pro 60 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Geely publishes on its Spanish website for the Pro 60 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Geely publica en su web española para la versión Pro 60 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Geely publishes on its Spanish website for the Pro 60 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -2809,11 +3033,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "hyundai-ioniq-5.webp",
-        "autor": "Alexander Migl",
+        "autor": "Cutlass",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_5_IAA_2021_1X7A0189.jpg",
-        "titulo": "File:Hyundai Ioniq 5 IAA 2021 1X7A0189.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2026_Hyundai_IONIQ_5_SEL_in_Lucid_Blue,_front_right,_07-02-2026.jpg",
+        "titulo": "File:2026 Hyundai IONIQ 5 SEL in Lucid Blue, front right, 07-02-2026.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -2860,7 +3084,7 @@
         "autor": "© M 93",
         "licencia": "CC BY-SA 3.0 de",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_6_N_Line_(Facelift)_%E2%80%93_f_28082026.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_6_N_Line_%28Facelift%29_%E2%80%93_f_28082026.jpg",
         "titulo": "File:Hyundai Ioniq 6 N Line (Facelift) – f 28082026.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -2952,7 +3176,7 @@
         "autor": "Alexander-93",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_Electric_(SX2)_1X7A1554.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_Electric_%28SX2%29_1X7A1554.jpg",
         "titulo": "File:Hyundai Kona Electric (SX2) 1X7A1554.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -2961,6 +3185,50 @@
       },
       "tipoPrecio": "tarifa",
       "ventas": 1143
+    },
+    {
+      "id": "jaecoo-5",
+      "marca": "Jaecoo",
+      "modelo": "5 EV",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.38,
+      "maletero": 480,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "La web española de Jaecoo solo dice «ahorra hasta 11 200 euros», sin dar el precio del que se parte. Autonomía y batería son las que publica la marca.",
+        "en": "Jaecoo’s Spanish website only says “save up to €11,200”, without the price it starts from. Range and battery are the brand’s own figures."
+      },
+      "versiones": [
+        {
+          "nombre": "61 kWh",
+          "precio": null,
+          "wltp": 402,
+          "bateria": 60.9,
+          "dc": 130,
+          "dcMin": null,
+          "ac": 11,
+          "potenciaCv": 211,
+          "consumo": 16.5
+        }
+      ],
+      "fuente": "m_jaecoo_5",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "jaecoo-5.webp",
+        "autor": "Chanokchon",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2026_Jaecoo_J5_EV_Max%2B.jpg",
+        "titulo": "File:2026 Jaecoo J5 EV Max+.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": null,
+      "ventas": 951
     },
     {
       "id": "jeep-avenger",
@@ -2977,8 +3245,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Jeep publica en su web española para la versión Summit, con la promoción de la marca. La nota no resta el Plan Auto+. Es la única versión eléctrica con precio en la web: hay acabados más sencillos sin precio publicado.",
-        "en": "It is the cash price Jeep publishes on its Spanish website for the Summit version, including its own promotion. The note does not deduct Plan Auto+. It is the only electric version priced on the website: there are simpler trims with no published price."
+        "es": "Es el precio al contado que Jeep publica en su web española para la versión Summit, con la promoción de la marca. La nota no dice que reste el Plan Auto+. Es la única versión eléctrica con precio en la web: hay acabados más sencillos sin precio publicado.",
+        "en": "It is the cash price Jeep publishes on its Spanish website for the Summit version, including its own promotion. The note does not say it deducts Plan Auto+. It is the only electric version priced on the website: there are simpler trims with no published price."
       },
       "versiones": [
         {
@@ -3025,8 +3293,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Jeep publica en su web española para la versión Summit, con la promoción de la marca. La nota no resta el Plan Auto+. Es la única versión eléctrica con precio en la web: hay un acabado más sencillo sin precio publicado.",
-        "en": "It is the cash price Jeep publishes on its Spanish website for the Summit version, including its own promotion. The note does not deduct Plan Auto+. It is the only electric version priced on the website: there is a simpler trim with no published price."
+        "es": "Es el precio al contado que Jeep publica en su web española para la versión Summit, con la promoción de la marca. La nota no dice que reste el Plan Auto+. Es la única versión eléctrica con precio en la web: hay un acabado más sencillo sin precio publicado.",
+        "en": "It is the cash price Jeep publishes on its Spanish website for the Summit version, including its own promotion. The note does not say it deducts Plan Auto+. It is the only electric version priced on the website: there is a simpler trim with no published price."
       },
       "versiones": [
         {
@@ -3048,7 +3316,7 @@
         "autor": "Alexander Migl",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Jeep_Compass_e_(J4U)_Auto_Zuerich_2025_DSC_3001.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Jeep_Compass_e_%28J4U%29_Auto_Zuerich_2025_DSC_3001.jpg",
         "titulo": "File:Jeep Compass e (J4U) Auto Zuerich 2025 DSC 3001.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -3057,6 +3325,54 @@
       },
       "tipoPrecio": "contado",
       "ventas": null
+    },
+    {
+      "id": "kgm-torres",
+      "marca": "KGM",
+      "modelo": "Torres EVX",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.715,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio «desde» que KGM anuncia en su web española para la versión 80,6 kWh. La marca no explica qué promociones lleva dentro.",
+        "en": "It is the “from” price KGM advertises on its Spanish website for the 80,6 kWh version. The brand does not say which promotions it includes."
+      },
+      "versiones": [
+        {
+          "nombre": "80,6 kWh",
+          "precio": 31950,
+          "wltp": 443,
+          "bateria": 80.6,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 207,
+          "consumo": 19.0
+        }
+      ],
+      "fuente": "m_kgm_torres",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "kgm-torres.webp",
+        "autor": "Damian B Oh",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:KGM_Torres_EVX_U100_Latte_Greige_%286%29.jpg",
+        "titulo": "File:KGM Torres EVX U100 Latte Greige (6).jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "anunciado",
+      "ventas": 299,
+      "bateriaNota": {
+        "es": "bruta",
+        "en": "gross"
+      }
     },
     {
       "id": "kia-ev2",
@@ -3097,7 +3413,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 135,
-          "consumo": null
+          "consumo": null,
+          "bateriaUE": true
         }
       ],
       "fuente": "m_kia_ev2",
@@ -3298,7 +3615,7 @@
         "autor": "© M 93",
         "licencia": "CC BY-SA 3.0 de",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Kia_EV6_GT-line_(Facelift)_%E2%80%93_f_27072025.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Kia_EV6_GT-line_%28Facelift%29_%E2%80%93_f_27072025.jpg",
         "titulo": "File:Kia EV6 GT-line (Facelift) – f 27072025.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -3367,8 +3684,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Lancia publica en su web española para la versión LS 54 kWh, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Lancia publishes on its Spanish website for the LS 54 kWh version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Lancia publica en su web española para la versión LS 54 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Lancia publishes on its Spanish website for the LS 54 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -3621,6 +3938,50 @@
       "ventas": 1621
     },
     {
+      "id": "lexus-rz",
+      "marca": "Lexus",
+      "modelo": "RZ",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.805,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio al contado que Lexus publica en su web española para la versión 350e Premium Efficiency, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Lexus publishes on its Spanish website for the 350e Premium Efficiency version, including its own promotion. The note does not say it deducts Plan Auto+."
+      },
+      "versiones": [
+        {
+          "nombre": "350e Premium Efficiency",
+          "precio": 50400,
+          "wltp": 559,
+          "bateria": 77,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 224,
+          "consumo": 15.0
+        }
+      ],
+      "fuente": "m_lexus_rz",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "lexus-rz.webp",
+        "autor": "Alexander-93",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Lexus_RZ_450e_%28XEBM15%29_1X7A0836.jpg",
+        "titulo": "File:Lexus RZ 450e (XEBM15) 1X7A0836.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "contado",
+      "ventas": 656
+    },
+    {
       "id": "lynk-co-02",
       "marca": "Lynk & Co",
       "modelo": "02",
@@ -3631,8 +3992,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Lynk & Co publica en su web española para la versión Core, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Lynk & Co publishes on its Spanish website for the Core version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Lynk & Co publica en su web española para la versión Core, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Lynk & Co publishes on its Spanish website for the Core version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -3663,6 +4024,94 @@
       },
       "tipoPrecio": "contado",
       "ventas": 478
+    },
+    {
+      "id": "mazda-6e",
+      "marca": "Mazda",
+      "modelo": "6e",
+      "tipo": "BEV",
+      "categoria": "berlina",
+      "plazas": 5,
+      "largo": 4.921,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio de venta recomendado que Mazda da en su web española para la versión 68,8 kWh, sin descuentos.",
+        "en": "It is the recommended price Mazda gives on its Spanish website for the 68,8 kWh version, without discounts."
+      },
+      "versiones": [
+        {
+          "nombre": "68,8 kWh",
+          "precio": 44725,
+          "wltp": 479,
+          "bateria": 68.8,
+          "dc": 165,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 258,
+          "consumo": 16.6
+        }
+      ],
+      "fuente": "m_mazda_6e",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "mazda-6e.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Mazda6e_IMG_6681.jpg",
+        "titulo": "File:Mazda6e IMG 6681.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "tarifa",
+      "ventas": 853
+    },
+    {
+      "id": "mazda-cx-6e",
+      "marca": "Mazda",
+      "modelo": "CX-6e",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.85,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio «desde» que Mazda anuncia en su web española para la versión Takumi 78 kWh. La marca no explica qué promociones lleva dentro.",
+        "en": "It is the “from” price Mazda advertises on its Spanish website for the Takumi 78 kWh version. The brand does not say which promotions it includes."
+      },
+      "versiones": [
+        {
+          "nombre": "Takumi 78 kWh",
+          "precio": 46200,
+          "wltp": 484,
+          "bateria": 78.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 258,
+          "consumo": 18.9
+        }
+      ],
+      "fuente": "m_mazda_cx_6e",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "mazda-cx-6e.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Mazda_CX-6e_IMG_8899.jpg",
+        "titulo": "File:Mazda CX-6e IMG 8899.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "anunciado",
+      "ventas": 561
     },
     {
       "id": "mercedes-cla",
@@ -3702,7 +4151,7 @@
         "autor": "Alexandre Prevot from Nancy, France",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA_250%2B_avec_technologie_EQ_Limited_Edition_(55085144824).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA_250%2B_avec_technologie_EQ_Limited_Edition_%2855085144824%29.jpg",
         "titulo": "File:Mercedes-Benz CLA 250+ avec technologie EQ Limited Edition (55085144824).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -3886,7 +4335,7 @@
         "autor": "M 93",
         "licencia": "CC BY-SA 3.0 de",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLB_250%2B_mit_EQ-Technologie_AMG_Line_(X_244)_%E2%80%93_f_18042026.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLB_250%2B_mit_EQ-Technologie_AMG_Line_%28X_244%29_%E2%80%93_f_18042026.jpg",
         "titulo": "File:Mercedes-Benz GLB 250+ mit EQ-Technologie AMG Line (X 244) – f 18042026.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -3930,7 +4379,7 @@
         "autor": "M 93",
         "licencia": "CC BY-SA 3.0 de",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLC_400_4MATIC_mit_EQ-Technologie_AMG_Line_(X_540)_%E2%80%93_f_12042026.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLC_400_4MATIC_mit_EQ-Technologie_AMG_Line_%28X_540%29_%E2%80%93_f_12042026.jpg",
         "titulo": "File:Mercedes-Benz GLC 400 4MATIC mit EQ-Technologie AMG Line (X 540) – f 12042026.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -3939,6 +4388,193 @@
       },
       "tipoPrecio": "anunciado",
       "ventas": 1501
+    },
+    {
+      "id": "mg-4",
+      "marca": "MG",
+      "modelo": "4",
+      "tipo": "BEV",
+      "categoria": "compacto",
+      "plazas": 5,
+      "largo": 4.287,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "El día de la lectura, la web de MG en España llevaba a la francesa, sin precios españoles. Los datos son los del IDAE.",
+        "en": "On the day we read it, MG’s Spanish website led to the French one, with no Spanish prices. The figures are IDAE’s."
+      },
+      "versiones": [
+        {
+          "nombre": "Premium 64 kWh",
+          "precio": null,
+          "wltp": 452,
+          "bateria": 64.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 190,
+          "consumo": 17.6
+        }
+      ],
+      "fuente": "idae",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "mg-4.webp",
+        "autor": "Corvettec6r",
+        "licencia": "CC BY 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:MG_4_EV.jpg",
+        "titulo": "File:MG 4 EV.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": null,
+      "ventas": 1197
+    },
+    {
+      "id": "mg-4-urban",
+      "marca": "MG",
+      "modelo": "4 Urban",
+      "tipo": "BEV",
+      "categoria": "compacto",
+      "plazas": 5,
+      "largo": 4.395,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio de venta recomendado que MG da en su web española para la versión Comfort 43 kWh, sin descuentos. El dato sale de la nota de prensa de MG España del 28 de abril de 2026, porque su web de ventas no se podía abrir.",
+        "en": "It is the recommended price MG gives on its Spanish website for the Comfort 43 kWh version, without discounts. The figure comes from MG Spain’s press release of 28 April 2026, because its sales website could not be opened."
+      },
+      "versiones": [
+        {
+          "nombre": "Comfort 43 kWh",
+          "precio": 25490,
+          "wltp": 325,
+          "bateria": 43,
+          "dc": 82,
+          "dcMin": 28,
+          "ac": null,
+          "potenciaCv": 150,
+          "consumo": 15.5
+        }
+      ],
+      "fuente": "m_mg_4_urban",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "mg-4-urban.webp",
+        "autor": "Captainmorlypogi1959",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Morris_Garages_MG4_Urban_EV_2026_%281%29.jpg",
+        "titulo": "File:Morris Garages MG4 Urban EV 2026 (1).jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "tarifa",
+      "ventas": null
+    },
+    {
+      "id": "mg-s5",
+      "marca": "MG",
+      "modelo": "S5 EV",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.476,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "El día de la lectura, la web de MG en España llevaba a la francesa, sin precios españoles. Los datos son los del IDAE.",
+        "en": "On the day we read it, MG’s Spanish website led to the French one, with no Spanish prices. The figures are IDAE’s."
+      },
+      "versiones": [
+        {
+          "nombre": "Comfort 49 kWh",
+          "precio": null,
+          "wltp": 370,
+          "bateria": 49.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 170,
+          "consumo": 15.1
+        }
+      ],
+      "fuente": "idae",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "mg-s5.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:MGS5_EV_Automesse_Ludwigsburg_2025_DSC_2557.jpg",
+        "titulo": "File:MGS5 EV Automesse Ludwigsburg 2025 DSC 2557.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": null,
+      "ventas": 680
+    },
+    {
+      "id": "mg-s6",
+      "marca": "MG",
+      "modelo": "S6 EV",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.708,
+      "maletero": 674,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio de venta recomendado que MG da en su web española para la versión Luxury 77 kWh, sin descuentos. El dato sale de la nota de prensa de MG España del 10 de marzo de 2026, porque su web de ventas no se podía abrir.",
+        "en": "It is the recommended price MG gives on its Spanish website for the Luxury 77 kWh version, without discounts. The figure comes from MG Spain’s press release of 10 March 2026, because its sales website could not be opened."
+      },
+      "versiones": [
+        {
+          "nombre": "Luxury 77 kWh",
+          "precio": 45990,
+          "wltp": 530,
+          "bateria": 77,
+          "dc": 144,
+          "dcMin": 38,
+          "ac": 11,
+          "potenciaCv": 244,
+          "consumo": 16.6
+        },
+        {
+          "nombre": "MGS6 EV Dual Motor AWD",
+          "precio": 48990,
+          "wltp": 485,
+          "bateria": 77,
+          "dc": 144,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 361,
+          "consumo": null
+        }
+      ],
+      "fuente": "m_mg_s6",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "mg-s6.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:MG_S6_EV_IMG_8377.jpg",
+        "titulo": "File:MG S6 EV IMG 8377.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "tarifa",
+      "ventas": null
     },
     {
       "id": "mini-aceman",
@@ -3951,8 +4587,8 @@
       "maletero": 300,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que MINI publica en su web española para la versión E, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price MINI publishes on its Spanish website for the E version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que MINI publica en su web española para la versión E, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price MINI publishes on its Spanish website for the E version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4018,7 +4654,7 @@
         "autor": "Damian B Oh",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:MINI_J01_Cooper_SE_Favoured_Blazing_Blue_(6).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:MINI_J01_Cooper_SE_Favoured_Blazing_Blue_%286%29.jpg",
         "titulo": "File:MINI J01 Cooper SE Favoured Blazing Blue (6).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -4043,8 +4679,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que MINI publica en su web española para la versión E, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price MINI publishes on its Spanish website for the E version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que MINI publica en su web española para la versión E, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price MINI publishes on its Spanish website for the E version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4110,7 +4746,7 @@
         "autor": "Alexander Migl",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Nissan_Leaf_(ZE2)_IMG_8770.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Nissan_Leaf_%28ZE2%29_IMG_8770.jpg",
         "titulo": "File:Nissan Leaf (ZE2) IMG 8770.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -4169,6 +4805,50 @@
       "ventas": 1009
     },
     {
+      "id": "omoda-5",
+      "marca": "Omoda",
+      "modelo": "5 EV",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.424,
+      "maletero": 442,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "La web española de Omoda solo dice «ahorra hasta 9600 euros», sin dar el precio del que se parte. Autonomía y batería son las que publica la marca.",
+        "en": "Omoda’s Spanish website only says “save up to €9,600”, without the price it starts from. Range and battery are the brand’s own figures."
+      },
+      "versiones": [
+        {
+          "nombre": "61 kWh",
+          "precio": null,
+          "wltp": 430,
+          "bateria": 61,
+          "dc": 130,
+          "dcMin": null,
+          "ac": 10.3,
+          "potenciaCv": 211,
+          "consumo": 15.9
+        }
+      ],
+      "fuente": "m_omoda_5",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "omoda-5.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Omoda_E5_IMG_8105.jpg",
+        "titulo": "File:Omoda E5 IMG 8105.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": null,
+      "ventas": 1024
+    },
+    {
       "id": "opel-astra",
       "marca": "Opel",
       "modelo": "Astra Electric",
@@ -4203,11 +4883,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "opel-astra.webp",
-        "autor": "Alexander-93",
+        "autor": "Alexander Migl (Alexander-93)",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Opel_Astra_L_Electric_Automesse_Ludwigsburg_2023_1X7A0049.jpg",
-        "titulo": "File:Opel Astra L Electric Automesse Ludwigsburg 2023 1X7A0049.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2026_Opel_Astra_L_IMG_7563.jpg",
+        "titulo": "File:2026 Opel Astra L IMG 7563.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -4251,11 +4931,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "opel-combo.webp",
-        "autor": "Alexander Migl",
-        "licencia": "CC BY-SA 4.0",
-        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Opel_Combo-e_Auto_Zuerich_2021_IMG_0054.jpg",
-        "titulo": "File:Opel Combo-e Auto Zuerich 2021 IMG 0054.jpg",
+        "autor": "M 93",
+        "licencia": "CC BY-SA 3.0 de",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.es",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Opel_Combo_1.5_Diesel_Edition_%28V,_Facelift%29_%E2%80%93_f_04112025.jpg",
+        "titulo": "File:Opel Combo 1.5 Diesel Edition (V, Facelift) – f 04112025.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -4443,11 +5123,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "opel-mokka.webp",
-        "autor": "JoachimKohler-HB",
-        "licencia": "CC BY-SA 4.0",
-        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Opel_Mokka_e_im_Emsland_(2022).jpg",
-        "titulo": "File:Opel Mokka e im Emsland (2022).jpg",
+        "autor": "M 93",
+        "licencia": "CC BY-SA 3.0 de",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.es",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Opel_Mokka_Electric_Edition_%28B,_Facelift%29_%E2%80%93_f_12102025.jpg",
+        "titulo": "File:Opel Mokka Electric Edition (B, Facelift) – f 12102025.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -4471,8 +5151,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 156, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 156 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 156, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 156 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4519,8 +5199,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 136, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 136 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 136, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 136 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4567,8 +5247,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 210, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 210 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 210, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 210 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4615,8 +5295,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 156, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 156 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 156, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 156 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4635,11 +5315,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "peugeot-e-308.webp",
-        "autor": "Alexander-93",
+        "autor": "Alexander Migl (Alexander-93)",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Peugeot_e-308_Auto_Zuerich_2023_1X7A1207.jpg",
-        "titulo": "File:Peugeot e-308 Auto Zuerich 2023 1X7A1207.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2025_Peugeot_e-308_Auto_Zuerich_2025_DSC_3384.jpg",
+        "titulo": "File:2025 Peugeot e-308 Auto Zuerich 2025 DSC 3384.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -4663,8 +5343,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 210, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 210 version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Style 210, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Peugeot publishes on its Spanish website for the Style 210 version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4711,8 +5391,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Allure Standard, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Peugeot publishes on its Spanish website for the Allure Standard version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Peugeot publica en su web española para la versión Allure Standard, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Peugeot publishes on its Spanish website for the Allure Standard version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -4731,11 +5411,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "peugeot-e-rifter.webp",
-        "autor": "Alexander-93",
+        "autor": "Alexander Migl (Alexander-93)",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Peugeot_e-Rifter_Automesse_Ludwigsburg_2023_1X7A0046.jpg",
-        "titulo": "File:Peugeot e-Rifter Automesse Ludwigsburg 2023 1X7A0046.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2024_Peugeot_Rifter_IMG_9556.jpg",
+        "titulo": "File:2024 Peugeot Rifter IMG 9556.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -4789,7 +5469,7 @@
         "autor": "Alexander-93",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Polestar_2_(Facelift)_IMG_9469.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Polestar_2_%28Facelift%29_IMG_9469.jpg",
         "titulo": "File:Polestar 2 (Facelift) IMG 9469.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -4899,7 +5579,7 @@
         "autor": "Alexander Migl",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Polestar_4_DSC_8232_(cropped).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Polestar_4_DSC_8232_%28cropped%29.jpg",
         "titulo": "File:Polestar 4 DSC 8232 (cropped).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -4991,7 +5671,7 @@
         "autor": "Alexander-93",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_(XAB)_IMG_2425.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_%28XAB%29_IMG_2425.jpg",
         "titulo": "File:Porsche Macan (XAB) IMG 2425.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -5068,8 +5748,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Renault anuncia «desde 26.673 €» con la misma fórmula que el R5 (financiando, 800 € de certificado de ahorro energético (CAE) y promociones). Usamos el precio sin promociones de la página: 30.305 €.",
-        "en": "Renault advertises “from €26,673” on the same terms as the R5 (finance, €800 of CAE and promotions). We use the price without promotions from the page: €30,305."
+        "es": "El anuncio dice 26.673 €, pero es para quien financia y cuenta con 800 € del CAE, el certificado de ahorro energético. La tarifa sin promociones de la misma web, la que comparamos, son 30.305 €.",
+        "en": "The advert says €26,673, but that is with finance and counts €800 of CAE, the energy-saving certificate. The list price without promotions on the same site, which is the one we compare, is €30,305."
       },
       "versiones": [
         {
@@ -5427,7 +6107,7 @@
         "autor": "Ssu",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:2026_Skoda_Epiq,_white_(1).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2026_Skoda_Epiq,_white_%281%29.jpg",
         "titulo": "File:2026 Skoda Epiq, white (1).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -5475,7 +6155,7 @@
         "autor": "Matti Blume",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Skoda_Peaq,_Auto_2026,_Zurich_(20261104-P1099091).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Skoda_Peaq,_Auto_2026,_Zurich_%2820261104-P1099091%29.jpg",
         "titulo": "File:Skoda Peaq, Auto 2026, Zurich (20261104-P1099091).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -5618,6 +6298,61 @@
       "ventas": 216
     },
     {
+      "id": "suzuki-e-vitara",
+      "marca": "Suzuki",
+      "modelo": "e Vitara",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.275,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio de venta recomendado que Suzuki da en su web española para la versión S2 49 kWh, sin descuentos. Es el precio que la web tacha: el rebajado, 28 730 euros, resta 3375 del Plan Auto+ y la promoción de la marca.",
+        "en": "It is the recommended price Suzuki gives on its Spanish website for the S2 49 kWh version, without discounts. It is the crossed-out price on the website: the reduced one, €28,730, deducts €3,375 of Plan Auto+ and the brand’s promotion."
+      },
+      "versiones": [
+        {
+          "nombre": "S2 49 kWh",
+          "precio": 35605,
+          "wltp": 344,
+          "bateria": 49,
+          "dc": null,
+          "dcMin": 45,
+          "ac": 11,
+          "potenciaCv": 144,
+          "consumo": 14.9
+        },
+        {
+          "nombre": "e VITARA S2 61 kWh",
+          "precio": 40105,
+          "wltp": 426,
+          "bateria": 61,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": null,
+          "consumo": null
+        }
+      ],
+      "fuente": "m_suzuki_e_vitara",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "suzuki-e-vitara.webp",
+        "autor": "IXTA9839",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Suzuki_e_Vitara_in_Hamamatsu_Sta_front.jpg",
+        "titulo": "File:Suzuki e Vitara in Hamamatsu Sta front.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "tarifa",
+      "ventas": null
+    },
+    {
       "id": "tesla-model-3",
       "marca": "Tesla",
       "modelo": "Model 3",
@@ -5669,7 +6404,7 @@
       "categoria": "suv",
       "plazas": 5,
       "largo": 4.79,
-      "maletero": 2118,
+      "maletero": null,
       "listaBlanca": {
         "nombre": "TESLA Model Y Juniper",
         "montaje": true,
@@ -5688,7 +6423,7 @@
           "dc": 175,
           "ac": null,
           "potenciaCv": null,
-          "consumo": null,
+          "consumo": 14.0,
           "dcMin": null
         }
       ],
@@ -5708,6 +6443,98 @@
       },
       "tipoPrecio": null,
       "ventas": 6166
+    },
+    {
+      "id": "toyota-bz4x",
+      "marca": "Toyota",
+      "modelo": "bZ4X",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.69,
+      "maletero": 452,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio al contado que Toyota publica en su web española para la versión Advance 73 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Toyota publishes on its Spanish website for the Advance 73 kWh version, including its own promotion. The note does not say it deducts Plan Auto+."
+      },
+      "versiones": [
+        {
+          "nombre": "Advance 73 kWh",
+          "precio": 38875.02,
+          "wltp": 569,
+          "bateria": 73,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 227,
+          "consumo": 13.9
+        }
+      ],
+      "fuente": "m_toyota_bz4x",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "toyota-bz4x.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2026_Toyota_bZ4X_IMG_6993.jpg",
+        "titulo": "File:2026 Toyota bZ4X IMG 6993.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "contado",
+      "ventas": 1227
+    },
+    {
+      "id": "toyota-chr-plus",
+      "marca": "Toyota",
+      "modelo": "C-HR+",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.53,
+      "maletero": 416,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "Es el precio al contado que Toyota publica en su web española para la versión Advance 77 kWh, con la promoción de la marca. La nota no dice que reste el Plan Auto+. Toyota da además un PVP recomendado más bajo, 34 875 euros, ligado a su financiación.",
+        "en": "It is the cash price Toyota publishes on its Spanish website for the Advance 77 kWh version, including its own promotion. The note does not say it deducts Plan Auto+. Toyota also gives a lower recommended price, €34,875, tied to its finance."
+      },
+      "versiones": [
+        {
+          "nombre": "Advance 77 kWh",
+          "precio": 36375,
+          "wltp": 607,
+          "bateria": 77,
+          "dc": 150,
+          "dcMin": 28,
+          "ac": null,
+          "potenciaCv": 224,
+          "consumo": 13.4
+        }
+      ],
+      "fuente": "m_toyota_chr_plus",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "toyota-chr-plus.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Toyota_C-HR%2B_IMG_7001.jpg",
+        "titulo": "File:Toyota C-HR+ IMG 7001.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "contado",
+      "ventas": 4360,
+      "bateriaNota": {
+        "es": "bruta",
+        "en": "gross"
+      }
     },
     {
       "id": "volvo-ec40",
@@ -6030,8 +6857,8 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Volkswagen publica 47 325,52 euros para la versión e-Motion de 7 plazas, con su descuento y solo si financias con la marca. La nota no resta el Plan Auto+.",
-        "en": "Volkswagen publishes €47,325.52 for the seven-seat e-Motion version, with its discount and only with its own finance. The note does not deduct Plan Auto+."
+        "es": "Volkswagen publica 47 325,52 euros para la versión e-Motion de 7 plazas, con su descuento y solo si financias con la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "Volkswagen publishes €47,325.52 for the seven-seat e-Motion version, with its discount and only with its own finance. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -6101,7 +6928,7 @@
         "autor": "Y.Leclercq",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Cross_au_Mondial_de_l%27Auto_2026_(01).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Cross_au_Mondial_de_l%27Auto_2026_%2801%29.jpg",
         "titulo": "File:Volkswagen ID. Cross au Mondial de l'Auto 2026 (01).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -6245,7 +7072,7 @@
         "autor": "Dennis Elzinga",
         "licencia": "CC BY 2.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by/2.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_ID.4_Pro_(Netherlands)_front_view.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_ID.4_Pro_%28Netherlands%29_front_view.jpg",
         "titulo": "File:2020 Volkswagen ID.4 Pro (Netherlands) front view.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -6290,11 +7117,11 @@
       "leido": "2026-12-13",
       "foto": {
         "file": "vw-id7.webp",
-        "autor": "Alexander-93",
+        "autor": "Alexander Migl (Alexander-93)",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.7_IAA_2023_1X7A0375.jpg",
-        "titulo": "File:Volkswagen ID.7 IAA 2023 1X7A0375.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.7_Tourer_IMG_4190.jpg",
+        "titulo": "File:Volkswagen ID.7 Tourer IMG 4190.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
           "en": "three-quarter front view"
@@ -6352,7 +7179,7 @@
         "autor": "Alexander-93",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:XPeng_G6_(2025)_IAA_2025_DSC_2057.jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:XPeng_G6_%282025%29_IAA_2025_DSC_2057.jpg",
         "titulo": "File:XPeng G6 (2025) IAA 2025 DSC 2057.jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",
@@ -6469,8 +7296,8 @@
       "maletero": 539,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Zeekr publica en su web española para la versión Core, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Zeekr publishes on its Spanish website for the Core version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Zeekr publica en su web española para la versión Core, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Zeekr publishes on its Spanish website for the Core version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -6513,8 +7340,8 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Es el precio al contado que Zeekr publica en su web española para la versión Core, con la promoción de la marca. La nota no resta el Plan Auto+.",
-        "en": "It is the cash price Zeekr publishes on its Spanish website for the Core version, including its own promotion. The note does not deduct Plan Auto+."
+        "es": "Es el precio al contado que Zeekr publica en su web española para la versión Core, con la promoción de la marca. La nota no dice que reste el Plan Auto+.",
+        "en": "It is the cash price Zeekr publishes on its Spanish website for the Core version, including its own promotion. The note does not say it deducts Plan Auto+."
       },
       "versiones": [
         {
@@ -6536,7 +7363,7 @@
         "autor": "User3204",
         "licencia": "CC BY-SA 4.0",
         "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "pagina": "https://commons.wikimedia.org/wiki/File:2023_Zeekr_X_(front).jpg",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2023_Zeekr_X_%28front%29.jpg",
         "titulo": "File:2023 Zeekr X (front).jpg",
         "alt": {
           "es": "vista delantera de tres cuartos",

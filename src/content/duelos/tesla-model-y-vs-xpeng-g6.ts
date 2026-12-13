@@ -9,6 +9,7 @@ export default duelo({ a: 'tesla-model-y', b: 'xpeng-g6', order: 6,
   faqs: (h, a, b) => [
     { q: '¿El Tesla Model Y y el Xpeng G6 tienen la misma ayuda?', a: `Con un precio sin IVA de hasta 35 000 euros, sí: 4050 euros para un particular, el 90 % del máximo. Entre 35 000 y 45 000 baja a 3600. Los dos suman el 15 % por montarse en la UE y ninguno el 10 % de la batería europea.` },
     { q: '¿Cuál tiene más maletero, el Model Y o el G6?', a: 'No se puede decidir con los datos publicados. Tesla da 2118 litros, pero con los asientos traseros plegados, y la página española del G6 que hemos leído no da la cifra. Lleva tu equipaje al concesionario y compruébalo en los dos.' },
+    { q: '¿Cuál gasta menos, el Model Y o el Xpeng G6?', a: `El Tesla: ${h.num(a.v.consumo!, 1)} kWh/100 km WLTP, según su web española, frente a ${h.num(b.v.consumo!, 1)} del G6 en la base del IDAE. En un año de 15 000 km son unos ${h.num((b.v.consumo! - a.v.consumo!) * 150)} kWh. Aun así el Xpeng homologa más kilómetros con una carga, porque monta una batería de ${h.num(b.v.bateria!, 1)} kWh.` },
   ],
   body: (h, a, b) => `
 <h2>Tesla Model Y vs Xpeng G6 en el tramo de la ayuda</h2>

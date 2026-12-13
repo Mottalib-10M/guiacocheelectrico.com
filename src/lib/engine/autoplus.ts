@@ -73,6 +73,7 @@ export function calculoCompra(o: { precioConIva: number; descuentoSinIva: number
 export type Categoria = 'urbano' | 'compacto' | 'suv' | 'berlina' | 'monovolumen';
 export interface Version { nombre: string; precio: number | null; wltp: number; bateria: number | null; dc: number | null; ac: number | null; potenciaCv: number | null;
   /** Minutos del 10 al 80 % en carga rápida, según la marca. */ dcMin?: number | null;
+  /** Solo si la Lista Blanca distingue esta versión (Kia EV2 LR) : sustituye a la del modelo. */ bateriaUE?: boolean;
   /** kWh/100 km, WLTP combinado (marca o base de datos del IDAE). */ consumo?: number | null }
 export interface Modelo {
   id: string; marca: string; modelo: string; tipo: Tipo; categoria: Categoria;
@@ -103,7 +104,7 @@ export const maxAutonomia = (m: Modelo) => m.versiones.reduce((a, b) => (b.wltp 
 /** Ayuda de un particular para una versión, sobre el precio anunciado sin ayudas. Descuento extra 0 por defecto : el precio
  *  anunciado por la marca ya suele incluir su promoción (y con ella el descuento de 1 000 € del art. 8.3.b.5º). */
 export function ayudaVersion(m: Modelo, v: Version, comprador: Comprador = 'particular', descuento = 0) {
-  return calculoCompra({ precioConIva: v.precio ?? 0, descuentoSinIva: descuento, tipo: m.tipo, montajeUE: !!m.listaBlanca?.montaje, bateriaUE: !!m.listaBlanca?.bateria, comprador, plazas: m.plazas ?? undefined });
+  return calculoCompra({ precioConIva: v.precio ?? 0, descuentoSinIva: descuento, tipo: m.tipo, montajeUE: !!m.listaBlanca?.montaje, bateriaUE: v.bateriaUE ?? !!m.listaBlanca?.bateria, comprador, plazas: m.plazas ?? undefined });
 }
 
 export type Orden = 'precio' | 'autonomia' | 'neto' | 'eurkm';

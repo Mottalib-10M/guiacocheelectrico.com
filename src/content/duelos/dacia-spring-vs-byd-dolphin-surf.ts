@@ -9,6 +9,7 @@ export default duelo({ a: 'dacia-spring', b: 'byd-dolphin-surf', order: 10,
   faqs: (h, a, b) => [
     { q: '¿Es más barato el Dacia Spring que el BYD Dolphin Surf?', a: `Sin ayudas ni financiación, no: ${h.eur(a.precio)} de tarifa el Spring Extreme y ${h.eur(b.precio)} el Dolphin Surf Active, con su promoción. El Spring solo baja a 11 559 euros si financias con Dacia y cuentas con una ayuda que hoy está en lista de espera.` },
     { q: '¿Cuál va mejor por autovía, el Spring o el Dolphin Surf?', a: `Ninguno brilla: ${h.num(a.v.potenciaCv!)} y ${h.num(b.v.potenciaCv!)} CV con baterías de ciudad. El Spring necesita el cargador rápido opcional de 40 kW para salir de viaje, y BYD no publica la potencia de carga rápida de la versión Active. Para autovía frecuente, sube un escalón.` },
+    { q: '¿Qué maletero tienen el Dacia Spring y el BYD Dolphin Surf?', a: `El mismo número: ${h.num(a.m.maletero!)} litros declara cada marca. También coinciden en las cuatro plazas. La diferencia está en el largo, ${h.num(a.m.largo!, 2)} metros el Dacia y ${h.num(b.m.largo!, 2)} el BYD, casi treinta centímetros que el segundo emplea sobre todo en el habitáculo. Siéntate detrás en los dos antes de elegir.` },
   ],
   body: (h, a) => `
 <h2>Dacia Spring vs BYD Dolphin Surf, oferta contra oferta</h2>

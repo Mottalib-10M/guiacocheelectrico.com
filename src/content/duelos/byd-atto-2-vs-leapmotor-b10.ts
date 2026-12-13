@@ -9,6 +9,7 @@ export default duelo({ a: 'byd-atto-2', b: 'leapmotor-b10', order: 12,
   faqs: (h, a, b) => [
     { q: '¿Cuál carga antes, el Atto 2 o el B10?', a: `Leapmotor da ${h.num(b.v.dcMin!)} minutos del 10 al 80 % para el B10. BYD no publica ese tiempo para el Atto 2 Comfort en la página española que leímos. Pídelo con la potencia máxima, porque es el dato que cambia un viaje.` },
     { q: '¿Cuál sale más barato por kilómetro de autonomía?', a: `Casi empatan: ${h.eur(a.precio / a.v.wltp, 0)} por kilómetro WLTP el Atto 2 y ${h.eur(b.precio / b.v.wltp, 0)} el B10, con los precios sin ayudas. El B10 es más barato en total; el Atto 2 te da más kilómetros por lo que pagas de más.` },
+    { q: '¿Cuál es mejor para una familia, el Atto 2 o el B10?', a: `Depende de lo que lleves. Con tres personas detrás, el B10, que mide ${h.num(b.m.largo!, 2)} metros. Con carrito y maletas van casi igual: ${h.num(a.m.maletero!)} litros el BYD y ${h.num(b.m.maletero!)} el Leapmotor. Si sois cinco y viajáis, el C10 de Leapmotor cuesta ${h.eur(h.M.entrada(h.M.modelo('leapmotor-c10')).precio!)} y es más grande que los dos.` },
   ],
   body: (h, a, b) => `
 <h2>BYD Atto 2 vs Leapmotor B10 por dentro</h2>

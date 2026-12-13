@@ -32,7 +32,7 @@ export default defineGuide({
 ${tabla(h)}
 <h2>Qué declara exactamente el fabricante</h2>
 <p>Para el 15 %, que el montaje y la terminación final previa a la venta se hacen en al menos una instalación industrial de la UE. Para el 10 %, que al menos el ensamblaje de los conjuntos de baterías se hace en la UE; en un eléctrico puro, además, que celdas, módulos o conjunto no vienen del mayor proveedor extranjero de la UE según la Comisión Europea, y que el mercurio de la batería está muy por debajo del máximo del reglamento europeo de baterías.</p>
-<h2>Quién tiene las dos declaraciones, quién una y quién ninguna</h2>
+<h2>Coches eléctricos fabricados en Europa: dos declaraciones, una o ninguna</h2>
 <p>Con las dos declaraciones hay ${h.num(enLista(h, true).length)} modelos. Solo con el montaje, sin batería europea: ${enLista(h, false).map((m) => h.a(m.id, h.M.nombre(m))).join(', ')}. Entre los más buscados que no figuran en la versión del ${h.date(h.P.autoplus.listaBlancaFecha)} están ${fuera(h).join(', ')}.</p>
 <h2>Un mismo nombre, varias líneas</h2>
 <p>La lista separa años modelo y variantes, y algunas marcas aparecen dos veces, una para la Península y otra para Canarias. Si tu coche no aparece con su nombre comercial, busca por la marca y pregunta al concesionario cuál es la línea que corresponde a tu unidad: es la que consultará la aplicación del Ministerio.</p>`,

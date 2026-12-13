@@ -54,7 +54,7 @@ const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-ele
       <datalist id="modelos">{todos.map((m) => <option value={M.nombre(m)} data-href={hrefModelo(m.id, lang)} />)}</datalist>
     </form>
     <div data-resultat class="mt-4">
-      <div class="pastillas" data-chrome>{presupuestos.map((g) => <a href={`${catalogo}?max=${g}`}>{es ? 'Hasta' : 'Up to'} {M.eur(g, lang)}</a>)}<a href={catalogo}>{es ? `Los ${M.MODELOS.length} modelos` : `All ${M.MODELOS.length} models`}</a></div>
+      <div class="pastillas" data-chrome>{presupuestos.map((g) => <a data-lien-outil href={`${catalogo}?max=${g}`}>{es ? 'Hasta' : 'Up to'} {M.eur(g, lang)}</a>)}<a href={catalogo}>{es ? `Los ${M.MODELOS.length} modelos` : `All ${M.MODELOS.length} models`}</a></div>
       <div class="herramientas mt-4" data-chrome>
         <a href={route('plan-auto-plus', lang)}><strong>{es ? 'Calculadora del Plan Auto+' : 'Plan Auto+ calculator'}</strong><small>{es ? 'Cuánto te corresponde por tu coche y qué pasa con los fondos' : 'What your car would be due, and where the money stands'}</small></a>
         <a href={route('comparar', lang)}><strong>{es ? 'Tu duelo' : 'Your head-to-head'}</strong><small>{es ? 'Dos o tres coches cara a cara, los que tú elijas' : 'Two or three cars side by side, the ones you pick'}</small></a>
@@ -62,15 +62,15 @@ const guias = ['plan-auto-plus', 'precio-coche-electrico', 'autonomia-coches-ele
     </div>
   </Marco></Fragment>
   <section class="mt-4" aria-labelledby="buscados"><div class="cabecera-seccion"><h2 id="buscados" class="text-2xl font-bold">{es ? 'Los coches eléctricos más buscados' : 'The most searched electric cars'}</h2><a href={catalogo}>{es ? 'Todos los modelos' : 'Every model'}</a></div>
-    <div class="rejilla corta" data-chrome>{buscados.map((m, i) => <TarjetaModelo m={m} lang={lang} eager={i < 4} />)}</div></section>
+    <div class="rejilla corta">{buscados.map((m, i) => <TarjetaModelo m={m} lang={lang} eager={i < 4} />)}</div></section>
   <section class="mt-10" aria-labelledby="baratos"><div class="cabecera-seccion"><h2 id="baratos" class="text-2xl font-bold">{es ? 'Los más baratos, sin contar ayudas' : 'The cheapest, before grants'}</h2><a href={route('coches-electricos-baratos', lang)}>{es ? 'Más coches baratos' : 'More cheap cars'}</a></div>
-    <div class="rejilla corta" data-chrome>{baratos.map((m) => <TarjetaModelo m={m} lang={lang} />)}</div></section>
+    <div class="rejilla corta">{baratos.map((m) => <TarjetaModelo m={m} lang={lang} />)}</div></section>
   <section class="mt-10" aria-labelledby="necesidad"><h2 id="necesidad" class="mb-4 text-2xl font-bold">{es ? '¿Para qué lo quieres?' : 'What do you need it for?'}</h2>
-    <div class="necesidades" data-chrome>{NECESIDADES.map(([id, foto, a, b]) => <a class="necesidad" href={route(id, lang)}><img src={`/fotos/480/${M.modelo(foto).foto.file}`} width="480" height="270" alt="" loading="lazy" decoding="async" /><strong>{es ? a : b}</strong><small>{pageById(id)?.[lang]?.card}</small></a>)}</div></section>
+    <div class="necesidades">{NECESIDADES.map(([id, foto, a, b]) => <a class="necesidad" href={route(id, lang)}><img src={`/fotos/480/${M.modelo(foto).foto.file}`} width="480" height="270" alt="" loading="lazy" decoding="async" /><strong>{es ? a : b}</strong><small>{pageById(id)?.[lang]?.card}</small></a>)}</div></section>
   <section class="mt-10" aria-labelledby="duelos"><div class="cabecera-seccion"><h2 id="duelos" class="text-2xl font-bold">{es ? 'Duelos entre los más buscados' : 'Popular models head to head'}</h2><a href={route('comparar', lang)}>{es ? 'Todos los duelos' : 'All comparisons'}</a></div>
-    <div class="duelos corta" data-chrome>{duelos.slice(0, 6).map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>
+    <div class="duelos corta">{duelos.slice(0, 6).map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>
   <section class="mt-10" aria-labelledby="marcas"><h2 id="marcas" class="mb-4 text-2xl font-bold">{es ? 'Por marca' : 'By brand'}</h2>
-    <div class="pastillas" data-chrome>{marcas.map(([mk, h, n]) => <a href={h}>{mk}<span class="ml-1.5 font-normal text-navy-700">{n}</span></a>)}</div></section>
+    <div class="pastillas">{marcas.map(([mk, h, n]) => <a href={h}>{mk}<span class="ml-1.5 font-normal text-navy-700">{n}</span></a>)}</div></section>
   <section class="mt-10" aria-labelledby="guias"><h2 id="guias" class="mb-2 text-2xl font-bold">{es ? 'Antes de firmar' : 'Before you sign'}</h2>
     <ul class="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2" data-chrome>{guias.map((id) => <li class="border-b border-navy-200"><a href={route(id, lang)} class="block py-2.5"><span class="font-semibold text-accent-600 underline underline-offset-4">{label(id, lang)}</span>{pageById(id) && <span class="block text-sm text-navy-700">{pageById(id)![lang]!.card}</span>}</a></li>)}</ul></section>
   <Clamp text={x.resume(H)} lang={lang} id="clamp-home" sentences={2} class="mt-10" />

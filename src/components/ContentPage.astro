@@ -48,20 +48,19 @@ const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.
     {page.tipo === 'comparar' && <TuDuelo client:load lang={lang} inicio={['tesla-model-3', 'byd-seal']} escritos={escritos(lang)} enlaces={enlaces} />}
     {page.tipo === 'duelo' && (
       <div data-resultat><Cara ms={ms} lang={lang} enlaces={enlaces} /></div>
-      <form action={route('comparar', lang)} method="get" class="m-0 mt-4 border-t border-navy-200 pt-4"><input type="hidden" name="a" value={ms[0].id} /><input type="hidden" name="b" value={ms[1].id} />
-        <label for="tercero" class="block text-sm font-semibold">{es ? 'Añade un tercer coche' : 'Add a third car'}</label>
-        <div class="mt-1 flex max-w-xl gap-2"><select id="tercero" name="c" required class="campo !mt-0 min-w-0 flex-1"><option value="">{es ? 'Elige un coche' : 'Pick a car'}</option>{M.MODELOS.filter((m) => !page.duelo!.includes(m.id)).sort((a, b) => M.nombre(a).localeCompare(M.nombre(b), 'es')).map((m) => <option value={m.id}>{M.nombre(m)}</option>)}</select><button class="boton !px-4">{es ? 'Comparar' : 'Compare'}</button></div></form>
+      <p class="m-0 mt-4"><a href={`${route('comparar', lang)}?a=${ms[0].id}&b=${ms[1].id}`} data-lien-outil class="boton inline-block no-underline">{es ? 'Añadir un tercer coche o cambiar uno' : 'Add a third car or swap one'}</a></p>
     )}
+    {page.tipo === 'catalogo' && <Clamp text={x.resume(H)} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}
     {(page.tipo === 'lista' || page.tipo === 'catalogo') && <RejillaModelos ms={ms} lang={lang} orden={page.orden} catalogo={page.tipo === 'catalogo'} eager />}
   </Marco></Fragment>
-  <Clamp text={exempleEnLigne(x.resume(H), '', lang)} lang={lang} id={`clamp-${page.id}`} sentences={page.tipo === 'duelo' ? 2 : 1} class="mb-3 mt-2" />
+  {page.tipo !== 'catalogo' && <Clamp text={exempleEnLigne(x.resume(H), '', lang)} lang={lang} id={`clamp-${page.id}`} sentences={page.tipo === 'duelo' ? 2 : 1} class="mb-3 mt-2" />}
   {page.tipo === 'duelo' && <article class="mt-8 space-y-10">
     <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Veredicto, según los datos' : 'Verdict, from the figures'}</h2><Veredicto ms={ms} lang={lang} /></section>
     <section><h2 class="mb-3 text-2xl font-bold">{es ? `${uneNombres(ms, lang)}, dato a dato` : `${uneNombres(ms, lang)}, figure by figure`}</h2><Tabla ms={ms} lang={lang} />
       <p class="mt-2 text-sm text-navy-700">{es ? 'Versiones más baratas con precio publicado. Datos de la web española de cada marca, completados con la base del IDAE' : 'Cheapest versions with a published price. Figures from each brand’s Spanish website, completed with the IDAE database'} ({ms.map((m, i) => <>{i > 0 && ', '}<a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{m.marca}</a>{` (${M.fecha(m.leido, lang)})`}</>)}){es ? '; matriculaciones según motor.es.' : '; registrations from motor.es.'}</p></section>
     <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Para quién es cada uno' : 'Who each one is for'}</h2><ParaQuien ms={ms} lang={lang} /></section>
   </article>}
-  {otrosDuelos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><h2 id="duelos" class="mb-4 text-2xl font-bold">{page.tipo === 'comparar' ? (es ? 'Duelos que ya hemos escrito' : 'Comparisons already written up') : page.tipo === 'duelo' ? (es ? 'Otros duelos' : 'Other comparisons') : (es ? 'Duelos de la marca' : 'Head to head')}</h2><div class="duelos" data-chrome>{otrosDuelos.map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>}
+  {otrosDuelos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><h2 id="duelos" class="mb-4 text-2xl font-bold">{page.tipo === 'comparar' ? (es ? 'Duelos que ya hemos escrito' : 'Comparisons already written up') : page.tipo === 'duelo' ? (es ? 'Otros duelos' : 'Other comparisons') : (es ? 'Duelos de la marca' : 'Head to head')}</h2><div class="duelos">{otrosDuelos.map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>}
   <p data-chrome class="mt-8 text-sm text-navy-700">{ui.editore[0]}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.editore[1]} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
   <div slot="fond" set:html={x.body(H)} />
 </PageLayout>

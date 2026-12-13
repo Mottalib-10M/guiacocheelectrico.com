@@ -16,7 +16,7 @@ const presupuestos = [20000, 25000, 30000, 35000, 40000, 50000, 60000].filter((g
 const kms = [300, 400, 500, 600].filter((g) => ms.some((m) => M.entrada(m).wltp >= g) && ms.some((m) => M.entrada(m).wltp < g));
 const cats = (Object.keys(CAT) as M.Categoria[]).filter((c) => ms.some((m) => m.categoria === c));
 const marcas = [...new Set(ms.map((m) => m.marca))].sort((a, b) => a.localeCompare(b, 'es'));
-const muchos = ms.length > 5;
+const muchos = ms.length > 4;
 ---
 <div data-rejilla data-orden={orden}>
   {muchos && <form data-filtros onsubmit="return false" class:list={['filtros', { seis: catalogo }]} aria-label={es ? 'Filtrar y ordenar los modelos' : 'Filter and sort the models'}>
@@ -31,8 +31,8 @@ const muchos = ms.length > 5;
   </form>}
   <div data-resultat aria-live="polite" class="mt-4"><p class="text-base font-semibold text-navy-900"><span data-cuenta>{es ? `${lista.length} modelos` : `${lista.length} models`}</span></p>
   <p data-nada hidden class="mt-2 text-navy-900">{es ? 'Ningún modelo cumple todo. Sube el precio o baja la autonomía.' : 'No model meets every filter. Raise the price or lower the range.'}</p></div>
-  <div class="rejilla mt-3" data-tarjetas data-chrome data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} eager={eager && i < 4} />)}</div>
-  <p class="mt-4 text-sm text-navy-700" data-chrome>{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca; autonomía WLTP combinada de esa misma versión. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website; combined WLTP range of that same version. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
+  <div class="rejilla mt-3" data-tarjetas data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} eager={eager && i < 4} />)}</div>
+  <p class="mt-4 text-sm text-navy-700">{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca; autonomía WLTP combinada de esa misma versión. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website; combined WLTP range of that same version. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
 </div>
 <script>
   import { limpiar } from '../lib/texto';

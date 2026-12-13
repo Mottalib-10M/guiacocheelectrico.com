@@ -31,7 +31,7 @@ const ficha = tieneFicha(m.id, lang);
       <table class="ficha-datos mt-1"><caption class="sr-only">{M.nombre(m)}</caption><tbody>{[[es ? 'Tipo' : 'Type', CAT[m.categoria][lang]], ...datosDe(m, lang)].map(([k, x]) => <tr><th scope="row">{k}</th><td class={x === NP(lang) ? '!font-normal text-navy-700' : undefined}>{x}</td></tr>)}</tbody></table>
       <p class="mt-2 text-navy-800">{m.precioNota[lang]} <a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{es ? `Web de ${m.marca}` : `${m.marca} website`}</a>, {es ? 'leída el' : 'read on'} {M.fecha(m.leido, lang)}.</p>
       <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-semibold">{ficha && <a href={route(m.id, lang)} class="text-accent-600 underline">{es ? 'Ver la ficha' : 'Open its page'}</a>}<a href={`${route('comparar', lang)}?a=${m.id}`} class="text-accent-600 underline">{es ? 'Comparar con otro' : 'Compare with another'}</a></p>
-      <p class="mt-2 text-xs text-navy-700">{es ? 'Foto' : 'Photo'}: {f.autor}, <a href={f.licenciaUrl} rel="nofollow noopener" target="_blank" class="underline">{f.licencia}</a>, <a href={f.pagina} rel="nofollow noopener" target="_blank" class="underline">Wikimedia Commons</a>{es ? ' (recortada)' : ' (cropped)'}</p>
+      <p data-credit-photo class="mt-2 text-xs text-navy-700">{es ? 'Foto' : 'Photo'}: {f.autor}, <a href={f.licenciaUrl} rel="nofollow noopener" target="_blank" class="underline">{f.licencia}</a>, <a href={f.pagina} rel="nofollow noopener" target="_blank" class="underline">Wikimedia Commons</a>{es ? ' (recortada)' : ' (cropped)'}</p>
     </details>
   )}
 </Tag>

@@ -9,6 +9,7 @@ export default duelo({ a: 'skoda-elroq', b: 'kia-ev3', order: 11,
   faqs: (h, a, b) => [
     { q: '¿Qué pasa si no me conceden el Plan Auto+ al comprar un Elroq?', a: `La nota de Skoda dice que la denegación no modifica las condiciones del contrato ni la obligación de pago. Los 4500 euros saldrían de tu bolsillo, y el coche te costaría ${h.eur(a.precio - 1000)} con el CAE aplicado, o ${h.eur(a.precio)} sin él.` },
     { q: '¿Cuál de los dos tiene una versión de más autonomía?', a: 'Los dos. Kia publica el EV3 de 81,4 kWh a 36 000 euros, con 605 km WLTP. Skoda vende el Elroq también con una batería mayor, pero en la página que leímos solo detalla la oferta de la versión Urban, así que no ponemos su precio.' },
+    { q: '¿Cuál es más fácil de aparcar, el Elroq o el EV3?', a: `El Kia, que mide ${h.num(b.m.largo!, 2)} metros frente a ${h.num(a.m.largo!, 2)} del Skoda. Son casi veinte centímetros y apenas cambian el maletero: ${h.num(b.m.maletero!)} litros y ${h.num(a.m.maletero!)}. Mide tu plaza de garaje, deja sitio para abrir el portón y enchufar, y decide con ese número y no con la foto.` },
   ],
   body: (h, a, b) => `
 <h2>Skoda Elroq vs Kia EV3 con niños</h2>
