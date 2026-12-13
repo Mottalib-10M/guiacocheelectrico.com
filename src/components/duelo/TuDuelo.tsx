@@ -37,14 +37,14 @@ export default function TuDuelo({ lang, inicio, escritos, enlaces }: { lang: Lan
       </form>
       <div data-resultat aria-live="polite" className="mt-5"><Cara ms={ms} lang={lang} enlaces={enlaces} />
         {escrito && <p className="mt-4 rounded-lg bg-accent-50 px-4 py-3 font-medium">{T('Este duelo ya lo hemos escrito entero: ', 'We have written this one up in full: ')}<a href={escrito[1]} className="text-accent-600 underline">{escrito[0]}</a></p>}
+        <p className="mt-3 text-sm text-navy-700">{T('Tu elección queda en la dirección de la página: cópiala para enviar el duelo a alguien.', 'Your choice is kept in the page address: copy it to send the comparison to someone.')}</p>
       </div>
-      <h2 className="mb-3 mt-8 text-2xl font-bold">{T('Quién gana en cada cosa', 'Who wins on what')}</h2>
-      <Veredicto ms={ms} lang={lang} />
       <h2 className="mb-3 mt-8 text-2xl font-bold">{uneNombres(ms, lang)}{T(': los datos', ': the figures')}</h2>
       <Tabla ms={ms} lang={lang} />
+      <h2 className="mb-3 mt-8 text-2xl font-bold">{T('Quién gana en cada cosa', 'Who wins on what')}</h2>
+      <Veredicto ms={ms} lang={lang} />
       <h2 className="mb-3 mt-8 text-2xl font-bold">{T('Cuál te conviene', 'Which one suits you')}</h2>
       <ParaQuien ms={ms} lang={lang} />
-      <p className="mt-5 text-sm text-navy-700">{T('Tu elección queda en la dirección de la página: cópiala para enviar el duelo a alguien.', 'Your choice is kept in the page address: copy it to send the comparison to someone.')}</p>
     </div>
   );
 }

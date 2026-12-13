@@ -4,6 +4,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 import Marco from './Marco.astro';
 import Clamp from './Clamp.astro';
 import Outil from './ps/Outil.astro';
+import ElegirRival from './ElegirRival.astro';
 import RejillaModelos from './RejillaModelos.astro';
 import TarjetaDuelo from './TarjetaDuelo.astro';
 import TuDuelo from './duelo/TuDuelo';
@@ -39,7 +40,7 @@ const suite: [string, string, string] | undefined = page.tipo === 'seminuevo' ? 
 const ms = page.duelo ? page.duelo.map(M.modelo) : page.filtro ? M.MODELOS.filter(page.filtro) : M.MODELOS;
 const enlaces = Object.fromEntries(M.MODELOS.filter((m) => tieneFicha(m.id, lang)).map((m) => [m.id, route(m.id, lang)]));
 const duelos = DUELOS.filter((p) => p[lang] && p.id !== page.id);
-const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.duelo!.some((i) => page.duelo!.includes(i))) - Number(p.duelo!.some((i) => page.duelo!.includes(i)))).slice(0, 3)
+const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.duelo!.some((i) => page.duelo!.includes(i))) - Number(p.duelo!.some((i) => page.duelo!.includes(i)))).slice(0, 6)
   : page.tipo === 'comparar' ? duelos : page.group === 'marcas' ? duelos.filter((p) => p.duelo!.some((i) => ms.some((m) => m.id === i))) : [];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
@@ -47,20 +48,22 @@ const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.
     {(page.tipo === 'ayuda' || page.tipo === 'seminuevo') && <Outil id={`outil-${page.id}`} lang={lang} modo={page.tipo} methodHref={route('method', lang)} suite={suite} />}
     {page.tipo === 'comparar' && <TuDuelo client:load lang={lang} inicio={['tesla-model-3', 'byd-seal']} escritos={escritos(lang)} enlaces={enlaces} />}
     {page.tipo === 'duelo' && (
-      <div data-resultat><Cara ms={ms} lang={lang} enlaces={enlaces} /></div>
-      <p class="m-0 mt-4"><a href={`${route('comparar', lang)}?a=${ms[0].id}&b=${ms[1].id}`} data-lien-outil class="boton inline-block no-underline">{es ? 'Añadir un tercer coche o cambiar uno' : 'Add a third car or swap one'}</a></p>
+      <ElegirRival m={ms[0]} lang={lang} />
+      <div data-resultat class="mt-4"><Cara ms={ms} lang={lang} enlaces={enlaces} /></div>
     )}
+    {/* En el catálogo, arriba : debajo de 143 tarjetas nadie lo leería. */}
     {page.tipo === 'catalogo' && <Clamp text={x.resume(H)} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}
     {(page.tipo === 'lista' || page.tipo === 'catalogo') && <RejillaModelos ms={ms} lang={lang} orden={page.orden} catalogo={page.tipo === 'catalogo'} maletero={page.orden === 'maletero' || page.id === 'coche-electrico-familiar'} eager />}
   </Marco></Fragment>
   {page.tipo !== 'catalogo' && <Clamp text={exempleEnLigne(x.resume(H), '', lang)} lang={lang} id={`clamp-${page.id}`} sentences={page.tipo === 'duelo' ? 2 : 1} class="mb-3 mt-2" />}
+  <p data-chrome class="mt-2 text-sm text-navy-700">{ui.editore[0]}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.editore[1]} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
   {page.tipo === 'duelo' && <article class="mt-8 space-y-10">
-    <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Veredicto, según los datos' : 'Verdict, from the figures'}</h2><Veredicto ms={ms} lang={lang} /></section>
     <section><h2 class="mb-3 text-2xl font-bold">{es ? `${uneNombres(ms, lang)}, dato a dato` : `${uneNombres(ms, lang)}, figure by figure`}</h2><Tabla ms={ms} lang={lang} />
       <p class="mt-2 text-sm text-navy-700">{es ? 'Versiones más baratas con precio publicado. Datos de la web española de cada marca o de motor.es, completados con la base del IDAE' : 'Cheapest versions with a published price. Figures from each brand’s Spanish website or motor.es, completed with the IDAE database'} ({ms.map((m, i) => <>{i > 0 && ', '}<a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{m.precioDe ?? m.marca}</a>{` (${M.fecha(m.leido, lang)})`}</>)}){es ? '; matriculaciones según motor.es.' : '; registrations from motor.es.'}</p></section>
-    <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Para quién es cada uno' : 'Who each one is for'}</h2><ParaQuien ms={ms} lang={lang} /></section>
+    <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Veredicto, según los datos' : 'Verdict, from the figures'}</h2><Veredicto ms={ms} lang={lang} /></section>
+    <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Para quién es cada uno' : 'Who each one is for'}</h2><ParaQuien ms={ms} lang={lang} />
+      <p class="mt-3"><a href={`${route('comparar', lang)}?a=${ms[0].id}&b=${ms[1].id}`} data-lien-outil class="font-semibold text-accent-600 underline">{es ? 'Añadir un tercer coche o cambiar uno' : 'Add a third car or swap one'}</a></p></section>
   </article>}
   {otrosDuelos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><h2 id="duelos" class="mb-4 text-2xl font-bold">{page.tipo === 'comparar' ? (es ? 'Duelos que ya hemos escrito' : 'Comparisons already written up') : page.tipo === 'duelo' ? (es ? 'Otros duelos' : 'Other comparisons') : (es ? 'Duelos de la marca' : 'Head to head')}</h2><div class="duelos">{otrosDuelos.map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>}
-  <p data-chrome class="mt-8 text-sm text-navy-700">{ui.editore[0]}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.editore[1]} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
   <div slot="fond" set:html={x.body(H)} />
 </PageLayout>

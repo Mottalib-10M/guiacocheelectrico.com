@@ -4,6 +4,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Marco from './Marco.astro';
 import Clamp from './Clamp.astro';
+import ElegirRival from './ElegirRival.astro';
 import TarjetaModelo from './TarjetaModelo.astro';
 import TarjetaDuelo from './TarjetaDuelo.astro';
 import { route, type Locale } from '../i18n/routes';
@@ -48,6 +49,12 @@ const resumen: Array<[string, string]> = [
   [m.maletero == null ? np : `${M.num(m.maletero, lang)} l`, es ? 'maletero' : 'boot'],
   [m.plazas == null ? np : M.num(m.plazas, lang), m.largo ? (es ? `plazas, en ${M.num(m.largo, lang, 2)} m de largo` : `seats, in ${M.num(m.largo, lang, 2)} m`) : (es ? 'plazas' : 'seats')],
 ];
+const versiones: string[][] = [
+  [es ? 'Versión' : 'Version', v.nombre, lg.nombre],
+  [es ? 'Precio' : 'Price', ...[v, lg].map((z) => (z.precio == null ? np : M.eur(z.precio, lang)))],
+  [es ? 'Autonomía WLTP' : 'WLTP range', M.kmVersion(v, lang), M.kmVersion(lg, lang)],
+  [es ? 'Batería' : 'Battery', ...[v, lg].map((z) => (z.bateria == null ? np : `${M.num(z.bateria, lang, z.bateria % 1 ? 1 : 0)} kWh`))],
+];
 const C = P.autoplus.criterios;
 /** Resultados ya calculados : la ayuda según quién compra, el coste y los días entre cargas del ejemplo único del sitio. */
 const kmDia = P.exemple.valeurs.kmDia;
@@ -70,33 +77,33 @@ if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.a
         <figcaption class="mt-1 text-xs text-navy-700">{es ? 'Foto' : 'Photo'}: {m.foto.autor}, <a href={m.foto.licenciaUrl} rel="nofollow noopener" target="_blank" class="underline">{m.foto.licencia}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">Wikimedia Commons</a>{es ? ' (recortada)' : ' (cropped)'}</figcaption>
       </figure>
       <div>
-        <div data-resultat class="resumen-ficha">{resumen.map(([b, s]) => <p class="m-0"><b class={b === np ? 'texto' : undefined}>{b}</b><span>{s}</span></p>)}</div>
-        <p class="m-0 mt-4"><a href={`${route('comparar', lang)}?a=${m.id}`} data-lien-outil class="boton inline-block no-underline">{es ? `Comparar el ${m.modelo} con otro coche` : `Compare the ${m.modelo} with another car`}</a></p>
+        <ElegirRival m={m} lang={lang} />
+        <div data-resultat class="marco-cifras mt-4"><p class="m-0 mb-3 font-bold">{es ? `${n} en breve` : `${n} at a glance`}</p>
+          <div class="resumen-ficha">{resumen.map(([b, s]) => <p class="m-0"><b class={b === np ? 'texto' : undefined}>{b}</b><span>{s}</span></p>)}</div></div>
         <p class="m-0 mt-3"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold">{es ? `Calcular mi ayuda para el ${m.modelo}` : `Work out my grant for the ${m.modelo}`}</a></p>
       </div>
     </div>
   </Marco></Fragment>
   <Clamp text={x.resume(H)} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mt-2" />
-  <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-    <section aria-labelledby="datos"><h2 id="datos" class="mb-3 text-2xl font-bold">{es ? `Datos del ${n}` : `${n}: the data`}</h2>
-      <table class="ficha-datos"><tbody>{datosDe(m, lang).map(([k, y]) => <tr><th scope="row">{k}</th><td class={y === np ? '!font-normal text-navy-700' : undefined}>{y}</td></tr>)}</tbody></table>
-      <p class="mt-2 text-sm text-navy-700">{es ? 'Fuente: ' : 'Source: '}<a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{M.fuenteNombre(m, lang)}</a>, {es ? 'leída el' : 'read on'} {M.fecha(m.leido, lang)}.</p>
-    </section>
-    <div class="space-y-8">
-      <section aria-labelledby="calculado"><h2 id="calculado" class="mb-3 text-2xl font-bold">{es ? 'Ya calculado para ti' : 'Worked out for you'}</h2>
-        <table class="ficha-datos"><tbody>{calculos.map(([k, y]) => <tr><th scope="row">{k}</th><td>{y}</td></tr>)}</tbody></table>
-        <p class="mt-2 text-sm"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold text-accent-600 underline">{es ? 'Calcular la ayuda con otro precio' : 'Work out the grant with another price'}</a></p>
-      </section>
-      {ff.length > 0 && <section aria-labelledby="fuertes"><h2 id="fuertes" class="mb-3 text-2xl font-bold">{ff.every((f) => f.fuerte) ? (es ? 'Puntos fuertes' : 'Strong points') : ff.some((f) => f.fuerte) ? (es ? 'Puntos fuertes y flojos' : 'Strong and weak points') : (es ? 'Puntos flojos' : 'Weak points')}</h2>
-        <table class="ficha-datos"><caption class="pb-2 text-left text-sm text-navy-700">{es ? 'Puesto entre los modelos del catálogo que publican ese dato' : 'Rank among the catalogue models that publish that figure'}</caption>
-          {[true, false].map((b) => { const xs = ff.filter((f) => f.fuerte === b); return xs.length > 0 && <tbody><tr><th scope="rowgroup" colspan="3" class={`border-l-4 !pl-3 !font-bold ${b ? 'border-l-[#F1BF00]' : 'border-l-navy-400'}`}>{b ? (es ? 'A favor' : 'For') : (es ? 'En contra' : 'Against')}</th></tr>{xs.map((f) => <tr><th scope="row">{f.titulo}</th><td>{f.valor}</td><td class="whitespace-nowrap !font-normal text-navy-700">{f.puesto}</td></tr>)}</tbody>; })}
-        </table>
-      </section>}
-    </div>
-  </div>
+  <p data-chrome class="mt-2 text-sm text-navy-700">{ui.editore[0]}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.editore[1]} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
+  <section class="mt-8" aria-labelledby="calculado"><h2 id="calculado" class="mb-3 text-2xl font-bold">{es ? 'Ya calculado para ti' : 'Worked out for you'}</h2>
+    <div class="marco-cifras"><div class="resumen-ficha ancha">{calculos.map(([k, y]) => <p class="m-0"><b>{y}</b><span>{k}</span></p>)}</div></div>
+  </section>
+  <section class="mt-10" aria-labelledby="datos"><h2 id="datos" class="mb-3 text-2xl font-bold">{es ? `Datos del ${n}` : `${n}: the data`}</h2>
+    <table class="ficha-datos"><tbody>{datosDe(m, lang).map(([k, y]) => <tr><th scope="row">{k}</th><td class={y === np ? '!font-normal text-navy-700' : undefined}>{y}</td></tr>)}</tbody></table>
+    <p class="mt-2 text-sm text-navy-700">{es ? 'Fuente: ' : 'Source: '}<a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{M.fuenteNombre(m, lang)}</a>, {es ? 'leída el' : 'read on'} {M.fecha(m.leido, lang)}.</p>
+  </section>
+  {ff.length > 0 && <section class="mt-10" aria-labelledby="fuertes"><h2 id="fuertes" class="mb-3 text-2xl font-bold">{es ? 'Puntos fuertes y flojos' : 'Strong and weak points'}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">{[true, false].map((b) => { const xs = ff.filter((f) => f.fuerte === b); return <div class={`rounded-xl border-2 p-4 ${b ? 'border-accent-300' : 'border-navy-200'}`}><h3 class="m-0 text-lg font-bold">{b ? (es ? 'A favor' : 'For') : (es ? 'En contra' : 'Against')}</h3>
+      {xs.length > 0 ? <ul class="m-0 mt-2 list-none space-y-1 p-0">{xs.map((f) => <li>{f.titulo}: <b>{f.valor}</b>, {f.puesto}</li>)}</ul> : <p class="m-0 mt-2">{b ? (es ? 'Ninguna cifra en el mejor tercio del catálogo.' : 'No figure in the best third of the catalogue.') : (es ? 'Ninguna cifra en el peor tercio del catálogo.' : 'No figure in the worst third of the catalogue.')}</p>}</div>; })}</div>
+    <p class="mt-2 text-sm text-navy-700">{es ? 'Puesto entre los modelos del catálogo que publican ese dato.' : 'Rank among the catalogue models that publish that figure.'}</p>
+  </section>}
+  {lg.wltp > v.wltp && <section class="mt-10" aria-labelledby="versiones"><h2 id="versiones" class="mb-3 text-2xl font-bold">{es ? 'La más barata y la que llega más lejos' : 'The cheapest and the longest-range version'}</h2>
+    <table class="ficha-datos tres" data-pas-de-fiches><thead><tr><th scope="col"><span class="sr-only">{es ? 'Dato' : 'Figure'}</span></th><th scope="col">{es ? 'La más barata' : 'Cheapest'}</th><th scope="col">{es ? 'Más autonomía' : 'Longest range'}</th></tr></thead>
+      <tbody>{versiones.map(([k, ...xs]) => <tr><th scope="row">{k}</th>{xs.map((y) => <td class={y === np ? '!font-normal text-navy-700' : undefined}>{y}</td>)}</tr>)}</tbody></table>
+  </section>}
   {PARA_QUIEN[m.id]?.[lang] && <section class="mt-10" aria-labelledby="para-quien"><h2 id="para-quien" class="mb-2 text-2xl font-bold">{es ? `¿Es el ${m.modelo} para ti?` : `Is the ${m.modelo} for you?`}</h2><p>{PARA_QUIEN[m.id][lang]}</p></section>}
   {duelos.length + rapidos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><div class="cabecera-seccion"><h2 id="duelos" class="text-2xl font-bold">{es ? `Duelos del ${n}` : `${n} head to head`}</h2><a href={`${route('comparar', lang)}?a=${m.id}`}>{es ? 'Hacer otro duelo' : 'Make another comparison'}</a></div><div class="duelos">{duelos.map((p) => <TarjetaDuelo p={p} lang={lang} />)}{rapidos.map((o) => <TarjetaDuelo ms={[m, o]} href={`${route('comparar', lang)}?a=${m.id}&b=${o.id}`} lang={lang} />)}</div></section>}
   {parecidos.length > 0 && <section class="mt-10" aria-labelledby="parecidos"><div class="cabecera-seccion"><h2 id="parecidos" class="text-2xl font-bold">{es ? 'De tamaño y precio parecidos' : 'Similar in size and price'}</h2><a href={route('todos-los-modelos', lang)}>{es ? 'Ver todos los modelos' : 'See every model'}</a></div><div class="rejilla">{parecidos.map((o) => <TarjetaModelo m={o} lang={lang} />)}</div></section>}
-  <p data-chrome class="mt-8 text-sm text-navy-700">{ui.editore[0]}<a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{ui.editore[1]} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
   <div slot="fond" set:html={x.body(H)} />
 </PageLayout>

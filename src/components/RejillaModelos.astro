@@ -4,7 +4,7 @@
 import * as M from '../lib/engine/autoplus';
 import { CAT } from '../lib/comparar';
 import TarjetaModelo from './TarjetaModelo.astro';
-import type { Locale } from '../i18n/routes';
+import { route, type Locale } from '../i18n/routes';
 interface Props { ms: M.Modelo[]; lang: Locale; orden?: 'interes' | 'precio' | 'wltp' | 'maletero'; catalogo?: boolean; eager?: boolean; maletero?: boolean }
 const { ms, lang, orden = 'precio', catalogo = false, eager = false, maletero = false } = Astro.props;
 const es = lang === 'es';
@@ -19,6 +19,7 @@ const kms = [300, 400, 500, 600].filter((g) => ms.some((m) => M.entrada(m).wltp 
 const cats = (Object.keys(CAT) as M.Categoria[]).filter((c) => ms.some((m) => m.categoria === c));
 const marcas = [...new Set(ms.map((m) => m.marca))].sort((a, b) => a.localeCompare(b, 'es'));
 const muchos = ms.length > 4;
+const PASO = 24; // tarjetas por tanda (la mitad en el teléfono) ; sin JavaScript se ven todas
 ---
 <div data-rejilla data-orden={orden}>
   {muchos && <form data-filtros onsubmit="return false" class:list={['filtros volet', { seis: catalogo }]} aria-label={es ? 'Filtrar y ordenar los modelos' : 'Filter and sort the models'}>
@@ -26,8 +27,8 @@ const muchos = ms.length > 4;
     <label>{es ? 'Ordenar por' : 'Sort by'}<select name="orden">
       {([['interes', es ? 'Más buscados' : 'Most searched'], ['precio', es ? 'Precio' : 'Price'], ['wltp', es ? 'Autonomía' : 'Range'], ['maletero', es ? 'Maletero' : 'Boot']] as const).map(([k, t]) => <option value={k} selected={k === orden}>{t}</option>)}
     </select></label>
-    <details class="mas-filtros" open><summary>{es ? 'Más filtros' : 'More filters'} <span aria-hidden="true">▾</span></summary><div>
-    {catalogo && <label>{es ? 'Marca' : 'Brand'}<select name="marca"><option value="">{es ? 'Todas' : 'All'}</option>{marcas.map((x) => <option>{x}</option>)}</select></label>}
+    <details class="mas-filtros" open><summary>{es ? 'Más filtros' : 'More filters'}<span data-filtros-puestos></span> <span aria-hidden="true">▾</span></summary><div>
+    {marcas.length > 3 && <label>{es ? 'Marca' : 'Brand'}<select name="marca"><option value="">{es ? 'Todas' : 'All'}</option>{marcas.map((x) => <option>{x}</option>)}</select></label>}
     {presupuestos.length > 0 && <label>{es ? 'Precio hasta' : 'Price up to'}<select name="max"><option value="">{es ? 'Cualquiera' : 'Any'}</option>{presupuestos.map((g) => <option value={g}>{M.eur(g, lang)}</option>)}</select></label>}
     {cats.length > 1 && <label>{es ? 'Tipo' : 'Type'}<select name="tipo"><option value="">{es ? 'Todos' : 'All'}</option>{cats.map((c) => <option value={c}>{CAT[c][lang]}</option>)}</select></label>}
     {kms.length > 0 && <label>{es ? 'Autonomía desde' : 'Range from'}<select name="km"><option value="">{es ? 'Cualquiera' : 'Any'}</option>{kms.map((g) => <option value={g}>{M.km(g, lang)}</option>)}</select></label>}
@@ -37,9 +38,11 @@ const muchos = ms.length > 4;
   <div data-resultat aria-live="polite" class="mt-4"><p class="text-base font-semibold text-navy-900"><span data-cuenta>{es ? `${lista.length} modelos` : `${lista.length} models`}</span></p>
   {!maletero && <p class="mt-1 text-sm text-navy-800">{es ? 'Ayuda del Plan Auto+: hoy no hay fondos, solo lista de espera. No la restes del precio.' : 'Grant: no funds today, waiting list only. Do not deduct it from the price.'}</p>}
   <p data-nada hidden class="mt-2 text-navy-900">{es ? 'Ningún modelo cumple todo. Sube el precio o baja la autonomía.' : 'No model meets every filter. Raise the price or lower the range.'}</p></div>
-  <div class="rejilla mt-3" data-tarjetas data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} maletero={maletero} eager={eager && i < 4} />)}</div>
+  <div class="rejilla mt-3" data-tarjetas data-paso={PASO} data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} maletero={maletero} eager={eager && i < 4} />)}</div>
+  {lista.length > PASO && <button type="button" class="mas-tarjetas" data-mas hidden>{es ? 'Ver más modelos' : 'Show more models'}</button>}
   {catalogo && <dialog class="ventana" data-ventana aria-labelledby="ventana-nombre"><button type="button" class="ventana-cerrar" data-cerrar aria-label={es ? 'Cerrar' : 'Close'}>×</button><div data-contenido></div></dialog>}
-  <p class="mt-4 text-sm text-navy-700">{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca o, si así lo indica la tarjeta, el catálogo de motor.es (13 de diciembre de 2026); los que exigen financiación lo dicen y van al final al ordenar por precio. Autonomía de esa misma versión en el ensayo oficial WLTP; en autovía o con frío harás menos. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website or, where the card says so, the motor.es catalogue (13 December 2026); prices that require finance say so and come last when sorting by price. Range of that same version in the official WLTP test; expect less on motorways or in the cold. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
+  {!maletero && <p class="mt-4 text-sm text-navy-800">{es ? 'La ayuda cambia según el precio final y quién compra:' : 'The grant changes with the final price and the buyer:'} <a href={route('plan-auto-plus', lang)} class="font-semibold">{es ? 'calcula la tuya' : 'work out yours'}</a>.</p>}
+  <p class="mt-2 text-sm text-navy-700">{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca o, si así lo indica la tarjeta, el catálogo de motor.es (13 de diciembre de 2026); los que exigen financiación lo dicen y van al final al ordenar por precio. Autonomía de esa misma versión en el ensayo oficial WLTP; en autovía o con frío harás menos. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website or, where the card says so, the motor.es catalogue (13 December 2026); prices that require finance say so and come last when sorting by price. Range of that same version in the official WLTP test; expect less on motorways or in the cold. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
 </div>
 <script>
   import { limpiar } from '../lib/texto';
@@ -51,8 +54,8 @@ const muchos = ms.length > 4;
       const datos = t.querySelector('[data-datos]');
       if (!ventana || !datos) return;
       const foto = t.querySelector('img')!.cloneNode() as HTMLImageElement; foto.sizes = '(max-width: 760px) 100vw, 720px'; foto.loading = 'eager';
-      const titulo = document.createElement('h2'); titulo.id = 'ventana-nombre'; titulo.textContent = t.querySelector('h3')!.textContent;
-      ventana.querySelector('[data-contenido]')!.replaceChildren(foto, titulo, ...['.tarjeta-datos', '.tarjeta-aviso'].map((s) => t.querySelector(s)!.cloneNode(true)), datos.cloneNode(true));
+      const titulo = document.createElement('h2'); titulo.id = 'ventana-nombre'; titulo.textContent = t.querySelector('h3')!.textContent!.trim();
+      ventana.querySelector('[data-contenido]')!.replaceChildren(foto, titulo, ...['.tarjeta-datos', '.tarjeta-tipos', '.tarjeta-aviso'].map((s) => t.querySelector(s)!.cloneNode(true)), datos.cloneNode(true));
       if (!ventana.open) ventana.showModal();
       ventana.scrollTop = 0;
     };
@@ -66,25 +69,30 @@ const muchos = ms.length > 4;
     const abrirAncla = () => {
       const t = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
       if (!t || !tarjetas.contains(t)) return;
+      t.hidden = false;
       t.scrollIntoView({ block: 'center', behavior: 'instant' }); abrir(t);
     };
     if (f) {
       const rango = new Map((tarjetas.dataset.rango ?? '').split(' ').map((id, i) => [id, i]));
       const v = (k: string) => (f.elements.namedItem(k) as HTMLInputElement | null)?.value ?? '';
+      const paso = Number(tarjetas.dataset.paso) / (matchMedia('(max-width: 560px)').matches ? 2 : 1), mas = caja.querySelector<HTMLButtonElement>('[data-mas]'); let tope = paso;
       const aplicar = () => {
         const q = limpiar(v('q')), max = Number(v('max')) || Infinity, km = Number(v('km')), marca = v('marca'), tipo = v('tipo'), o = v('orden');
         const ts = [...tarjetas.children] as HTMLElement[]; let n = 0;
         const k = (t: HTMLElement) => (o === 'precio' ? Number(t.dataset.precio) + (t.dataset.financiado ? 1e6 : 0) : o === 'interes' ? rango.get(t.dataset.id!) ?? 999 : -Number(t.dataset[o]));
         ts.sort((a, b) => k(a) - k(b)).forEach((t) => {
           const ok = (!q || q.split(' ').every((p) => t.dataset.nombre!.includes(p))) && Number(t.dataset.precio) <= max && Number(t.dataset.wltp) >= km && (!marca || t.dataset.marca === marca) && (!tipo || t.dataset.categoria === tipo);
-          t.hidden = !ok; if (ok) n++; tarjetas.appendChild(t);
+          if (ok) n++; t.hidden = !ok || n > tope; tarjetas.appendChild(t);
         });
+        if (mas) mas.hidden = n <= tope;
+        const puestos = ['marca', 'max', 'tipo', 'km'].filter((k) => v(k)).length; f.querySelector('[data-filtros-puestos]')!.textContent = puestos ? ` (${puestos})` : '';
         const en = document.documentElement.lang.startsWith('en');
         caja.querySelector('[data-cuenta]')!.textContent = en ? `${n} ${n === 1 ? 'model' : 'models'}` : `${n} ${n === 1 ? 'modelo' : 'modelos'}`;
         caja.querySelector<HTMLElement>('[data-nada]')!.hidden = n > 0;
       };
-      f.addEventListener('input', aplicar);
-      const url = new URLSearchParams(location.search); let hay = false;
+      f.addEventListener('input', () => { tope = paso; aplicar(); });
+      mas?.addEventListener('click', () => { tope += paso * 2; aplicar(); });
+      const url = new URLSearchParams(location.search); let hay = tarjetas.children.length > paso;
       for (const k of ['q', 'marca', 'max', 'tipo', 'km']) { const e = f.elements.namedItem(k) as HTMLInputElement | null; if (e && url.get(k)) { e.value = url.get(k)!; hay = true; } }
       if (hay) aplicar();
     }

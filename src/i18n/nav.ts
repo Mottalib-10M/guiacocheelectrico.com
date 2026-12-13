@@ -1,6 +1,7 @@
 import { route, type Locale } from './routes';
 import { PAGES, pageById, GROUPS, texto } from '../lib/guides';
 import type { Group } from '../lib/guide-types';
+import { modelo, nombre } from '../lib/engine/autoplus';
 export interface NavLink { href: string; label: string } export interface NavCategory { label: string; sub?: string; links: NavLink[] }
 type L2 = Record<Locale, string>;
 const CORE: Record<string, L2> = {
@@ -21,8 +22,11 @@ const MAX = 7;
 export const label = (id: string, lang: Locale) => CORE[id]?.[lang] ?? (pageById(id) ? texto(pageById(id)!, lang).nav : id);
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
 const inGroup = (g: Group, lang: Locale) => PAGES.filter((p) => p.group === g && p[lang]).map((p) => p.id).map((id) => link(id, lang));
-export const navCategories = (lang: Locale): NavCategory[] => GROUPS.map((g) => ({ label: GROUP_LABEL[g][lang], sub: GROUP_SUB[g][lang], links: inGroup(g, lang).slice(0, MAX) })).filter((c) => c.links.length);
-export const navDirect = (lang: Locale): NavLink[] => [link('method', lang)];
+export const navCategories = (lang: Locale): NavCategory[] => GROUPS.map((g) => ({ label: GROUP_LABEL[g][lang], sub: GROUP_SUB[g][lang], links: [...inGroup(g, lang).slice(0, MAX), ...(g === 'ayudas' ? [link('method', lang)] : [])] })).filter((c) => c.links.length);
+export const navDirect = (_lang: Locale): NavLink[] => [];
+/** Lista « Elige un modelo » del menú : los modelos con ficha, por orden alfabético. */
+export const navChoix = (lang: Locale) => ({ label: lang === 'es' ? 'Tu modelo' : 'Your model', choisir: lang === 'es' ? 'Elige un modelo' : 'Choose a model',
+  options: PAGES.filter((p) => p.modelo && p[lang]).map((p) => ({ href: route(p.id, lang), label: nombre(modelo(p.modelo!)) })).sort((a, b) => a.label.localeCompare(b.label, 'es')) });
 /** Pie : todas las páginas, para que cada una tenga un enlace interno en todo el sitio. */
 export const footerColumns = (lang: Locale): NavCategory[] => [...GROUPS.map((g) => ({ label: GROUP_LABEL[g][lang], links: inGroup(g, lang) })).filter((c) => c.links.length), { label: lang === 'es' ? 'El sitio' : 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) }];
 export const popularLinks = (_lang: Locale): NavLink[] => [];
