@@ -221,18 +221,26 @@
       "retrieved": "2026-12-13"
     },
     "m_aion_ut": {
-      "url": "https://gacspain.es/aion-ut/",
+      "url": "https://www.motor.es/gac/aion-ut/",
       "label": {
-        "es": "GAC España — Aion UT: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "GAC Spain — Aion UT: price and figures (read on 13 December 2026)"
+        "es": "motor.es — GAC Aion UT: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — GAC Aion UT: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_aion_v": {
-      "url": "https://gacspain.es/aion-v/",
+      "url": "https://www.motor.es/gac/aion-v/",
       "label": {
-        "es": "GAC España — Aion V: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "GAC Spain — Aion V: price and figures (read on 13 December 2026)"
+        "es": "motor.es — GAC Aion V: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — GAC Aion V: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_alfa_romeo_junior": {
+      "url": "https://www.motor.es/alfa-romeo/junior/",
+      "label": {
+        "es": "motor.es — Alfa Romeo Junior Elettrica: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Alfa Romeo Junior Elettrica: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -249,6 +257,46 @@
       "label": {
         "es": "Alpine España — A390: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Alpine Spain — A390: price and figures (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_audi_a2": {
+      "url": "https://www.motor.es/audi/a2-e-tron/",
+      "label": {
+        "es": "motor.es — Audi A2 e-tron: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Audi A2 e-tron: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_audi_a6": {
+      "url": "https://www.motor.es/audi/a6-e-tron/",
+      "label": {
+        "es": "motor.es — Audi A6 e-tron: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Audi A6 e-tron: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_audi_e_tron_gt": {
+      "url": "https://www.motor.es/audi/e-tron-gt/",
+      "label": {
+        "es": "motor.es — Audi e-tron GT: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Audi e-tron GT: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_audi_q4": {
+      "url": "https://www.motor.es/audi/q4-e-tron/",
+      "label": {
+        "es": "motor.es — Audi Q4 e-tron: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Audi Q4 e-tron: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_audi_q6": {
+      "url": "https://www.motor.es/audi/q6-e-tron/",
+      "label": {
+        "es": "motor.es — Audi Q6 e-tron: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Audi Q6 e-tron: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -357,10 +405,10 @@
       "retrieved": "2026-12-13"
     },
     "m_citroen_e_berlingo": {
-      "url": "https://www.citroen.es/vehiculos-citroen/berlingo.html",
+      "url": "https://www.motor.es/citroen/berlingo/",
       "label": {
-        "es": "Citroën España — ë-Berlingo: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Citroën Spain — ë-Berlingo: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Citroën ë-Berlingo: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Citroën ë-Berlingo: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -476,6 +524,38 @@
       },
       "retrieved": "2026-12-13"
     },
+    "m_ford_capri": {
+      "url": "https://www.motor.es/ford/capri/",
+      "label": {
+        "es": "motor.es — Ford Capri: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Ford Capri: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_ford_explorer": {
+      "url": "https://www.motor.es/ford/explorer-ev/",
+      "label": {
+        "es": "motor.es — Ford Explorer: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Ford Explorer: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_ford_mustang_mach_e": {
+      "url": "https://www.motor.es/ford/mustang-mach-e/",
+      "label": {
+        "es": "motor.es — Ford Mustang Mach-E: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Ford Mustang Mach-E: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_ford_puma": {
+      "url": "https://www.motor.es/ford/puma/",
+      "label": {
+        "es": "motor.es — Ford Puma Gen-E: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Ford Puma Gen-E: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
     "m_geely_e2": {
       "url": "https://www.geelyauto.es/",
       "label": {
@@ -533,10 +613,10 @@
       "retrieved": "2026-12-13"
     },
     "m_jaecoo_5": {
-      "url": "https://www.omodajaecoo.es/modelos/jaecoo-5",
+      "url": "https://www.motor.es/jaecoo/5/",
       "label": {
-        "es": "Jaecoo España — 5 EV: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Jaecoo Spain — 5 EV: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Jaecoo 5 EV: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Jaecoo 5 EV: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -573,34 +653,34 @@
       "retrieved": "2026-12-13"
     },
     "m_kia_ev4": {
-      "url": "https://www.kia.com/es/modelos/ev4/especificaciones/",
+      "url": "https://www.motor.es/kia/ev4/",
       "label": {
-        "es": "Kia España — EV4: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Kia Spain — EV4: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Kia EV4: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Kia EV4: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_kia_ev5": {
-      "url": "https://www.kia.com/es/modelos/ev5/especificaciones/",
+      "url": "https://www.motor.es/kia/ev5/",
       "label": {
-        "es": "Kia España — EV5: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Kia Spain — EV5: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Kia EV5: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Kia EV5: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_kia_ev6": {
-      "url": "https://www.kia.com/es/modelos/ev6/especificaciones/",
+      "url": "https://www.motor.es/kia/ev6/",
       "label": {
-        "es": "Kia España — EV6: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Kia Spain — EV6: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Kia EV6: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Kia EV6: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_kia_ev9": {
-      "url": "https://www.kia.com/es/modelos/ev9/especificaciones/",
+      "url": "https://www.motor.es/kia/ev9/",
       "label": {
-        "es": "Kia España — EV9: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Kia Spain — EV9: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Kia EV9: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Kia EV9: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -724,11 +804,27 @@
       },
       "retrieved": "2026-12-13"
     },
+    "m_mg_4": {
+      "url": "https://www.motor.es/mg/mg4/",
+      "label": {
+        "es": "motor.es — MG 4: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — MG 4: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
     "m_mg_4_urban": {
       "url": "https://news.mgmotor.eu/es/press/precio-mg4-urban/",
       "label": {
         "es": "MG España — 4 Urban: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "MG Spain — 4 Urban: price and figures (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_mg_s5": {
+      "url": "https://www.motor.es/mg/mgs5-ev/",
+      "label": {
+        "es": "motor.es — MG S5 EV: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — MG S5 EV: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -773,66 +869,66 @@
       "retrieved": "2026-12-13"
     },
     "m_nissan_micra": {
-      "url": "https://micra.nissan.es/",
+      "url": "https://www.motor.es/nissan/micra/",
       "label": {
-        "es": "Nissan España — Micra: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Nissan Spain — Micra: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Nissan Micra: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Nissan Micra: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_omoda_5": {
-      "url": "https://www.omodajaecoo.es/modelos/omoda-5",
+      "url": "https://www.motor.es/omoda/5-ev/",
       "label": {
-        "es": "Omoda España — 5 EV: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Omoda Spain — 5 EV: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Omoda 5 EV: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Omoda 5 EV: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_opel_astra": {
-      "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
+      "url": "https://www.motor.es/opel/astra-electric/",
       "label": {
-        "es": "Opel España — Astra Electric: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Opel Spain — Astra Electric: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Opel Astra Electric: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Opel Astra Electric: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_opel_combo": {
-      "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
+      "url": "https://www.motor.es/opel/combo-electric/",
       "label": {
-        "es": "Opel España — Combo Electric: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Opel Spain — Combo Electric: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Opel Combo Electric: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Opel Combo Electric: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_opel_corsa": {
-      "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
+      "url": "https://www.motor.es/opel/corsa-electric/",
       "label": {
-        "es": "Opel España — Corsa Electric: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Opel Spain — Corsa Electric: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Opel Corsa Electric: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Opel Corsa Electric: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_opel_frontera": {
-      "url": "https://www.opel.es/ofertas/promociones-particulares/opel-frontera-electric.html",
+      "url": "https://www.motor.es/opel/frontera-electric/",
       "label": {
-        "es": "Opel España — Frontera Electric: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Opel Spain — Frontera Electric: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Opel Frontera Electric: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Opel Frontera Electric: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_opel_grandland": {
-      "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
+      "url": "https://www.motor.es/opel/grandland/",
       "label": {
-        "es": "Opel España — Grandland Electric: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Opel Spain — Grandland Electric: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Opel Grandland Electric: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Opel Grandland Electric: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_opel_mokka": {
-      "url": "https://www.opel.es/e-movilidad/coches-electricos.html",
+      "url": "https://www.motor.es/opel/mokka/",
       "label": {
-        "es": "Opel España — Mokka Electric: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Opel Spain — Mokka Electric: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Opel Mokka Electric: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Opel Mokka Electric: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -989,26 +1085,26 @@
       "retrieved": "2026-12-13"
     },
     "m_smart_1": {
-      "url": "https://es.smart.com/es/models/hashtag-one/",
+      "url": "https://www.motor.es/smart/1/",
       "label": {
-        "es": "smart España — #1: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "smart Spain — #1: price and figures (read on 13 December 2026)"
+        "es": "motor.es — smart #1: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — smart #1: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_smart_3": {
-      "url": "https://es.smart.com/es/models/hashtag-three/",
+      "url": "https://www.motor.es/smart/3/",
       "label": {
-        "es": "smart España — #3: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "smart Spain — #3: price and figures (read on 13 December 2026)"
+        "es": "motor.es — smart #3: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — smart #3: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_smart_5": {
-      "url": "https://es.smart.com/es/models/hashtag-five/",
+      "url": "https://www.motor.es/smart/5/",
       "label": {
-        "es": "smart España — #5: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "smart Spain — #5: price and figures (read on 13 December 2026)"
+        "es": "motor.es — smart #5: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — smart #5: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -1017,6 +1113,22 @@
       "label": {
         "es": "Suzuki España — e Vitara: precio y datos (leído el 13 de diciembre de 2026)",
         "en": "Suzuki Spain — e Vitara: price and figures (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_tesla_model_3": {
+      "url": "https://www.motor.es/tesla/model-3/",
+      "label": {
+        "es": "motor.es — Tesla Model 3: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Tesla Model 3: list price without discounts (read on 13 December 2026)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "m_tesla_model_y": {
+      "url": "https://www.motor.es/tesla/model-y/",
+      "label": {
+        "es": "motor.es — Tesla Model Y: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Tesla Model Y: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -1077,50 +1189,50 @@
       "retrieved": "2026-12-13"
     },
     "m_vw_id_buzz": {
-      "url": "https://www.volkswagen-comerciales.es/es/modelos/id-buzz.html",
+      "url": "https://www.motor.es/volkswagen/id-buzz/",
       "label": {
-        "es": "Volkswagen España — ID. Buzz: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Volkswagen Spain — ID. Buzz: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Volkswagen ID. Buzz: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Volkswagen ID. Buzz: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_vw_id_cross": {
-      "url": "https://www.volkswagen.es/es/modelos/id-cross.html",
+      "url": "https://www.motor.es/volkswagen/id-cross/",
       "label": {
-        "es": "Volkswagen España — ID. Cross: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Volkswagen Spain — ID. Cross: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Volkswagen ID. Cross: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Volkswagen ID. Cross: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_vw_id_polo": {
-      "url": "https://www.volkswagen.es/es/modelos/id-polo.html",
+      "url": "https://www.motor.es/volkswagen/id-polo/",
       "label": {
-        "es": "Volkswagen España — ID. Polo: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Volkswagen Spain — ID. Polo: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Volkswagen ID. Polo: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Volkswagen ID. Polo: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_vw_id3": {
-      "url": "https://www.volkswagen.es/es/modelos/id3-neo.html",
+      "url": "https://www.motor.es/volkswagen/id3-neo/",
       "label": {
-        "es": "Volkswagen España — ID.3 Neo: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Volkswagen Spain — ID.3 Neo: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Volkswagen ID.3 Neo: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Volkswagen ID.3 Neo: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_vw_id4": {
-      "url": "https://www.volkswagen.es/es/modelos/id4.html",
+      "url": "https://www.motor.es/volkswagen/id4/",
       "label": {
-        "es": "Volkswagen España — ID.4: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Volkswagen Spain — ID.4: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Volkswagen ID.4: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Volkswagen ID.4: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
     "m_vw_id7": {
-      "url": "https://www.volkswagen.es/es/modelos/id7-tourer.html",
+      "url": "https://www.motor.es/volkswagen/id7/",
       "label": {
-        "es": "Volkswagen España — ID.7 Tourer: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Volkswagen Spain — ID.7 Tourer: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Volkswagen ID.7 Tourer: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Volkswagen ID.7 Tourer: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -1141,10 +1253,10 @@
       "retrieved": "2026-12-13"
     },
     "m_xpeng_p7_plus": {
-      "url": "https://www.xpeng-auto.es/p7",
+      "url": "https://www.motor.es/xpeng/p7/",
       "label": {
-        "es": "Xpeng España — P7+: precio y datos (leído el 13 de diciembre de 2026)",
-        "en": "Xpeng Spain — P7+: price and figures (read on 13 December 2026)"
+        "es": "motor.es — Xpeng P7+: precio de catálogo sin descuentos (leído el 13 de diciembre de 2026)",
+        "en": "motor.es — Xpeng P7+: list price without discounts (read on 13 December 2026)"
       },
       "retrieved": "2026-12-13"
     },
@@ -1335,13 +1447,13 @@
         "bateria": false
       },
       "precioNota": {
-        "es": "GAC España anuncia 30 995 euros, pero dice que esa cifra incluye un «adelanto» de 4050 euros del Plan Auto+, un préstamo que pagas tú si la ayuda no llega. No queda claro el precio al contado, así que no lo damos.",
-        "en": "GAC Spain advertises €30,995, but says that figure includes a €4,050 “advance” on Plan Auto+, a loan you repay if the grant never comes. The cash price is unclear, so we give none."
+        "es": "En la web de GAC no hemos podido leer un precio al contado que sirva para la versión Premium 60 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on GAC’s website for the Premium 60 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Premium 60 kWh",
-          "precio": null,
+          "precio": 31660,
           "wltp": 430,
           "bateria": 60,
           "dc": null,
@@ -1365,8 +1477,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "aion-v",
@@ -1383,13 +1496,13 @@
         "bateria": false
       },
       "precioNota": {
-        "es": "GAC España anuncia 37 995 euros, pero dice que esa cifra incluye un «adelanto» de 4050 euros del Plan Auto+, un préstamo que pagas tú si la ayuda no llega. No queda claro el precio al contado, así que no lo damos.",
-        "en": "GAC Spain advertises €37,995, but says that figure includes a €4,050 “advance” on Plan Auto+, a loan you repay if the grant never comes. The cash price is unclear, so we give none."
+        "es": "En la web de GAC no hemos podido leer un precio al contado que sirva para la versión Premium 75 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on GAC’s website for the Premium 75 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Premium 75 kWh",
-          "precio": null,
+          "precio": 41260,
           "wltp": 510,
           "bateria": 75,
           "dc": null,
@@ -1413,8 +1526,58 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "alfa-romeo-junior",
+      "marca": "Alfa Romeo",
+      "modelo": "Junior Elettrica",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.173,
+      "maletero": 400,
+      "listaBlanca": {
+        "nombre": "JUNIOR ELETTRICA",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Alfa Romeo no hemos podido leer un precio al contado que sirva para la versión 115 kW, 54 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Alfa Romeo’s website for the 115 kW, 54 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "115 kW, 54 kWh",
+          "precio": 38359,
+          "wltp": 410,
+          "bateria": 54.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 156,
+          "consumo": 15.1
+        }
+      ],
+      "fuente": "m_alfa_romeo_junior",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "alfa-romeo-junior.webp",
+        "autor": "Alexander-93",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Junior_Auto_Zuerich_2024_DSC_6376.jpg",
+        "titulo": "File:Alfa Romeo Junior Auto Zuerich 2024 DSC 6376.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "alpine-a290",
@@ -1509,6 +1672,247 @@
       "ventas": null
     },
     {
+      "id": "audi-a2",
+      "marca": "Audi",
+      "modelo": "A2 e-tron",
+      "tipo": "BEV",
+      "categoria": "compacto",
+      "plazas": 5,
+      "largo": 4.324,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "A2 e-tron",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Audi no hemos podido leer un precio al contado que sirva para la versión Attraction 50 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Audi’s website for the Attraction 50 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Attraction 50 kWh",
+          "precio": 37458,
+          "wltp": 421,
+          "bateria": 50.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 170,
+          "consumo": 13.8
+        }
+      ],
+      "fuente": "m_audi_a2",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "audi-a2.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Audi_A2_e-tron_Auto_Zuerich_2026_IMG_8601.jpg",
+        "titulo": "File:Audi A2 e-tron Auto Zuerich 2026 IMG 8601.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "audi-a6",
+      "marca": "Audi",
+      "modelo": "A6 e-tron",
+      "tipo": "BEV",
+      "categoria": "berlina",
+      "plazas": 5,
+      "largo": 4.928,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "A6 Sportback e-tron",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Audi no hemos podido leer un precio al contado que sirva para la versión Sportback Advanced 83 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Audi’s website for the Sportback Advanced 83 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Sportback Advanced 83 kWh",
+          "precio": 67939,
+          "wltp": 624,
+          "bateria": 83.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 286,
+          "consumo": 13.6
+        }
+      ],
+      "fuente": "m_audi_a6",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "audi-a6.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Audi_A6_e-tron_DSC_2836.jpg",
+        "titulo": "File:Audi A6 e-tron DSC 2836.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "audi-e-tron-gt",
+      "marca": "Audi",
+      "modelo": "e-tron GT",
+      "tipo": "BEV",
+      "categoria": "berlina",
+      "plazas": 5,
+      "largo": 4.997,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "En la web de Audi no hemos podido leer un precio al contado que sirva para la versión quattro. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Audi’s website for the quattro version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "quattro",
+          "precio": 111318,
+          "wltp": 601,
+          "bateria": 105.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 503,
+          "consumo": 18.4
+        }
+      ],
+      "fuente": "m_audi_e_tron_gt",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "audi-e-tron-gt.webp",
+        "autor": "Oleg Yunakov",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2025_Audi_e-tron_GT.jpg",
+        "titulo": "File:2025 Audi e-tron GT.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "audi-q4",
+      "marca": "Audi",
+      "modelo": "Q4 e-tron",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.588,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "Q4 e-tron",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Audi no hemos podido leer un precio al contado que sirva para la versión Business 63 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Audi’s website for the Business 63 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Business 63 kWh",
+          "precio": 49663,
+          "wltp": 430,
+          "bateria": 63,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 204,
+          "consumo": 15.7
+        }
+      ],
+      "fuente": "m_audi_q4",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "audi-q4.webp",
+        "autor": "Alexander Migl (Alexander-93)",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:2027_Audi_Q4_e-tron_IMG_8045.jpg",
+        "titulo": "File:2027 Audi Q4 e-tron IMG 8045.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "audi-q6",
+      "marca": "Audi",
+      "modelo": "Q6 e-tron",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.771,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "Q6 SUV e-tron",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Audi no hemos podido leer un precio al contado que sirva para la versión Advanced 83 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Audi’s website for the Advanced 83 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Advanced 83 kWh",
+          "precio": 66019,
+          "wltp": 533,
+          "bateria": 83.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 252,
+          "consumo": 16.0
+        }
+      ],
+      "fuente": "m_audi_q6",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "audi-q6.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_DSC_7829.jpg",
+        "titulo": "File:Audi Q6 e-tron DSC 7829.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
       "id": "bmw-i3",
       "marca": "BMW",
       "modelo": "i3",
@@ -1536,7 +1940,8 @@
           "dcMin": 21,
           "ac": 11,
           "potenciaCv": 374,
-          "consumo": 14.3
+          "consumo": 14.3,
+          "hasta": true
         }
       ],
       "fuente": "m_bmw_i3",
@@ -1584,7 +1989,8 @@
           "dcMin": 32,
           "ac": 11,
           "potenciaCv": 286,
-          "consumo": 14.6
+          "consumo": 14.6,
+          "hasta": true
         }
       ],
       "fuente": "m_bmw_i4",
@@ -1626,7 +2032,7 @@
         {
           "nombre": "eDrive40 M Sport Edition",
           "precio": 71284.93,
-          "wltp": 627,
+          "wltp": 601,
           "bateria": 81.2,
           "dc": 205,
           "dcMin": 30,
@@ -1680,7 +2086,8 @@
           "dcMin": 34,
           "ac": 11,
           "potenciaCv": 408,
-          "consumo": 17.8
+          "consumo": 17.8,
+          "hasta": true
         }
       ],
       "fuente": "m_bmw_ix",
@@ -1728,7 +2135,8 @@
           "dcMin": 29,
           "ac": 11,
           "potenciaCv": 204,
-          "consumo": 14.2
+          "consumo": 14.2,
+          "hasta": true
         }
       ],
       "fuente": "m_bmw_ix1",
@@ -1776,7 +2184,8 @@
           "dcMin": 29,
           "ac": 11,
           "potenciaCv": 204,
-          "consumo": 14.2
+          "consumo": 14.2,
+          "hasta": true
         }
       ],
       "fuente": "m_bmw_ix2",
@@ -1824,7 +2233,8 @@
           "dcMin": 21,
           "ac": 11,
           "potenciaCv": 320,
-          "consumo": 15.7
+          "consumo": 15.7,
+          "hasta": true
         }
       ],
       "fuente": "m_bmw_ix3",
@@ -1912,7 +2322,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 313,
-          "consumo": 16.4
+          "consumo": 16.4,
+          "hasta": true
         }
       ],
       "fuente": "m_byd_atto_3",
@@ -1956,7 +2367,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 204,
-          "consumo": 16
+          "consumo": 16,
+          "hasta": true
         }
       ],
       "fuente": "m_byd_dolphin",
@@ -2044,7 +2456,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 231,
-          "consumo": 15.4
+          "consumo": 15.4,
+          "hasta": true
         }
       ],
       "fuente": "m_byd_seal",
@@ -2167,20 +2580,20 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Citroën anuncia 18 600 euros con el Plan Auto+ y el certificado de ahorro energético ya restados, sin decir cuánto resta cada uno. Sin esas cifras no podemos dar un precio sin ayudas.",
-        "en": "Citroën advertises €18,600 with Plan Auto+ and the energy-saving certificate already taken off, without saying how much each is. Without those figures we cannot give a price before grants."
+        "es": "En la web de Citroën no hemos podido leer un precio al contado que sirva para la versión M Plus 50 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Citroën’s website for the M Plus 50 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Talla M 50 kWh",
-          "precio": null,
-          "wltp": 245,
+          "nombre": "M Plus 50 kWh",
+          "precio": 36539,
+          "wltp": 343,
           "bateria": 50,
           "dc": 100,
           "dcMin": null,
           "ac": null,
           "potenciaCv": 136,
-          "consumo": 22.7
+          "consumo": null
         }
       ],
       "fuente": "m_citroen_e_berlingo",
@@ -2197,8 +2610,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "citroen-e-c3",
@@ -2228,7 +2642,8 @@
           "ac": null,
           "potenciaCv": 113,
           "consumo": 17.2,
-          "dcMin": null
+          "dcMin": null,
+          "hasta": true
         }
       ],
       "fuente": "citroen_ec3",
@@ -2372,7 +2787,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 136,
-          "consumo": 15.0
+          "consumo": 15.0,
+          "hasta": true
         }
       ],
       "fuente": "m_citroen_e_c4_x",
@@ -2420,7 +2836,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 210,
-          "consumo": 17.1
+          "consumo": 17.1,
+          "hasta": true
         }
       ],
       "fuente": "m_citroen_e_c5_aircross",
@@ -2560,7 +2977,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 190,
-          "consumo": 15.4
+          "consumo": 15.4,
+          "hasta": true
         }
       ],
       "fuente": "m_cupra_tavascan",
@@ -2693,7 +3111,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 95,
-          "consumo": 15.6
+          "consumo": 15.6,
+          "hasta": true
         }
       ],
       "fuente": "m_dongfeng_box",
@@ -2950,6 +3369,198 @@
       "ventas": null
     },
     {
+      "id": "ford-capri",
+      "marca": "Ford",
+      "modelo": "Capri",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.468,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "Capri",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Ford no hemos podido leer un precio al contado que sirva para la versión Style 58 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Ford’s website for the Style 58 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Style 58 kWh",
+          "precio": 48928,
+          "wltp": 464,
+          "bateria": 58.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 190,
+          "consumo": 14.8
+        }
+      ],
+      "fuente": "m_ford_capri",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "ford-capri.webp",
+        "autor": "Alexander-93",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Ford_Capri_%282024%29_Auto_Zuerich_2024_DSC_6382.jpg",
+        "titulo": "File:Ford Capri (2024) Auto Zuerich 2024 DSC 6382.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "ford-explorer",
+      "marca": "Ford",
+      "modelo": "Explorer",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.468,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "Explorer",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Ford no hemos podido leer un precio al contado que sirva para la versión Style 58 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Ford’s website for the Style 58 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Style 58 kWh",
+          "precio": 46414,
+          "wltp": 444,
+          "bateria": 58.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 190,
+          "consumo": 15.4
+        }
+      ],
+      "fuente": "m_ford_explorer",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "ford-explorer.webp",
+        "autor": "Alexander-93",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Ford_Explorer_EV_IAA_2023_1X7A0565.jpg",
+        "titulo": "File:Ford Explorer EV IAA 2023 1X7A0565.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "ford-mustang-mach-e",
+      "marca": "Ford",
+      "modelo": "Mustang Mach-E",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.728,
+      "maletero": null,
+      "listaBlanca": null,
+      "precioNota": {
+        "es": "En la web de Ford no hemos podido leer un precio al contado que sirva para la versión Base 73 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Ford’s website for the Base 73 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Base 73 kWh",
+          "precio": 53616,
+          "wltp": 470,
+          "bateria": 73.0,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 268,
+          "consumo": 18.5
+        }
+      ],
+      "fuente": "m_ford_mustang_mach_e",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "ford-mustang-mach-e.webp",
+        "autor": "Alexander Migl",
+        "licencia": "CC BY-SA 4.0",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_Mach-E_Leonberg_2022_1X7A0434.jpg",
+        "titulo": "File:Ford Mustang Mach-E Leonberg 2022 1X7A0434.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
+      "id": "ford-puma",
+      "marca": "Ford",
+      "modelo": "Puma Gen-E",
+      "tipo": "BEV",
+      "categoria": "suv",
+      "plazas": 5,
+      "largo": 4.186,
+      "maletero": null,
+      "listaBlanca": {
+        "nombre": "Puma Gen-E",
+        "montaje": true,
+        "bateria": true
+      },
+      "precioNota": {
+        "es": "En la web de Ford no hemos podido leer un precio al contado que sirva para la versión Gen-E 46,8 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Ford’s website for the Gen-E 46,8 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
+      },
+      "versiones": [
+        {
+          "nombre": "Gen-E 46,8 kWh",
+          "precio": 34261,
+          "wltp": 417,
+          "bateria": 46.8,
+          "dc": null,
+          "dcMin": null,
+          "ac": null,
+          "potenciaCv": 169,
+          "consumo": 13.0
+        }
+      ],
+      "fuente": "m_ford_puma",
+      "leido": "2026-12-13",
+      "foto": {
+        "file": "ford-puma.webp",
+        "autor": "M 93",
+        "licencia": "CC BY-SA 3.0 de",
+        "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.es",
+        "pagina": "https://commons.wikimedia.org/wiki/File:Ford_Puma_Gen-E_Premium_%E2%80%93_f_28022026.jpg",
+        "titulo": "File:Ford Puma Gen-E Premium – f 28022026.jpg",
+        "alt": {
+          "es": "vista delantera de tres cuartos",
+          "en": "three-quarter front view"
+        }
+      },
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
+    },
+    {
       "id": "geely-e2",
       "marca": "Geely",
       "modelo": "E2",
@@ -3105,7 +3716,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 147,
-          "consumo": 14.1
+          "consumo": 14.1,
+          "hasta": true
         }
       ],
       "fuente": "m_hyundai_ioniq_3",
@@ -3149,7 +3761,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 170,
-          "consumo": 15.6
+          "consumo": 15.6,
+          "hasta": true
         }
       ],
       "fuente": "m_hyundai_ioniq_5",
@@ -3197,7 +3810,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 151,
-          "consumo": 13.4
+          "consumo": 13.4,
+          "hasta": true
         }
       ],
       "fuente": "m_hyundai_ioniq_6",
@@ -3241,7 +3855,8 @@
           "dcMin": 24,
           "ac": null,
           "potenciaCv": 218,
-          "consumo": 19.9
+          "consumo": 19.9,
+          "hasta": true
         }
       ],
       "fuente": "m_hyundai_ioniq_9",
@@ -3320,20 +3935,21 @@
       "maletero": 480,
       "listaBlanca": null,
       "precioNota": {
-        "es": "La web española de Jaecoo solo dice «ahorra hasta 11 200 euros», sin dar el precio del que se parte. Autonomía y batería son las que publica la marca.",
-        "en": "Jaecoo’s Spanish website only says “save up to €11,200”, without the price it starts from. Range and battery are the brand’s own figures."
+        "es": "En la web de Jaecoo no hemos podido leer un precio al contado que sirva para la versión Pure 61 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Jaecoo’s website for the Pure 61 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "61 kWh",
-          "precio": null,
+          "nombre": "Pure 61 kWh",
+          "precio": 34895,
           "wltp": 402,
           "bateria": 60.9,
           "dc": 130,
           "dcMin": null,
           "ac": 11,
           "potenciaCv": 211,
-          "consumo": 16.5
+          "consumo": 16.5,
+          "hasta": true
         }
       ],
       "fuente": "m_jaecoo_5",
@@ -3350,8 +3966,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 951
+      "tipoPrecio": "catalogo",
+      "ventas": 951,
+      "precioDe": "motor.es"
     },
     {
       "id": "jeep-avenger",
@@ -3627,13 +4244,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Kia no publica el precio de este modelo en la página de especificaciones ni en el catálogo español: solo sale en el configurador. Los datos son los del IDAE para la versión Air.",
-        "en": "Kia does not publish this model’s price on its specifications page or in the Spanish brochure: it only appears in the configurator. The figures are IDAE’s for the Air version."
+        "es": "En la web de Kia no hemos podido leer un precio al contado que sirva para la versión Air 58,3 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Kia’s website for the Air 58,3 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Air 58 kWh",
-          "precio": null,
+          "nombre": "Air 58,3 kWh",
+          "precio": 37953,
           "wltp": 440,
           "bateria": 58.0,
           "dc": null,
@@ -3657,8 +4274,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 785
+      "tipoPrecio": "catalogo",
+      "ventas": 785,
+      "precioDe": "motor.es"
     },
     {
       "id": "kia-ev5",
@@ -3671,13 +4289,13 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Kia no publica el precio de este modelo en la página de especificaciones ni en el catálogo español: solo sale en el configurador. Los datos son los del IDAE para la versión Air.",
-        "en": "Kia does not publish this model’s price on its specifications page or in the Spanish brochure: it only appears in the configurator. The figures are IDAE’s for the Air version."
+        "es": "En la web de Kia no hemos podido leer un precio al contado que sirva para la versión Air Long Range 81 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Kia’s website for the Air Long Range 81 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Air",
-          "precio": null,
+          "nombre": "Air Long Range 81 kWh",
+          "precio": 45308,
           "wltp": 520,
           "bateria": 81.0,
           "dc": null,
@@ -3701,8 +4319,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 508
+      "tipoPrecio": "catalogo",
+      "ventas": 508,
+      "precioDe": "motor.es"
     },
     {
       "id": "kia-ev6",
@@ -3715,20 +4334,20 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Kia no publica el precio de este modelo en la página de especificaciones ni en el catálogo español: solo sale en el configurador. Los datos son los del IDAE para la versión Air.",
-        "en": "Kia does not publish this model’s price on its specifications page or in the Spanish brochure: it only appears in the configurator. The figures are IDAE’s for the Air version."
+        "es": "En la web de Kia no hemos podido leer un precio al contado que sirva para la versión Air 63 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Kia’s website for the Air 63 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Air RWD",
-          "precio": null,
-          "wltp": 560,
-          "bateria": 77.0,
+          "nombre": "Air 63 kWh",
+          "precio": 48543,
+          "wltp": 428,
+          "bateria": 63,
           "dc": null,
           "dcMin": null,
           "ac": null,
-          "potenciaCv": 228,
-          "consumo": 16.9
+          "potenciaCv": 170,
+          "consumo": null
         }
       ],
       "fuente": "m_kia_ev6",
@@ -3745,8 +4364,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 191
+      "tipoPrecio": "catalogo",
+      "ventas": 191,
+      "precioDe": "motor.es"
     },
     {
       "id": "kia-ev9",
@@ -3759,20 +4379,20 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "Kia no publica el precio de este modelo en la página de especificaciones ni en el catálogo español: solo sale en el configurador. Los datos son los del IDAE para la versión GT-Line.",
-        "en": "Kia does not publish this model’s price on its specifications page or in the Spanish brochure: it only appears in the configurator. The figures are IDAE’s for the GT-Line version."
+        "es": "En la web de Kia no hemos podido leer un precio al contado que sirva para la versión Air 76,1 kWh, 7 plazas. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Kia’s website for the Air 76,1 kWh, 7 plazas version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "GT-Line AWD 7 plazas",
-          "precio": null,
-          "wltp": 505,
-          "bateria": 100.0,
+          "nombre": "Air 76,1 kWh, 7 plazas",
+          "precio": 65713,
+          "wltp": 443,
+          "bateria": 76.1,
           "dc": null,
           "dcMin": null,
           "ac": null,
-          "potenciaCv": 385,
-          "consumo": 22.8
+          "potenciaCv": 218,
+          "consumo": null
         }
       ],
       "fuente": "m_kia_ev9",
@@ -3789,8 +4409,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "lancia-ypsilon",
@@ -3970,7 +4591,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 3035
+      "ventas": 3035,
+      "financiado": true
     },
     {
       "id": "leapmotor-c10",
@@ -4014,7 +4636,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 462
+      "ventas": 462,
+      "financiado": true
     },
     {
       "id": "leapmotor-t03",
@@ -4084,7 +4707,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 224,
-          "consumo": 15.0
+          "consumo": 15.0,
+          "hasta": true
         }
       ],
       "fuente": "m_lexus_rz",
@@ -4172,7 +4796,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 258,
-          "consumo": 16.6
+          "consumo": 16.6,
+          "hasta": true
         }
       ],
       "fuente": "m_mazda_6e",
@@ -4302,13 +4927,13 @@
         {
           "nombre": "400 4MATIC",
           "precio": 66900,
-          "wltp": 743,
+          "wltp": 668,
           "bateria": 94,
           "dc": 330,
           "dcMin": 22,
           "ac": 11,
           "potenciaCv": 489,
-          "consumo": 14.6
+          "consumo": 18.5
         }
       ],
       "fuente": "m_mercedes_clase_c",
@@ -4350,13 +4975,13 @@
         {
           "nombre": "350+",
           "precio": 74654.45,
-          "wltp": 690,
+          "wltp": 655,
           "bateria": 96,
           "dc": 170,
           "dcMin": 32,
           "ac": 11,
           "potenciaCv": 320,
-          "consumo": 16.1
+          "consumo": 19.4
         }
       ],
       "fuente": "m_mercedes_eqe",
@@ -4394,13 +5019,13 @@
         {
           "nombre": "400",
           "precio": 111355.25,
-          "wltp": 785,
+          "wltp": 752,
           "bateria": 112,
           "dc": 330,
           "dcMin": 25,
           "ac": 11,
           "potenciaCv": 367,
-          "consumo": 16.5
+          "consumo": 19.2
         }
       ],
       "fuente": "m_mercedes_eqs",
@@ -4523,13 +5148,13 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "El día de la lectura, la web de MG en España llevaba a la francesa, sin precios españoles. Los datos son los del IDAE.",
-        "en": "On the day we read it, MG’s Spanish website led to the French one, with no Spanish prices. The figures are IDAE’s."
+        "es": "En la web de MG no hemos podido leer un precio al contado que sirva para la versión Premium 64 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on MG’s website for the Premium 64 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Premium 64 kWh",
-          "precio": null,
+          "precio": 37548,
           "wltp": 452,
           "bateria": 64.0,
           "dc": null,
@@ -4539,7 +5164,7 @@
           "consumo": 17.6
         }
       ],
-      "fuente": "idae",
+      "fuente": "m_mg_4",
       "leido": "2026-12-13",
       "foto": {
         "file": "mg-4.webp",
@@ -4553,8 +5178,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 1197
+      "tipoPrecio": "catalogo",
+      "ventas": 1197,
+      "precioDe": "motor.es"
     },
     {
       "id": "mg-4-urban",
@@ -4611,13 +5237,13 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "El día de la lectura, la web de MG en España llevaba a la francesa, sin precios españoles. Los datos son los del IDAE.",
-        "en": "On the day we read it, MG’s Spanish website led to the French one, with no Spanish prices. The figures are IDAE’s."
+        "es": "En la web de MG no hemos podido leer un precio al contado que sirva para la versión Comfort 49 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on MG’s website for the Comfort 49 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Comfort 49 kWh",
-          "precio": null,
+          "precio": 32698,
           "wltp": 370,
           "bateria": 49.0,
           "dc": null,
@@ -4627,7 +5253,7 @@
           "consumo": 15.1
         }
       ],
-      "fuente": "idae",
+      "fuente": "m_mg_s5",
       "leido": "2026-12-13",
       "foto": {
         "file": "mg-s5.webp",
@@ -4641,8 +5267,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 680
+      "tipoPrecio": "catalogo",
+      "ventas": 680,
+      "precioDe": "motor.es"
     },
     {
       "id": "mg-s6",
@@ -4723,7 +5350,8 @@
           "dcMin": 29,
           "ac": 11,
           "potenciaCv": 184,
-          "consumo": 14.2
+          "consumo": 14.2,
+          "hasta": true
         }
       ],
       "fuente": "m_mini_aceman",
@@ -4767,7 +5395,8 @@
           "dcMin": 28,
           "ac": 11,
           "potenciaCv": 184,
-          "consumo": 13.8
+          "consumo": 13.8,
+          "hasta": true
         }
       ],
       "fuente": "m_mini_cooper",
@@ -4859,7 +5488,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 177,
-          "consumo": 13.7
+          "consumo": 13.7,
+          "hasta": true
         }
       ],
       "fuente": "m_nissan_leaf",
@@ -4877,7 +5507,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 287
+      "ventas": 287,
+      "financiado": true
     },
     {
       "id": "nissan-micra",
@@ -4894,20 +5525,21 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Nissan solo publica cuotas mensuales para el Micra en su web española, ningún precio al contado.",
-        "en": "Nissan only publishes monthly payments for the Micra on its Spanish website, no cash price."
+        "es": "En la web de Nissan no hemos podido leer un precio al contado que sirva para la versión Acenta 40 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Nissan’s website for the Acenta 40 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "40 kWh",
-          "precio": null,
+          "nombre": "Acenta 40 kWh",
+          "precio": 28515,
           "wltp": 317,
           "bateria": 40,
           "dc": null,
           "dcMin": null,
           "ac": null,
           "potenciaCv": 122,
-          "consumo": 14.3
+          "consumo": 14.3,
+          "hasta": true
         }
       ],
       "fuente": "m_nissan_micra",
@@ -4924,8 +5556,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 1009
+      "tipoPrecio": "catalogo",
+      "ventas": 1009,
+      "precioDe": "motor.es"
     },
     {
       "id": "omoda-5",
@@ -4938,13 +5571,13 @@
       "maletero": 442,
       "listaBlanca": null,
       "precioNota": {
-        "es": "La web española de Omoda solo dice «ahorra hasta 9600 euros», sin dar el precio del que se parte. Autonomía y batería son las que publica la marca.",
-        "en": "Omoda’s Spanish website only says “save up to €9,600”, without the price it starts from. Range and battery are the brand’s own figures."
+        "es": "En la web de Omoda no hemos podido leer un precio al contado que sirva para la versión Pure 61 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Omoda’s website for the Pure 61 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "61 kWh",
-          "precio": null,
+          "nombre": "Pure 61 kWh",
+          "precio": 34295,
           "wltp": 430,
           "bateria": 61,
           "dc": 130,
@@ -4968,8 +5601,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 1024
+      "tipoPrecio": "catalogo",
+      "ventas": 1024,
+      "precioDe": "motor.es"
     },
     {
       "id": "opel-astra",
@@ -4986,20 +5620,20 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "La web española de Opel solo anuncia cuotas mensuales para esta versión eléctrica, sin precio al contado. Los datos son los del IDAE para la versión Edition.",
-        "en": "Opel’s Spanish website only advertises monthly payments for this electric version, with no cash price. The figures are IDAE’s for the Edition version."
+        "es": "En la web de Opel no hemos podido leer un precio al contado que sirva para la versión Edition 58 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Opel’s website for the Edition 58 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Edition",
-          "precio": null,
-          "wltp": 419,
-          "bateria": 54.0,
+          "nombre": "Edition 58 kWh",
+          "precio": 39674,
+          "wltp": 454,
+          "bateria": 58.0,
           "dc": 100,
           "dcMin": null,
           "ac": 11,
           "potenciaCv": 156,
-          "consumo": 14.8
+          "consumo": null
         }
       ],
       "fuente": "m_opel_astra",
@@ -5016,8 +5650,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "opel-combo",
@@ -5034,13 +5669,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "La web española de Opel solo anuncia cuotas mensuales para esta versión eléctrica, sin precio al contado. Los datos son los del IDAE para la versión de 50 kWh.",
-        "en": "Opel’s Spanish website only advertises monthly payments for this electric version, with no cash price. The figures are IDAE’s for the de 50 kWh version."
+        "es": "En la web de Opel no hemos podido leer un precio al contado que sirva para la versión 50 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Opel’s website for the 50 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "50 kWh",
-          "precio": null,
+          "precio": 36994,
           "wltp": 345,
           "bateria": 50.0,
           "dc": null,
@@ -5064,8 +5699,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "opel-corsa",
@@ -5082,13 +5718,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "La web española de Opel solo anuncia cuotas mensuales para esta versión eléctrica, sin precio al contado. Los datos son los del IDAE para la versión Edition.",
-        "en": "Opel’s Spanish website only advertises monthly payments for this electric version, with no cash price. The figures are IDAE’s for the Edition version."
+        "es": "En la web de Opel no hemos podido leer un precio al contado que sirva para la versión Edition 50 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Opel’s website for the Edition 50 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Edition",
-          "precio": null,
+          "nombre": "Edition 50 kWh",
+          "precio": 34354,
           "wltp": 354,
           "bateria": 50.0,
           "dc": null,
@@ -5112,8 +5748,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 244
+      "tipoPrecio": "catalogo",
+      "ventas": 244,
+      "precioDe": "motor.es"
     },
     {
       "id": "opel-frontera",
@@ -5130,13 +5767,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "La única oferta al contado que enseñaba la web de Opel caducó el 30 de noviembre de 2026 y era de otra versión. Los datos son los del IDAE para la Edition.",
-        "en": "The only cash offer on Opel’s website expired on 30 November 2026 and was for another version. The figures are IDAE’s for the Edition."
+        "es": "En la web de Opel no hemos podido leer un precio al contado que sirva para la versión Edition 44 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Opel’s website for the Edition 44 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Edition 44 kWh",
-          "precio": null,
+          "precio": 30474,
           "wltp": 305,
           "bateria": 44,
           "dc": null,
@@ -5160,8 +5797,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 1508
+      "tipoPrecio": "catalogo",
+      "ventas": 1508,
+      "precioDe": "motor.es"
     },
     {
       "id": "opel-grandland",
@@ -5178,13 +5816,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "La web española de Opel solo anuncia cuotas mensuales para esta versión eléctrica, sin precio al contado. Los datos son los del IDAE para la versión Edition.",
-        "en": "Opel’s Spanish website only advertises monthly payments for this electric version, with no cash price. The figures are IDAE’s for the Edition version."
+        "es": "En la web de Opel no hemos podido leer un precio al contado que sirva para la versión Edition 73 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Opel’s website for the Edition 73 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Edition 73 kWh",
-          "precio": null,
+          "precio": 47374,
           "wltp": 523,
           "bateria": 73.0,
           "dc": null,
@@ -5208,8 +5846,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "opel-mokka",
@@ -5226,13 +5865,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "La web española de Opel solo anuncia cuotas mensuales para esta versión eléctrica, sin precio al contado. Los datos son los del IDAE para la versión Edition.",
-        "en": "Opel’s Spanish website only advertises monthly payments for this electric version, with no cash price. The figures are IDAE’s for the Edition version."
+        "es": "En la web de Opel no hemos podido leer un precio al contado que sirva para la versión Edition 54 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Opel’s website for the Edition 54 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Edition",
-          "precio": null,
+          "nombre": "Edition 54 kWh",
+          "precio": 38024,
           "wltp": 403,
           "bateria": 54.0,
           "dc": null,
@@ -5256,8 +5895,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "peugeot-e-2008",
@@ -5287,7 +5927,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 156,
-          "consumo": 15.3
+          "consumo": 15.3,
+          "hasta": true
         }
       ],
       "fuente": "m_peugeot_e_2008",
@@ -5335,7 +5976,8 @@
           "dcMin": null,
           "ac": 7.4,
           "potenciaCv": 136,
-          "consumo": 15.4
+          "consumo": 15.4,
+          "hasta": true
         }
       ],
       "fuente": "m_peugeot_e_208",
@@ -5521,13 +6163,14 @@
         {
           "nombre": "Allure Standard",
           "precio": 30058.08,
-          "wltp": 245,
+          "wltp": 339,
           "bateria": 50.0,
           "dc": null,
           "dcMin": null,
           "ac": null,
           "potenciaCv": 136,
-          "consumo": 22.7
+          "consumo": null,
+          "hasta": true
         }
       ],
       "fuente": "m_peugeot_e_rifter",
@@ -5571,7 +6214,8 @@
           "dcMin": 26,
           "ac": 11,
           "potenciaCv": 272,
-          "consumo": 14.9
+          "consumo": 14.9,
+          "hasta": true
         },
         {
           "nombre": "Long range Single motor",
@@ -5626,7 +6270,8 @@
           "dcMin": 22,
           "ac": 11,
           "potenciaCv": 333,
-          "consumo": 17.7
+          "consumo": 17.7,
+          "hasta": true
         },
         {
           "nombre": "Dual motor",
@@ -5681,7 +6326,8 @@
           "dcMin": 30,
           "ac": 11,
           "potenciaCv": 272,
-          "consumo": 17.8
+          "consumo": 17.8,
+          "hasta": true
         },
         {
           "nombre": "Dual motor",
@@ -5736,7 +6382,8 @@
           "dcMin": 16,
           "ac": null,
           "potenciaCv": 408,
-          "consumo": 22.9
+          "consumo": 22.9,
+          "hasta": true
         }
       ],
       "fuente": "m_porsche_cayenne",
@@ -5784,7 +6431,8 @@
           "dcMin": 21,
           "ac": null,
           "potenciaCv": 340,
-          "consumo": 19.9
+          "consumo": 19.9,
+          "hasta": true
         }
       ],
       "fuente": "m_porsche_macan",
@@ -5832,7 +6480,8 @@
           "dcMin": 18,
           "ac": null,
           "potenciaCv": 408,
-          "consumo": 16.6
+          "consumo": 16.6,
+          "hasta": true
         }
       ],
       "fuente": "m_porsche_taycan",
@@ -5884,7 +6533,8 @@
           "ac": 11,
           "potenciaCv": 120,
           "consumo": 14.0,
-          "dcMin": null
+          "dcMin": null,
+          "hasta": true
         }
       ],
       "fuente": "renault_4",
@@ -5932,7 +6582,8 @@
           "ac": 11,
           "potenciaCv": 120,
           "consumo": 14.0,
-          "dcMin": null
+          "dcMin": null,
+          "hasta": true
         }
       ],
       "fuente": "renault_5",
@@ -5980,7 +6631,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 220,
-          "consumo": 15.3
+          "consumo": 15.3,
+          "hasta": true
         }
       ],
       "fuente": "m_renault_megane",
@@ -6076,7 +6728,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 80,
-          "consumo": 12.2
+          "consumo": 12.2,
+          "hasta": true
         }
       ],
       "fuente": "m_renault_twingo",
@@ -6142,7 +6795,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 2654
+      "ventas": 2654,
+      "financiado": true
     },
     {
       "id": "skoda-enyaq",
@@ -6190,7 +6844,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 663
+      "ventas": 663,
+      "financiado": true
     },
     {
       "id": "skoda-epiq",
@@ -6238,7 +6893,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": 632
+      "ventas": 632,
+      "financiado": true
     },
     {
       "id": "skoda-peaq",
@@ -6268,7 +6924,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 286,
-          "consumo": 15.0
+          "consumo": 15.0,
+          "hasta": true
         }
       ],
       "fuente": "m_skoda_peaq",
@@ -6286,7 +6943,8 @@
         }
       },
       "tipoPrecio": "oferta",
-      "ventas": null
+      "ventas": null,
+      "financiado": true
     },
     {
       "id": "smart-1",
@@ -6299,13 +6957,13 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "La web española de smart enseña descuentos, no un precio de tarifa. Los datos son los del IDAE para la versión de entrada.",
-        "en": "smart’s Spanish website shows discounts, not a list price. The figures are IDAE’s for the entry version."
+        "es": "En la web de smart no hemos podido leer un precio al contado que sirva para la versión Pure 49 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on smart’s website for the Pure 49 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
-          "nombre": "Pro 49 kWh",
-          "precio": null,
+          "nombre": "Pure 49 kWh",
+          "precio": 37049,
           "wltp": 310,
           "bateria": 49.0,
           "dc": null,
@@ -6329,8 +6987,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 219
+      "tipoPrecio": "catalogo",
+      "ventas": 219,
+      "precioDe": "motor.es"
     },
     {
       "id": "smart-3",
@@ -6343,13 +7002,13 @@
       "maletero": 370,
       "listaBlanca": null,
       "precioNota": {
-        "es": "La web española de smart enseña descuentos, no un precio de tarifa. Los datos son los del IDAE para la versión de entrada.",
-        "en": "smart’s Spanish website shows discounts, not a list price. The figures are IDAE’s for the entry version."
+        "es": "En la web de smart no hemos podido leer un precio al contado que sirva para la versión Pro 49 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on smart’s website for the Pro 49 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Pro 49 kWh",
-          "precio": null,
+          "precio": 41760,
           "wltp": 325,
           "bateria": 49.0,
           "dc": null,
@@ -6373,8 +7032,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "smart-5",
@@ -6387,13 +7047,13 @@
       "maletero": null,
       "listaBlanca": null,
       "precioNota": {
-        "es": "La web española de smart enseña descuentos, no un precio de tarifa. Los datos son los del IDAE para la versión de entrada.",
-        "en": "smart’s Spanish website shows discounts, not a list price. The figures are IDAE’s for the entry version."
+        "es": "En la web de smart no hemos podido leer un precio al contado que sirva para la versión Pro+ 100 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on smart’s website for the Pro+ 100 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Pro+ 100 kWh",
-          "precio": null,
+          "precio": 53510,
           "wltp": 590,
           "bateria": 100.0,
           "dc": null,
@@ -6417,8 +7077,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 216
+      "tipoPrecio": "catalogo",
+      "ventas": 216,
+      "precioDe": "motor.es"
     },
     {
       "id": "suzuki-e-vitara",
@@ -6486,13 +7147,13 @@
       "maletero": 682,
       "listaBlanca": null,
       "precioNota": {
-        "es": "La página del Model 3 en tesla.com/es_es enseña autonomía, consumo, maletero y carga, pero no el precio: Tesla lo reserva al configurador, que no hemos podido leer. Por eso la calculadora te pide la cifra.",
-        "en": "The Model 3 page on tesla.com/es_es shows range, consumption, boot and charging, but no price: Tesla keeps it for the configurator, which we could not read. That is why the calculator asks you for the figure."
+        "es": "En la web de Tesla no hemos podido leer un precio al contado que sirva para la versión Tracción trasera. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Tesla’s website for the Tracción trasera version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Tracción trasera",
-          "precio": null,
+          "precio": 36990,
           "wltp": 572,
           "bateria": 63.0,
           "dc": 175,
@@ -6502,8 +7163,8 @@
           "dcMin": null
         }
       ],
-      "fuente": "tesla_model3",
-      "leido": "2026-12-12",
+      "fuente": "m_tesla_model_3",
+      "leido": "2026-12-13",
       "foto": {
         "file": "tesla-model-3.webp",
         "autor": "Alexander-93",
@@ -6516,8 +7177,10 @@
           "en": "Tesla Model 3, three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 11926
+      "tipoPrecio": "catalogo",
+      "ventas": 11926,
+      "precioDe": "motor.es",
+      "fuenteDatos": "tesla_model3"
     },
     {
       "id": "tesla-model-y",
@@ -6534,13 +7197,13 @@
         "bateria": false
       },
       "precioNota": {
-        "es": "Igual que con su hermano, Tesla no da el precio del Model Y fuera del configurador de su web española. Con el precio que te salga, la calculadora sitúa el coche en su tramo y aplica el 15 % de montaje europeo de la Lista Blanca.",
-        "en": "As with its sibling, Tesla gives no Model Y price outside the configurator on its Spanish site. With the price you get there, the calculator places the car in its band and applies the white list’s 15% for European assembly."
+        "es": "En la web de Tesla no hemos podido leer un precio al contado que sirva para la versión Tracción trasera. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Tesla’s website for the Tracción trasera version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Tracción trasera",
-          "precio": null,
+          "precio": 40990,
           "wltp": 525,
           "bateria": null,
           "dc": 175,
@@ -6550,8 +7213,8 @@
           "dcMin": null
         }
       ],
-      "fuente": "tesla_modely",
-      "leido": "2026-12-12",
+      "fuente": "m_tesla_model_y",
+      "leido": "2026-12-13",
       "foto": {
         "file": "tesla-model-y.webp",
         "autor": "Alexander Migl",
@@ -6564,8 +7227,10 @@
           "en": "Tesla Model Y, three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": 6166
+      "tipoPrecio": "catalogo",
+      "ventas": 6166,
+      "precioDe": "motor.es",
+      "fuenteDatos": "tesla_modely"
     },
     {
       "id": "toyota-bz4x",
@@ -6591,7 +7256,8 @@
           "dcMin": null,
           "ac": null,
           "potenciaCv": 227,
-          "consumo": 13.9
+          "consumo": 13.9,
+          "hasta": true
         }
       ],
       "fuente": "m_toyota_bz4x",
@@ -6635,7 +7301,8 @@
           "dcMin": 28,
           "ac": null,
           "potenciaCv": 224,
-          "consumo": 13.4
+          "consumo": 13.4,
+          "hasta": true
         }
       ],
       "fuente": "m_toyota_chr_plus",
@@ -6687,7 +7354,8 @@
           "dcMin": 26,
           "ac": null,
           "potenciaCv": 238,
-          "consumo": 16.7
+          "consumo": 16.7,
+          "hasta": true
         }
       ],
       "fuente": "m_volvo_ec40",
@@ -6731,7 +7399,8 @@
           "dcMin": 22,
           "ac": null,
           "potenciaCv": 333,
-          "consumo": 15.6
+          "consumo": 15.6,
+          "hasta": true
         }
       ],
       "fuente": "m_volvo_es90",
@@ -6779,7 +7448,8 @@
           "ac": null,
           "potenciaCv": 272,
           "consumo": 16.9,
-          "dcMin": null
+          "dcMin": null,
+          "hasta": true
         },
         {
           "nombre": "P5 Long Range 69 kWh",
@@ -6842,7 +7512,8 @@
           "dcMin": 26,
           "ac": null,
           "potenciaCv": 238,
-          "consumo": 17.1
+          "consumo": 17.1,
+          "hasta": true
         },
         {
           "nombre": "EX40 P5 Long Range",
@@ -6901,7 +7572,8 @@
           "dcMin": 16,
           "ac": null,
           "potenciaCv": 374,
-          "consumo": 14.9
+          "consumo": 14.9,
+          "hasta": true
         }
       ],
       "fuente": "m_volvo_ex60",
@@ -6945,7 +7617,8 @@
           "dcMin": 22,
           "ac": null,
           "potenciaCv": 333,
-          "consumo": 18.6
+          "consumo": 18.6,
+          "hasta": true
         }
       ],
       "fuente": "m_volvo_ex90",
@@ -6971,7 +7644,7 @@
       "modelo": "ID. Buzz",
       "tipo": "BEV",
       "categoria": "monovolumen",
-      "plazas": 7,
+      "plazas": 5,
       "largo": 4.712,
       "maletero": null,
       "listaBlanca": {
@@ -6980,13 +7653,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Volkswagen publica 47 325,52 euros para la versión e-Motion de 7 plazas, con su descuento y solo si financias con la marca. La nota no dice que reste el Plan Auto+.",
-        "en": "Volkswagen publishes €47,325.52 for the seven-seat e-Motion version, with its discount and only with its own finance. The note does not say it deducts Plan Auto+."
+        "es": "En la web de Volkswagen no hemos podido leer un precio al contado que sirva para la versión Pro 5 plazas, 79 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026. Volkswagen solo rebaja este modelo a quien financia con su banco; por eso usamos la tarifa.",
+        "en": "We could not read a usable cash price on Volkswagen’s website for the Pro 5 plazas, 79 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026. Volkswagen only discounts this model for buyers who use its finance, so we use the list price."
       },
       "versiones": [
         {
-          "nombre": "e-Motion 7 plazas, 79 kWh",
-          "precio": 47325.52,
+          "nombre": "Pro 5 plazas, 79 kWh",
+          "precio": 58055,
           "wltp": 454,
           "bateria": 79,
           "dc": null,
@@ -7010,8 +7683,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "oferta",
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "vw-id-cross",
@@ -7028,13 +7702,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Volkswagen anuncia 25.498 euros para la versión Match 37 kWh, con 1000 euros del Plan Auto+ y 1000 euros del certificado de ahorro energético ya restados, y solo si financias con la marca. Sumando esas cantidades quedan 27.498 euros, el precio que comparamos. En la misma página Volkswagen destaca 20.500 euros, una cifra aún más baja ligada a su financiación.",
-        "en": "Volkswagen advertises €25,498 for the Match 37 kWh version, with €1,000 of Plan Auto+ and €1,000 of energy-saving certificate already taken off, and only with its own finance. Adding those back gives €27,498, the price we compare. On the same page Volkswagen puts €20,500 in big type, a lower figure still, tied to its finance."
+        "es": "En la web de Volkswagen no hemos podido leer un precio al contado que sirva para la versión Life 37 kWh, 116 CV. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026. Volkswagen solo rebaja este modelo a quien financia con su banco; por eso usamos la tarifa.",
+        "en": "We could not read a usable cash price on Volkswagen’s website for the Life 37 kWh, 116 CV version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026. Volkswagen only discounts this model for buyers who use its finance, so we use the list price."
       },
       "versiones": [
         {
-          "nombre": "Match 37 kWh",
-          "precio": 27498.38,
+          "nombre": "Life 37 kWh, 116 CV",
+          "precio": 28580,
           "wltp": 304,
           "bateria": 37.0,
           "dc": null,
@@ -7058,8 +7732,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "oferta",
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "vw-id-polo",
@@ -7076,13 +7751,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Volkswagen anuncia 22.924 euros para la versión Match 37 kWh, con 1000 euros del Plan Auto+ y 1000 euros del certificado de ahorro energético ya restados, y solo si financias con la marca. Sumando esas cantidades quedan 24.924 euros, el precio que comparamos. En la misma página Volkswagen destaca 18.100 euros, una cifra aún más baja ligada a su financiación.",
-        "en": "Volkswagen advertises €22,924 for the Match 37 kWh version, with €1,000 of Plan Auto+ and €1,000 of energy-saving certificate already taken off, and only with its own finance. Adding those back gives €24,924, the price we compare. On the same page Volkswagen puts €18,100 in big type, a lower figure still, tied to its finance."
+        "es": "En la web de Volkswagen no hemos podido leer un precio al contado que sirva para la versión Match 37 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026. Volkswagen solo rebaja este modelo a quien financia con su banco; por eso usamos la tarifa.",
+        "en": "We could not read a usable cash price on Volkswagen’s website for the Match 37 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026. Volkswagen only discounts this model for buyers who use its finance, so we use the list price."
       },
       "versiones": [
         {
           "nombre": "Match 37 kWh",
-          "precio": 24923.75,
+          "precio": 26026,
           "wltp": 334,
           "bateria": 37.0,
           "dc": null,
@@ -7106,8 +7781,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "oferta",
-      "ventas": 518
+      "tipoPrecio": "catalogo",
+      "ventas": 518,
+      "precioDe": "motor.es"
     },
     {
       "id": "vw-id3",
@@ -7124,13 +7800,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Volkswagen anuncia 30.993 euros para la versión Life 50 kWh, con 1000 euros del Plan Auto+ y 1000 euros del certificado de ahorro energético ya restados, y solo si financias con la marca. Sumando esas cantidades quedan 32.993 euros, el precio que comparamos. En la misma página Volkswagen destaca 25.000 euros, una cifra aún más baja ligada a su financiación.",
-        "en": "Volkswagen advertises €30,993 for the Life 50 kWh version, with €1,000 of Plan Auto+ and €1,000 of energy-saving certificate already taken off, and only with its own finance. Adding those back gives €32,993, the price we compare. On the same page Volkswagen puts €25,000 in big type, a lower figure still, tied to its finance."
+        "es": "En la web de Volkswagen no hemos podido leer un precio al contado que sirva para la versión Life 50 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026. Volkswagen solo rebaja este modelo a quien financia con su banco; por eso usamos la tarifa.",
+        "en": "We could not read a usable cash price on Volkswagen’s website for the Life 50 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026. Volkswagen only discounts this model for buyers who use its finance, so we use the list price."
       },
       "versiones": [
         {
           "nombre": "Life 50 kWh",
-          "precio": 32992.6,
+          "precio": 35491,
           "wltp": 415,
           "bateria": 50.0,
           "dc": null,
@@ -7154,8 +7830,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "oferta",
-      "ventas": 1435
+      "tipoPrecio": "catalogo",
+      "ventas": 1435,
+      "precioDe": "motor.es"
     },
     {
       "id": "vw-id4",
@@ -7172,13 +7849,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Volkswagen anuncia 38.387 euros para la versión Pro 79 kWh, con 1000 euros del Plan Auto+ y 1000 euros del certificado de ahorro energético ya restados, y solo si financias con la marca. Sumando esas cantidades quedan 40.387 euros, el precio que comparamos. En la misma página Volkswagen destaca 32.400 euros, una cifra aún más baja ligada a su financiación.",
-        "en": "Volkswagen advertises €38,387 for the Pro 79 kWh version, with €1,000 of Plan Auto+ and €1,000 of energy-saving certificate already taken off, and only with its own finance. Adding those back gives €40,387, the price we compare. On the same page Volkswagen puts €32,400 in big type, a lower figure still, tied to its finance."
+        "es": "En la web de Volkswagen no hemos podido leer un precio al contado que sirva para la versión Pro 79 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026. Volkswagen solo rebaja este modelo a quien financia con su banco; por eso usamos la tarifa.",
+        "en": "We could not read a usable cash price on Volkswagen’s website for the Pro 79 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026. Volkswagen only discounts this model for buyers who use its finance, so we use the list price."
       },
       "versiones": [
         {
           "nombre": "Pro 79 kWh",
-          "precio": 40386.66,
+          "precio": 46256,
           "wltp": 568,
           "bateria": 79.0,
           "dc": null,
@@ -7202,8 +7879,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "oferta",
-      "ventas": 1664
+      "tipoPrecio": "catalogo",
+      "ventas": 1664,
+      "precioDe": "motor.es"
     },
     {
       "id": "vw-id7",
@@ -7220,13 +7898,13 @@
         "bateria": true
       },
       "precioNota": {
-        "es": "Volkswagen anuncia 48.055 euros para la versión Business 77 kWh, con 1000 euros del Plan Auto+ y 1000 euros del certificado de ahorro energético ya restados, y solo si financias con la marca. Sumando esas cantidades quedan 50.055 euros, el precio que comparamos. En la misma página Volkswagen destaca 42.600 euros, una cifra aún más baja ligada a su financiación.",
-        "en": "Volkswagen advertises €48,055 for the Business 77 kWh version, with €1,000 of Plan Auto+ and €1,000 of energy-saving certificate already taken off, and only with its own finance. Adding those back gives €50,055, the price we compare. On the same page Volkswagen puts €42,600 in big type, a lower figure still, tied to its finance."
+        "es": "En la web de Volkswagen no hemos podido leer un precio al contado que sirva para la versión Business 77 kWh. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026. Volkswagen solo rebaja este modelo a quien financia con su banco; por eso usamos la tarifa.",
+        "en": "We could not read a usable cash price on Volkswagen’s website for the Business 77 kWh version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026. Volkswagen only discounts this model for buyers who use its finance, so we use the list price."
       },
       "versiones": [
         {
           "nombre": "Business 77 kWh",
-          "precio": 50055.45,
+          "precio": 55461,
           "wltp": 587,
           "bateria": 77.0,
           "dc": null,
@@ -7250,8 +7928,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": "oferta",
-      "ventas": 283
+      "tipoPrecio": "catalogo",
+      "ventas": 283,
+      "precioDe": "motor.es"
     },
     {
       "id": "xpeng-g6",
@@ -7375,13 +8054,13 @@
         "bateria": false
       },
       "precioNota": {
-        "es": "Xpeng anuncia 42 053 euros con el adelanto del Plan Auto+ ya restado, pero no dice cuánto resta. Sin esa cifra no podemos dar un precio sin ayudas.",
-        "en": "Xpeng advertises €42,053 with the Plan Auto+ advance already taken off, but does not say how much it deducts. Without that figure we cannot give a price before grants."
+        "es": "En la web de Xpeng no hemos podido leer un precio al contado que sirva para la versión Standard Range. Este es el de catálogo, sin descuentos ni ayudas, que publica motor.es, leído el 13 de diciembre de 2026.",
+        "en": "We could not read a usable cash price on Xpeng’s website for the Standard Range version. This is the list price, before discounts and grants, published by motor.es and read on 13 December 2026."
       },
       "versiones": [
         {
           "nombre": "Standard Range",
-          "precio": null,
+          "precio": 45989,
           "wltp": 455,
           "bateria": 61.7,
           "dc": null,
@@ -7405,8 +8084,9 @@
           "en": "three-quarter front view"
         }
       },
-      "tipoPrecio": null,
-      "ventas": null
+      "tipoPrecio": "catalogo",
+      "ventas": null,
+      "precioDe": "motor.es"
     },
     {
       "id": "zeekr-7x",

@@ -1,7 +1,7 @@
 /** Comparación de dos o tres modelos : tabla, veredicto y « para quién », la misma en los duelos escritos (build) y en la
  *  herramienta « Tu duelo » (navegador). Un dato que falta se escribe « no publicado » ; un criterio sin dato en algún
  *  modelo no se decide, y un empate tampoco. Versiones de entrada. */
-import { nombre, entrada, ayudaEntrada, num, eur, km, type Modelo, type Lang, type Categoria } from './engine/autoplus';
+import { nombre, entrada, ayudaEntrada, num, eur, km, kmVersion, type Modelo, type Lang, type Categoria } from './engine/autoplus';
 
 const T = (l: Lang, es: string, en: string) => (l === 'es' ? es : en);
 export const NP = (l: Lang) => T(l, 'no publicado', 'not published');
@@ -16,10 +16,10 @@ export const listaBlanca = (m: Modelo, l: Lang) => (!m.listaBlanca ? 'No' : m.li
 export const DATOS: Array<{ id: string; l: { es: string; en: string }; f: (m: Modelo, l: Lang) => string }> = [
   { id: 'version', l: { es: 'Versión comparada', en: 'Version compared' }, f: (m) => entrada(m).nombre },
   { id: 'precio', l: { es: 'Precio con IVA, sin ayudas', en: 'Price with VAT, before grants' }, f: (m, l) => { const p = entrada(m).precio; return p == null ? NP(l) : eur(p, l); } },
-  { id: 'tipo', l: { es: 'Qué precio es', en: 'What price it is' }, f: (m, l) => ({ tarifa: T(l, 'tarifa sin promociones', 'list price, no promotions'), oferta: T(l, 'oferta de la marca, con las ayudas sumadas', 'brand offer, grants added back'), contado: T(l, 'al contado, con promoción', 'cash, with promotion'), anunciado: T(l, '«desde» de la web', '“from” price on the website') } as Record<string, string>)[m.tipoPrecio ?? ''] ?? NP(l) },
+  { id: 'tipo', l: { es: 'Qué precio es', en: 'What price it is' }, f: (m, l) => m.financiado ? T(l, 'con financiación de la marca', 'with the brand’s finance') : ({ catalogo: T(l, 'catálogo de motor.es, sin descuentos', 'motor.es list price, no discounts'), tarifa: T(l, 'tarifa sin promociones', 'list price, no promotions'), oferta: T(l, 'oferta de la marca, con las ayudas sumadas', 'brand offer, grants added back'), contado: T(l, 'al contado, con promoción', 'cash, with promotion'), anunciado: T(l, '«desde» de la web', '“from” price on the website') } as Record<string, string>)[m.tipoPrecio ?? ''] ?? NP(l) },
   { id: 'ayuda', l: { es: 'Plan Auto+ de un particular (lista de espera)', en: 'Plan Auto+ for a private buyer (waiting list)' }, f: (m, l) => { const a = ayudaEntrada(m); return !a ? T(l, 'depende del precio', 'depends on the price') : a.elegible ? eur(a.ayuda, l) : T(l, 'sin ayuda: pasa del tope de precio', 'none: over the price cap'); } },
   { id: 'neto', l: { es: 'Coste si se cobra la ayuda', en: 'Cost if the grant is paid' }, f: (m, l) => { const a = ayudaEntrada(m); return a ? eur(a.neto, l) : NP(l); } },
-  { id: 'wltp', l: { es: 'Autonomía WLTP combinada', en: 'Combined WLTP range' }, f: (m, l) => km(entrada(m).wltp, l) },
+  { id: 'wltp', l: { es: 'Autonomía WLTP combinada', en: 'Combined WLTP range' }, f: (m, l) => kmVersion(entrada(m), l) },
   { id: 'bateria', l: { es: 'Batería', en: 'Battery' }, f: bat },
   { id: 'consumo', l: { es: 'Consumo WLTP', en: 'WLTP consumption' }, f: (m, l) => { const c = entrada(m).consumo; return c == null ? NP(l) : `${num(c, l, 1)} kWh/100 km`; } },
   { id: 'dc', l: { es: 'Carga rápida, potencia máxima', en: 'Fast charging, peak power' }, f: (m, l) => { const c = entrada(m).dc; return c == null ? NP(l) : `${num(c, l, d1(c))} kW${entrada(m).dcOpcional ? T(l, ', opcional', ', optional') : ''}`; } },
@@ -38,7 +38,7 @@ export const filas = (ms: Modelo[], l: Lang): string[][] => DATOS.map((d) => [d.
 type Id = 'precio' | 'autonomia' | 'carga' | 'maletero' | 'consumo' | 'ayuda' | 'largo';
 /** `menor` : gana el valor más bajo. */
 const CRIT: Array<{ id: Id; menor: boolean; v: (m: Modelo) => number | null }> = [
-  { id: 'precio', menor: true, v: (m) => entrada(m).precio },
+  { id: 'precio', menor: true, v: (m) => (m.financiado ? null : entrada(m).precio) },
   { id: 'autonomia', menor: false, v: (m) => entrada(m).wltp },
   { id: 'carga', menor: true, v: (m) => entrada(m).dcMin ?? null },
   { id: 'maletero', menor: false, v: (m) => m.maletero },

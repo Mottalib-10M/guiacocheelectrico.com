@@ -12,6 +12,6 @@ const href = Astro.props.href ?? route(p!.id, lang);
   <div class="duelo-fotos">{ms.map((m) => <img src={`/fotos/480/${m.foto.file}`} width="480" height="270" alt="" loading="lazy" decoding="async" />)}</div>
   <div class="tarjeta-texto">
     <h3 class="tarjeta-nombre m-0">{ms.map(M.nombre).join(lang === 'es' ? ' contra ' : ' vs ')}</h3>
-    <p class="mt-1 text-sm text-navy-700">{ms.map((m) => { const x = M.entrada(m).precio; return x == null ? (lang === 'es' ? 'precio sin publicar' : 'price not published') : `${lang === 'es' ? 'desde' : 'from'} ${M.eur(x, lang)}`; }).join(' · ')}</p>
+    <p class="mt-1 text-sm text-navy-700">{ms.map((m) => { const x = M.entrada(m).precio; return x == null ? (lang === 'es' ? 'precio sin publicar' : 'price not published') : `${lang === 'es' ? 'desde' : 'from'} ${M.eur(x, lang)}${m.financiado ? (lang === 'es' ? ' (con financiación)' : ' (with finance)') : ''}`; }).join(' · ')}</p>
   </div>
 </a>

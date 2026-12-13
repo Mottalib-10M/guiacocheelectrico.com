@@ -17,4 +17,4 @@ export default duelo({ a: 'kia-ev3', b: 'volvo-ex30', order: 7,
 <h2>Dentro no se parecen</h2>
 <p>El EX30 concentra casi todo en la pantalla central, incluida la velocidad, y tiene pocos botones. El Kia lleva un cuadro delante del volante y mandos físicos para el clima. Es cuestión de gusto, pero se nota desde el primer día: pruébalos con lluvia o de noche, que es cuando molesta buscar un menú.</p>
 <h2>Si ninguno encaja</h2>
-<p>Por un precio cercano al EV3, el ${h.a('skoda-elroq', 'Skoda Elroq')} suma la ayuda completa y tiene un maletero parecido. Y si el EX30 te gusta por tamaño pero no por precio, mira el ${h.a('renault-4', 'Renault 4')}.</p>` });
+<p>Por un precio cercano al EV3 si financias, el ${h.a('skoda-elroq', 'Skoda Elroq')} suma la ayuda completa y tiene un maletero parecido. Y si el EX30 te gusta por tamaño pero no por precio, mira el ${h.a('renault-4', 'Renault 4')}.</p>` });

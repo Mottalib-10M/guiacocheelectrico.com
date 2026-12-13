@@ -1,5 +1,5 @@
 /** Dos o tres modelos frente a frente : fotos, veredicto, tabla y para quién. Lo usan los duelos escritos (HTML estático) y « Tu duelo ». */
-import { nombre, entrada, eur, type Modelo, type Lang } from '../../lib/engine/autoplus';
+import { nombre, entrada, eur, avisoPrecio, type Modelo, type Lang } from '../../lib/engine/autoplus';
 import { filas, ganadores, sinDecidir, paraQuien, NP } from '../../lib/comparar';
 
 const T = (l: Lang, es: string, en: string) => (l === 'es' ? es : en);
@@ -14,6 +14,7 @@ export function Cara({ ms, lang, enlaces = {} }: P & { enlaces?: Record<string, 
           <figcaption>
             {enlaces[m.id] ? <a href={enlaces[m.id]} className="cara-nombre underline">{nombre(m)}</a> : <span className="cara-nombre">{nombre(m)}</span>}
             <span className="cara-precio">{p == null ? T(lang, 'precio sin publicar', 'price not published') : `${T(lang, 'desde', 'from')} ${eur(p, lang)}`}</span>
+            {avisoPrecio(m, lang) && <span className="block text-sm font-medium text-navy-900">{avisoPrecio(m, lang)}</span>}
             <span className="block text-xs text-navy-700">{T(lang, 'Foto', 'Photo')}: {f.autor}, <a href={f.licenciaUrl} rel="nofollow noopener" target="_blank" className="underline">{f.licencia}</a>, <a href={f.pagina} rel="nofollow noopener" target="_blank" className="underline">Commons</a></span>
           </figcaption>
         </figure>); })}

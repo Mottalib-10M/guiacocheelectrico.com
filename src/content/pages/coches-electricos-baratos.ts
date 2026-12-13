@@ -16,7 +16,7 @@ const tabla = (h: Helpers) => {
 };
 
 export default defineGuide({
-  id: 'coches-electricos-baratos', group: 'elegir', order: 1, tipo: 'lista', orden: 'precio', filtro: (m) => (entrada(m).precio ?? Infinity) <= LIMITE,
+  id: 'coches-electricos-baratos', group: 'elegir', order: 1, tipo: 'lista', orden: 'precio', filtro: (m) => !m.financiado && (entrada(m).precio ?? Infinity) <= LIMITE,
   sources: ['boe_rd609', 'lista_blanca', 'dacia_spring', 'leapmotor_t03', 'byd_dolphin_surf', 'citroen_ec3'],
   related: ['coches-electricos-pequenos', 'precio-coche-electrico', 'dacia-spring-vs-leapmotor-t03', 'plan-auto-plus'],
   es: {

@@ -33,15 +33,16 @@ const faqs = x.faqs(H);
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: label('todos-los-modelos', lang), path: route('todos-los-modelos', lang) }, { name: n, path }]), faqSchema(faqs, lang)];
 const S = P.sources as Record<string, { url: string; label: Record<string, string> }>;
 const sources = page.sources.map((k) => ({ name: S[k].label[lang], url: S[k].url }));
-const parecidos = M.MODELOS.filter((o) => o.id !== m.id && o.categoria === m.categoria && M.conPrecio(o) === true).sort((p, q) => Math.abs(M.entrada(p).precio! - (v.precio ?? 40000)) - Math.abs(M.entrada(q).precio! - (v.precio ?? 40000))).slice(0, 4);
+const parecidos = M.MODELOS.filter((o) => o.id !== m.id && o.categoria === m.categoria && M.conPrecio(o) && !o.financiado).sort((p, q) => Math.abs(M.entrada(p).precio! - (v.precio ?? 40000)) - Math.abs(M.entrada(q).precio! - (v.precio ?? 40000))).slice(0, 4);
 const duelos = duelosCon(m.id, lang);
 /** Menos de tres duelos escritos : se completa con modelos parecidos, en la herramienta « Tu duelo ». */
 const rapidos = parecidos.filter((o) => !duelos.some((p) => p.duelo!.includes(o.id))).slice(0, Math.max(0, 3 - duelos.length));
 const ff = fuertes(m, lang);
 const np = NP(lang);
+const aviso = M.avisoPrecio(m, lang);
 const resumen: Array<[string, string]> = [
-  [v.precio == null ? np : M.eur(v.precio, lang), es ? 'desde, con IVA y sin ayudas' : 'from, VAT included, before grants'],
-  [M.km(v.wltp, lang), lg.wltp > v.wltp ? (es ? `autonomía WLTP; hasta ${M.km(lg.wltp, lang)} con otra versión` : `WLTP range; up to ${M.km(lg.wltp, lang)} in another version`) : (es ? 'autonomía WLTP combinada' : 'combined WLTP range')],
+  [v.precio == null ? np : M.eur(v.precio, lang), `${es ? 'desde, con IVA y sin ayudas' : 'from, VAT included, before grants'}${aviso ? `. ${aviso}` : ''}`],
+  [M.kmVersion(v, lang), lg.wltp > v.wltp ? (es ? `autonomía WLTP; hasta ${M.km(lg.wltp, lang)} con otra versión` : `WLTP range; up to ${M.km(lg.wltp, lang)} in another version`) : (es ? 'autonomía WLTP combinada' : 'combined WLTP range')],
   [v.bateria == null ? np : `${M.num(v.bateria, lang, v.bateria % 1 ? 1 : 0)} kWh`, es ? 'batería' : 'battery'],
   [v.dc == null ? np : `${M.num(v.dc, lang)} kW`, v.dcMin ? (es ? `carga rápida; del 10 al 80 % en ${v.dcMin} min` : `fast charging; 10 to 80% in ${v.dcMin} min`) : v.dcOpcional ? (es ? 'carga rápida, opcional: comprueba que tu unidad la lleva' : 'fast charging, optional: check that your car has it') : (es ? 'carga rápida' : 'fast charging')],
   [m.maletero == null ? np : `${M.num(m.maletero, lang)} l`, es ? 'maletero' : 'boot'],
@@ -79,7 +80,7 @@ if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.a
   <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
     <section aria-labelledby="datos"><h2 id="datos" class="mb-3 text-2xl font-bold">{es ? `Datos del ${n}` : `${n}: the data`}</h2>
       <table class="ficha-datos"><tbody>{datosDe(m, lang).map(([k, y]) => <tr><th scope="row">{k}</th><td class={y === np ? '!font-normal text-navy-700' : undefined}>{y}</td></tr>)}</tbody></table>
-      <p class="mt-2 text-sm text-navy-700">{es ? 'Fuente: ' : 'Source: '}<a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{m.fuente === 'idae' ? (es ? 'base de datos del IDAE' : 'IDAE database') : es ? `web española de ${m.marca}` : `Spanish website of ${m.marca}`}</a>, {es ? 'leída el' : 'read on'} {M.fecha(m.leido, lang)}.</p>
+      <p class="mt-2 text-sm text-navy-700">{es ? 'Fuente: ' : 'Source: '}<a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{M.fuenteNombre(m, lang)}</a>, {es ? 'leída el' : 'read on'} {M.fecha(m.leido, lang)}.</p>
     </section>
     <div class="space-y-8">
       <section aria-labelledby="calculado"><h2 id="calculado" class="mb-3 text-2xl font-bold">{es ? 'Ya calculado para ti' : 'Worked out for you'}</h2>

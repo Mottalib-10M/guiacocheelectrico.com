@@ -4,7 +4,7 @@
  * dos fichas no comparten esqueleto de títulos (§6.4, regla 2 de las grandes familias).
  */
 import type { PageDef, Helpers, FAQ } from '../lib/guide-types';
-import { MODELOS, nombre, entrada, maxAutonomia, ayudaVersion, conPrecio, porInteres, type Modelo, type Lang } from '../lib/engine/autoplus';
+import { kmVersion, MODELOS, nombre, entrada, ayudaVersion, conPrecio, porInteres, type Modelo, type Lang } from '../lib/engine/autoplus';
 import { ANGULOS } from './angulos';
 import { TERCERAS } from './terceras';
 
@@ -19,7 +19,7 @@ const T = (lang: Lang, es: string, en: string) => (lang === 'es' ? es : en);
 
 function ficha(m: Modelo, orden: number): PageDef {
   const A = ANGULOS[m.id];
-  const v = entrada(m); const lg = maxAutonomia(m);
+  const v = entrada(m);
   const precio = conPrecio(m);
   const texto = (lang: Lang) => {
     const n = nombre(m);
@@ -30,12 +30,12 @@ function ficha(m: Modelo, orden: number): PageDef {
     const ay = precio ? a.ayuda : null;
     const fill = lang === 'es' ? ['', ' Datos de 2026.', ' Fuentes oficiales y fechas.', ' Datos y fuentes de 2026.', ' Cada dato, con su fuente y su fecha.', ' Cada dato con su fuente oficial y su fecha.', ' Datos de diciembre de 2026, cada uno con su fuente.'] : ['', ' 2026 figures.', ' Official sources, dated.', ' 2026 figures and sources.', ' Every figure with its source and date.', ' Every figure with its official source and date.', ' December 2026 figures, each with its source.'];
     const bases = lang === 'es'
-      ? [ `${n} en España: precio que anuncia ${m.marca} y qué incluye, ${lg.wltp} km WLTP, batería, carga y ayuda del Plan Auto+ calculada con el BOE.`, `${n} en España: el precio que anuncia ${m.marca} y su letra pequeña, ${lg.wltp} km WLTP, batería, carga y la ayuda del Plan Auto+ según el BOE.`, `${n} en España: el precio de ${m.marca} y su letra pequeña, autonomía de ${lg.wltp} km WLTP, batería, carga rápida y ayuda del Plan Auto+ según el BOE.` ]
-      : [ `${n} in Spain: the price ${m.marca} advertises and what it includes, ${lg.wltp} km WLTP, battery, charging and the Plan Auto+ grant from the BOE.`, `${n} in Spain: the price ${m.marca} advertises and its small print, ${lg.wltp} km WLTP range, battery, charging and the Plan Auto+ grant from the BOE.`, `${n} in Spain: ${m.marca}’s advertised price and its small print, ${lg.wltp} km WLTP range, battery, fast charging and the Plan Auto+ grant per the BOE.` ];
+      ? [ `${n} en España: precio que anuncia ${m.marca} y qué incluye, ${v.wltp} km WLTP, batería, carga y ayuda del Plan Auto+ calculada con el BOE.`, `${n} en España: el precio que anuncia ${m.marca} y su letra pequeña, ${v.wltp} km WLTP, batería, carga y la ayuda del Plan Auto+ según el BOE.`, `${n} en España: el precio de ${m.marca} y su letra pequeña, autonomía de ${v.wltp} km WLTP, batería, carga rápida y ayuda del Plan Auto+ según el BOE.` ]
+      : [ `${n} in Spain: the price ${m.marca} advertises and what it includes, ${v.wltp} km WLTP, battery, charging and the Plan Auto+ grant from the BOE.`, `${n} in Spain: the price ${m.marca} advertises and its small print, ${v.wltp} km WLTP range, battery, charging and the Plan Auto+ grant from the BOE.`, `${n} in Spain: ${m.marca}’s advertised price and its small print, ${v.wltp} km WLTP range, battery, fast charging and the Plan Auto+ grant per the BOE.` ];
     const desc = cabe(fill.flatMap((f) => bases.map((b) => b + f)), 150, 160, m.id);
     const preg: FAQ[] = [...A.preguntas[lang]!, TERCERAS[m.id][lang]!].map(([q, ans]) => ({ q, a: ans }));
     return {
-      slug: m.id, nav: n, card: lang === 'es' ? `${precio ? `Desde ${v.precio?.toLocaleString('es-ES')} €` : 'Precio en el configurador'} · ${lg.wltp} km WLTP` : `${precio ? `From €${v.precio?.toLocaleString('en-GB')}` : 'Price in the configurator'} · ${lg.wltp} km WLTP`,
+      slug: m.id, nav: n, card: lang === 'es' ? `${precio ? `Desde ${v.precio?.toLocaleString('es-ES')} €` : 'Precio en el configurador'} · ${kmVersion(v, 'es')} WLTP` : `${precio ? `From €${v.precio?.toLocaleString('en-GB')}` : 'Price in the configurator'} · ${kmVersion(v, 'en')} WLTP`,
       title, description: desc,
       h1: lang === 'es' ? `${n}: precio en España, autonomía y ayuda del Plan Auto+` : `${n}: price in Spain, range and Plan Auto+ grant`,
       intro: (h: Helpers) => {
@@ -44,7 +44,7 @@ function ficha(m: Modelo, orden: number): PageDef {
         if (!a.elegible) return T(lang, `El ${n} cuesta en España ${p} y pasa del tope del Plan Auto+: un particular no recibe ayuda.`, `The ${n} costs ${p} in Spain and is over the Plan Auto+ cap: a private buyer gets no grant.`);
         if (a.base > h.P.autoplus.criterios.limiteBajo) return T(lang, `Con un precio de ${p} en España, el ${n} cae en el tramo bajo del Plan Auto+: ${g} para un particular, si la lista de espera avanza.`, `At ${p} in Spain, the ${n} falls in the lower Plan Auto+ band: ${g} for a private buyer, if the waiting list moves.`);
         if (lb?.bateria) return T(lang, `El ${n} parte de ${p} en España y sumaría la ayuda completa, ${g}. Hoy esos fondos están agotados y solo queda lista de espera.`, `The ${n} starts at ${p} in Spain and would be due the full grant, ${g}. Today those funds have run out and there is only a waiting list.`);
-        if (lb) return T(lang, `Precio del ${n} en España: ${p}. Se monta en la UE, pero sin batería europea, y se quedaría en ${g} de ayuda, ahora en lista de espera.`, `${n} price in Spain: ${p}. It is assembled in the EU without a European battery, so it would be due ${g}, on a waiting list for now.`);
+        if (lb) return T(lang, `El precio del ${n} en España es de ${p}. Se monta en la UE, pero sin batería europea, y se quedaría en ${g} de ayuda, ahora en lista de espera.`, `The ${n} price in Spain is ${p}. It is assembled in the EU without a European battery, so it would be due ${g}, on a waiting list for now.`);
         return T(lang, `El ${n} cuesta ${p} en España sin ayudas. El Plan Auto+ daría ${g} a un particular, pero el dinero de 2026 se ha acabado: solo queda apuntarse a la lista de espera.`, `The ${n} costs ${p} in Spain before grants. Plan Auto+ would give a private buyer ${g}, but the 2026 money is gone: all you can do is join the waiting list.`);
       },
       resume: (_h: Helpers) => A[lang]!,
@@ -52,10 +52,10 @@ function ficha(m: Modelo, orden: number): PageDef {
       body: (h: Helpers) => {
         const filas = m.versiones.map((x) => {
           const r = x.precio != null ? ayudaVersion(m, x) : null;
-          return [x.nombre, x.precio != null ? h.eur(x.precio) : T(lang, 'no publicado', 'not published'), h.km(x.wltp), x.bateria != null ? `${h.num(x.bateria, 1)} kWh` : '–', x.dc != null ? `${h.num(x.dc)} kW` : '–', r ? (r.elegible ? h.eur(r.ayuda) : T(lang, 'excluido', 'excluded')) : '–'];
+          return [x.nombre, x.precio != null ? h.eur(x.precio) : T(lang, 'no publicado', 'not published'), h.M.kmVersion(x, lang), x.bateria != null ? `${h.num(x.bateria, 1)} kWh` : '–', x.dc != null ? `${h.num(x.dc)} kW` : '–', r ? (r.elegible ? h.eur(r.ayuda) : T(lang, 'excluido', 'excluded')) : '–'];
         });
         const tabla = h.table(T(lang, 'Versión|Precio sin ayudas|WLTP|Batería|Carga rápida|Ayuda particular', 'Version|Price before grants|WLTP|Battery|Fast charging|Private grant').split('|'), filas,
-          T(lang, `${n}. Precios y datos de ${h.src(m.fuente, m.fuente === 'idae' ? 'la base del IDAE' : `la web de ${m.marca}`)}, leídos el ${h.date(m.leido)}; ayuda calculada con el Real Decreto 609/2026.`, `${n}. Prices and data from ${h.src(m.fuente, m.fuente === 'idae' ? 'the IDAE database' : `${m.marca}’s website`)}, read on ${h.date(m.leido)}; grant worked out with Royal Decree 609/2026.`), ['l', 'r', 'r', 'r', 'r', 'r']);
+          T(lang, `${n}. Precios y datos de ${h.src(m.fuente, h.M.fuenteNombre(m, 'es'))}, leídos el ${h.date(m.leido)}; ayuda calculada con el Real Decreto 609/2026.`, `${n}. Prices and data from ${h.src(m.fuente, h.M.fuenteNombre(m, 'en'))}, read on ${h.date(m.leido)}; grant worked out with Royal Decree 609/2026.`), ['l', 'r', 'r', 'r', 'r', 'r']);
         return `<h2>${T(lang, `${n}: versiones y precio en España`, `${n}: versions and price in Spain`)}</h2>
 ${m.versiones.length > 1 ? tabla : ''}
 <p>${m.precioNota[lang]}</p>`;

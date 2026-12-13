@@ -74,6 +74,7 @@ export type Categoria = 'urbano' | 'compacto' | 'suv' | 'berlina' | 'monovolumen
 export interface Version { nombre: string; precio: number | null; wltp: number; bateria: number | null; dc: number | null; ac: number | null; potenciaCv: number | null;
   /** Minutos del 10 al 80 % en carga rápida, según la marca. */ dcMin?: number | null;
   /** Solo si la Lista Blanca distingue esta versión (Kia EV2 LR) : sustituye a la del modelo. */ bateriaUE?: boolean;
+  /** La marca anuncia « hasta » esa autonomía para la versión del precio. */ hasta?: boolean;
   /** La carga rápida se paga aparte. */ dcOpcional?: boolean;
   /** kWh/100 km, WLTP combinado (marca o base de datos del IDAE). */ consumo?: number | null }
 export interface Modelo {
@@ -82,7 +83,9 @@ export interface Modelo {
   ventas: number | null;
   plazas: number | null; largo: number | null; maletero: number | null;
   /** tarifa = sin promociones ; oferta = promoción de la marca con las ayudas sumadas de vuelta ; contado = precio al contado con la promoción de la marca ; anunciado = tal cual, sin nota ; null = no publicado. */
-  tipoPrecio: 'tarifa' | 'oferta' | 'contado' | 'anunciado' | null;
+  tipoPrecio: 'tarifa' | 'oferta' | 'contado' | 'anunciado' | 'catalogo' | null;
+  /** El precio no sale de la web de la marca : publicación que lo da. */ precioDe?: 'motor.es';
+  /** La marca solo da ese precio a quien financia : se enseña, pero no entra en las clasificaciones por precio. */ financiado?: boolean;
   bateriaNota?: { es: string; en: string };
   /** Nombre tal cual en la Lista Blanca, o null si el modelo no figura. */
   listaBlanca: { nombre: string; montaje: boolean; bateria: boolean } | null;
@@ -97,6 +100,9 @@ export interface Modelo {
 export const MODELOS = P.modelos as unknown as Modelo[];
 export const modelo = (id: string) => { const m = MODELOS.find((x) => x.id === id); if (!m) throw new Error(`modelo desconocido ${id}`); return m; };
 export const fuenteUrl = (m: Modelo) => (P.sources as Record<string, { url: string }>)[m.fuente].url;
+export const fuenteNombre = (m: Modelo, l: Lang) => m.precioDe ?? (m.fuente === 'idae' ? (l === 'es' ? 'base de datos del IDAE' : 'IDAE database') : l === 'es' ? `web española de ${m.marca}` : `Spanish website of ${m.marca}`);
+/** Aviso corto que acompaña al precio en tarjetas, fichas y duelos. */
+export const avisoPrecio = (m: Modelo, l: Lang) => (m.financiado ? (l === 'es' ? 'Precio con financiación' : 'Price with finance') : m.precioDe ? (l === 'es' ? `Precio: ${m.precioDe}, 13-12-2026` : `Price: ${m.precioDe}, 13 Dec 2026`) : null);
 export const nombre = (m: Modelo) => `${m.marca} ${m.modelo}`;
 export const entrada = (m: Modelo) => m.versiones.reduce((a, b) => ((b.precio ?? Infinity) < (a.precio ?? Infinity) ? b : a));
 export const conPrecio = (m: Modelo) => entrada(m).precio != null;
@@ -110,12 +116,12 @@ export function ayudaVersion(m: Modelo, v: Version, comprador: Comprador = 'part
 
 export type Orden = 'precio' | 'autonomia' | 'neto' | 'eurkm';
 export function lista(o: { orden: Orden; categoria?: Categoria[]; todos?: boolean }) {
-  const rows = MODELOS.filter((m) => (o.todos || conPrecio(m)) && (!o.categoria || o.categoria.includes(m.categoria))).map((m) => {
+  const rows = MODELOS.filter((m) => (o.todos || (conPrecio(m) && !m.financiado)) && (!o.categoria || o.categoria.includes(m.categoria))).map((m) => {
     const v0 = entrada(m); const v = { ...v0, precio: v0.precio ?? 0 }; const a = ayudaVersion(m, v);
     return { m, v, sinPrecio: v0.precio == null, ayuda: a.ayuda, neto: a.neto, elegible: a.elegible, autonomia: v0.wltp, eurkm: v.precio / v.wltp };
   });
   const k = { precio: (r: typeof rows[number]) => r.v.precio, neto: (r: typeof rows[number]) => r.neto, autonomia: (r: typeof rows[number]) => -r.autonomia, eurkm: (r: typeof rows[number]) => r.eurkm }[o.orden];
-  return rows.sort((a, b) => (o.orden === 'autonomia' ? 0 : Number(a.sinPrecio) - Number(b.sinPrecio)) || k(a) - k(b) || a.m.id.localeCompare(b.m.id));
+  return rows.sort((a, b) => (o.orden === 'autonomia' ? 0 : Number(!!a.m.financiado) - Number(!!b.m.financiado)) || k(a) - k(b) || a.m.id.localeCompare(b.m.id));
 }
 /** Ayuda de un particular para la versión de entrada, o null si la marca no publica el precio. */
 export const ayudaEntrada = (m: Modelo) => (conPrecio(m) ? ayudaVersion(m, entrada(m)) : null);
@@ -130,6 +136,7 @@ const TAG: Record<Lang, string> = { es: 'es-ES', en: 'en-GB' };
 export const num = (n: number, lang: Lang, d = 0) => new Intl.NumberFormat(TAG[lang], { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
 export const eur = (n: number, lang: Lang, d = 0) => new Intl.NumberFormat(TAG[lang], { style: 'currency', currency: 'EUR', minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
 export const km = (n: number, lang: Lang) => `${num(n, lang)} km`;
+export const kmVersion = (v: Version, lang: Lang) => `${v.hasta ? (lang === 'es' ? 'hasta ' : 'up to ') : ''}${km(v.wltp, lang)}`;
 export const pct = (x: number, lang: Lang) => new Intl.NumberFormat(TAG[lang], { style: 'percent', maximumFractionDigits: 0 }).format(x);
 export function fecha(iso: string, lang: Lang) {
   const [y, mo, d] = iso.split('-').map(Number);

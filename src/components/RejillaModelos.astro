@@ -8,11 +8,13 @@ import type { Locale } from '../i18n/routes';
 interface Props { ms: M.Modelo[]; lang: Locale; orden?: 'interes' | 'precio' | 'wltp' | 'maletero'; catalogo?: boolean; eager?: boolean; maletero?: boolean }
 const { ms, lang, orden = 'precio', catalogo = false, eager = false, maletero = false } = Astro.props;
 const es = lang === 'es';
-const precio = (m: M.Modelo) => M.entrada(m).precio ?? 999999;
+/** Un precio con financiación no compite con los demás : va detrás al ordenar por precio. */
+const precio = (m: M.Modelo) => (M.entrada(m).precio ?? 999999) + (m.financiado ? 1e6 : 0);
+const filtro = (m: M.Modelo) => M.entrada(m).precio ?? 999999;
 const K = { interes: M.porInteres, precio: (a: M.Modelo, b: M.Modelo) => precio(a) - precio(b), wltp: (a: M.Modelo, b: M.Modelo) => M.entrada(b).wltp - M.entrada(a).wltp, maletero: (a: M.Modelo, b: M.Modelo) => (b.maletero ?? 0) - (a.maletero ?? 0) };
 const rango = [...ms].sort(K.interes).map((m) => m.id);
 const lista = [...ms].sort((a, b) => K[orden](a, b) || K.interes(a, b));
-const presupuestos = [20000, 25000, 30000, 35000, 40000, 50000, 60000].filter((g) => ms.some((m) => precio(m) <= g) && ms.some((m) => precio(m) > g));
+const presupuestos = [20000, 25000, 30000, 35000, 40000, 50000, 60000].filter((g) => ms.some((m) => filtro(m) <= g) && ms.some((m) => filtro(m) > g));
 const kms = [300, 400, 500, 600].filter((g) => ms.some((m) => M.entrada(m).wltp >= g) && ms.some((m) => M.entrada(m).wltp < g));
 const cats = (Object.keys(CAT) as M.Categoria[]).filter((c) => ms.some((m) => m.categoria === c));
 const marcas = [...new Set(ms.map((m) => m.marca))].sort((a, b) => a.localeCompare(b, 'es'));
@@ -30,10 +32,10 @@ const muchos = ms.length > 4;
     </select></label>
   </form>}
   <div data-resultat aria-live="polite" class="mt-4"><p class="text-base font-semibold text-navy-900"><span data-cuenta>{es ? `${lista.length} modelos` : `${lista.length} models`}</span></p>
-  {!maletero && <p class="mt-1 text-sm text-navy-800">{es ? 'Plan Auto+: hoy no hay fondos, solo lista de espera. No lo restes del precio.' : 'Grant: no funds today, waiting list only. Do not deduct it from the price.'}</p>}
+  {!maletero && <p class="mt-1 text-sm text-navy-800">{es ? 'Ayuda del Plan Auto+: hoy no hay fondos, solo lista de espera. No la restes del precio.' : 'Grant: no funds today, waiting list only. Do not deduct it from the price.'}</p>}
   <p data-nada hidden class="mt-2 text-navy-900">{es ? 'Ningún modelo cumple todo. Sube el precio o baja la autonomía.' : 'No model meets every filter. Raise the price or lower the range.'}</p></div>
   <div class="rejilla mt-3" data-tarjetas data-rango={rango.join(' ')}>{lista.map((m, i) => <TarjetaModelo m={m} lang={lang} datos={catalogo} maletero={maletero} eager={eager && i < 4} />)}</div>
-  <p class="mt-4 text-sm text-navy-700">{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca; autonomía de esa misma versión en el ensayo oficial WLTP; en autovía o con frío harás menos. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website; range of that same version in the official WLTP test; expect less on motorways or in the cold. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
+  <p class="mt-4 text-sm text-navy-700">{es ? `Precio de la versión más barata con IVA y sin ayudas, según la web española de cada marca o, si así lo indica la tarjeta, el catálogo de motor.es (13 de diciembre de 2026); los que exigen financiación lo dicen y van al final al ordenar por precio. Autonomía de esa misma versión en el ensayo oficial WLTP; en autovía o con frío harás menos. Plan Auto+: lo que correspondería a un particular, hoy en lista de espera. «Más buscados»: búsquedas en Google y después matriculaciones de 2026.` : `Price of the cheapest version with VAT, before grants, from each brand’s Spanish website or, where the card says so, the motor.es catalogue (13 December 2026); prices that require finance say so and come last when sorting by price. Range of that same version in the official WLTP test; expect less on motorways or in the cold. Grant: what a private buyer would be due from Plan Auto+, on a waiting list today. “Most searched”: Google searches, then 2026 registrations.`}</p>
 </div>
 <script>
   import { limpiar } from '../lib/texto';
@@ -50,7 +52,7 @@ const muchos = ms.length > 4;
       const aplicar = () => {
         const q = limpiar(v('q')), max = Number(v('max')) || Infinity, km = Number(v('km')), marca = v('marca'), tipo = v('tipo'), o = v('orden');
         const ts = [...tarjetas.children] as HTMLElement[]; let n = 0;
-        const k = (t: HTMLElement) => (o === 'precio' ? Number(t.dataset.precio) : o === 'interes' ? rango.get(t.dataset.id!) ?? 999 : -Number(t.dataset[o]));
+        const k = (t: HTMLElement) => (o === 'precio' ? Number(t.dataset.precio) + (t.dataset.financiado ? 1e6 : 0) : o === 'interes' ? rango.get(t.dataset.id!) ?? 999 : -Number(t.dataset[o]));
         ts.sort((a, b) => k(a) - k(b)).forEach((t) => {
           const ok = (!q || q.split(' ').every((p) => t.dataset.nombre!.includes(p))) && Number(t.dataset.precio) <= max && Number(t.dataset.wltp) >= km && (!marca || t.dataset.marca === marca) && (!tipo || t.dataset.categoria === tipo);
           t.hidden = !ok; if (ok) n++; tarjetas.appendChild(t);

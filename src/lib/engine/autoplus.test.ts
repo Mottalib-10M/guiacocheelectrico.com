@@ -1,6 +1,6 @@
 /** Cas tirés du texte du Real Decreto 609/2026 (Anexos II y III) : chaque borne testée des deux côtés. */
 import { describe, it, expect } from 'vitest';
-import { ayudaAutoPlus, ayudaVersion, calculoCompra, conPrecio, entrada, modelo, MODELOS, sinIva } from './autoplus';
+import { ayudaAutoPlus, ayudaVersion, calculoCompra, conPrecio, entrada, lista, modelo, MODELOS, sinIva } from './autoplus';
 
 const base = { tipo: 'BEV' as const, montajeUE: false, bateriaUE: false, comprador: 'particular' as const };
 describe('Programa Auto+ — fórmula del Anexo II', () => {
@@ -30,4 +30,8 @@ describe('Lista Blanca por versión', () => {
 describe('autonomía junto a un precio « desde »', () => {
   it('la versión de entrada es la del precio más bajo, con su propia autonomía', () => { for (const m of MODELOS.filter(conPrecio)) { const e = entrada(m); expect(e.precio).toBe(Math.min(...m.versiones.map((v) => v.precio ?? Infinity))); expect(m.versiones).toContain(e); } });
   it('casos conocidos : Volvo EX30 337 km, Kia EV3 436 km', () => expect(['volvo-ex30', 'kia-ev3'].map((i) => entrada(modelo(i)).wltp)).toEqual([337, 436]));
+});
+describe('precios', () => {
+  it('ningún modelo sin precio', () => expect(MODELOS.filter((m) => !conPrecio(m)).map((m) => m.id)).toEqual([]));
+  it('un precio con financiación no entra en la clasificación por precio', () => expect(lista({ orden: 'precio' }).some((r) => r.m.financiado)).toBe(false));
 });
