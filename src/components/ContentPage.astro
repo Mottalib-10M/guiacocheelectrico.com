@@ -50,8 +50,8 @@ const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.
     {page.tipo === 'guia' && <div data-resultat set:html={x.banda!(H)} />}
     {page.tipo === 'comparar' && <TuDuelo client:load lang={lang} inicio={['tesla-model-3', 'byd-seal']} escritos={escritos(lang)} enlaces={enlaces} />}
     {page.tipo === 'duelo' && (
-      <ElegirRival m={ms[0]} lang={lang} />
-      <div data-resultat class="mt-4"><Cara ms={ms} lang={lang} enlaces={enlaces} /></div>
+      <div data-resultat><Cara ms={ms} lang={lang} enlaces={enlaces} /></div>
+      <div class="mt-4"><ElegirRival m={ms[0]} lang={lang} /></div>
     )}
     {/* En el catálogo, arriba : debajo de 143 tarjetas nadie lo leería. */}
     {page.tipo === 'catalogo' && <Clamp text={x.resume(H)} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}
@@ -64,7 +64,8 @@ const otrosDuelos = page.tipo === 'duelo' ? [...duelos].sort((p, q) => Number(q.
       <p class="mt-2 text-sm text-navy-700">{es ? 'Versiones más baratas con precio publicado. Datos de la web española de cada marca o de motor.es, completados con la base del IDAE' : 'Cheapest versions with a published price. Figures from each brand’s Spanish website or motor.es, completed with the IDAE database'} ({ms.map((m, i) => <>{i > 0 && ', '}<a href={M.fuenteUrl(m)} target="_blank" rel="nofollow noopener" class="text-accent-600 underline">{m.precioDe ?? m.marca}</a>{` (${M.fecha(m.leido, lang)})`}</>)}){es ? '; matriculaciones según motor.es.' : '; registrations from motor.es.'}</p></section>
     <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Veredicto, según los datos' : 'Verdict, from the figures'}</h2><Veredicto ms={ms} lang={lang} /></section>
     <section><h2 class="mb-3 text-2xl font-bold">{es ? 'Para quién es cada uno' : 'Who each one is for'}</h2><ParaQuien ms={ms} lang={lang} />
-      <p class="mt-3"><a href={`${route('comparar', lang)}?a=${ms[0].id}&b=${ms[1].id}`} data-lien-outil class="font-semibold text-accent-600 underline">{es ? 'Añadir un tercer coche o cambiar uno' : 'Add a third car or swap one'}</a></p></section>
+      <p class="mt-3"><a href={`${route('comparar', lang)}?a=${ms[0].id}&b=${ms[1].id}`} data-lien-outil class="font-semibold text-accent-600 underline">{es ? 'Añadir un tercer coche o cambiar uno' : 'Add a third car or swap one'}</a></p>
+      <ul class="herramientas m-0 mt-5 list-none p-0"><li><a href={`/es/deduccion-irpf-coche-electrico/?coche=${ms[0].id}`} data-lien-outil><strong>Mi deducción en la Renta</strong><small>Hasta 3000 euros si matriculas en 2026, aunque el Plan Auto+ esté agotado</small></a></li><li><a href={`/es/renting-coche-electrico/?coche=${ms[0].id}`} data-lien-outil><strong>¿Te ofrecen un renting?</strong><small>Mira si te sale a cuenta frente a comprarlo</small></a></li></ul></section>
   </article>}
   {otrosDuelos.length > 0 && <section class="mt-10" aria-labelledby="duelos"><h2 id="duelos" class="mb-4 text-2xl font-bold">{page.tipo === 'comparar' ? (es ? 'Duelos que ya hemos escrito' : 'Comparisons already written up') : page.tipo === 'duelo' ? (es ? 'Otros duelos' : 'Other comparisons') : (es ? 'Duelos de la marca' : 'Head to head')}</h2><div class="duelos">{otrosDuelos.map((p) => <TarjetaDuelo p={p} lang={lang} />)}</div></section>}
   <div slot="fond" set:html={x.body(H)} />

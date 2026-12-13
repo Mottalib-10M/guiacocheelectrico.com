@@ -2,5 +2,8 @@
   {"page": "/es/plan-auto-plus/", "chiffre": "Convocatoria 2027 de la Línea 1 del Programa Auto+ (presupuesto, fechas)", "source": "BOE, orden del Ministerio de Industria y Turismo (extracto BDNS)", "relireLe": "2027-01-15"},
   {"page": "/es/plan-auto-plus/", "chiffre": "Estado de los fondos y de la lista de espera de la Línea 1 tras el cierre del 31/12/2026", "source": "Portal de Ayudas del Ministerio de Industria y Turismo", "relireLe": "2027-01-08"},
   {"page": "/es/precio-coche-electrico/", "chiffre": "Precios de marca de los 143 modelos (ofertas válidas hasta el 30-31/12/2026)", "source": "webs españolas de cada marca", "relireLe": "2027-01-08"},
-  {"page": "/es/coches-electricos-europeos/", "chiffre": "Nueva versión de la Lista Blanca del Programa Auto+", "source": "Ministerio de Industria y Turismo, Lista Blanca", "relireLe": "2027-01-08"}
+  {"page": "/es/coches-electricos-europeos/", "chiffre": "Nueva versión de la Lista Blanca del Programa Auto+", "source": "Ministerio de Industria y Turismo, Lista Blanca", "relireLe": "2027-01-08"},
+  {"page": "/es/deduccion-irpf-coche-electrico/", "chiffre": "Fin de la deducción del 15 % (31/12/2026) : prórroga a 2027 publicada o no ; fila « Deducción del IRPF si lo matriculas en 2026 » de duelos y fichas", "source": "BOE, Ley 35/2006, disposición adicional 58.ª", "relireLe": "2027-01-01"},
+  {"page": "/es/ayudas-coche-electrico/", "chiffre": "Estado de cada ayuda ; Tximista Auto 2027 en el BON ; nuevas convocatorias de Galicia y Madrid ; deducciones autonómicas para la Renta 2026", "source": "webs oficiales citadas en la página", "relireLe": "2027-01-08"},
+  {"page": "/es/renting-coche-electrico/", "chiffre": "Cinco ofertas de renting y tipo medio del crédito al consumo (6,85 % en octubre de 2026)", "source": "Coches.com ; Banco de España, Boletín Estadístico 19.3", "relireLe": "2027-01-08"}
 ]

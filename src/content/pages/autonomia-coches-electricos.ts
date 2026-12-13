@@ -34,7 +34,7 @@ ${tabla(h)}
 <h2>Autonomía de los coches eléctricos: ciclo combinado, urbano y real</h2>
 <p>El ciclo urbano del WLTP solo mide la parte lenta de la prueba, donde un eléctrico apenas gasta. Es una cifra legítima, pero no sirve para comparar con la combinada de otro coche. Cuando una ficha de esta guía cita una cifra urbana, lo dice.</p>
 <h2>La batería grande no siempre compensa</h2>
-<p>Pasar a la batería mayor encarece el coche, pero no siempre cambia la ayuda: el ${h.a('volvo-ex30', 'Volvo EX30')} Long Range y el ${h.a('kia-ev3', 'Kia EV3')} de 81,4 kWh siguen por debajo de 35 000 euros sin IVA al precio de la marca. La pregunta es si usarás esos kilómetros: si tus días se cubren de sobra con la pequeña, la diferencia de precio es dinero parado.</p>
+<p>Pasar a la batería mayor encarece el coche, pero no siempre cambia la ayuda: el ${h.a('volvo-ex30', 'Volvo EX30')} Long Range y el ${h.a('kia-ev3', 'Kia EV3')} de 81,4 kWh siguen por debajo de 35.000 euros sin IVA al precio de la marca. La pregunta es si usarás esos kilómetros: si tus días se cubren de sobra con la pequeña, la diferencia de precio es dinero parado.</p>
 <h2>La carga rápida cuenta tanto como la autonomía</h2>
 <p>En un viaje, un coche que carga a 150 kW recupera en una parada corta lo que uno de 40 kW tarda mucho más en recuperar. Por eso la tabla pone las dos cifras juntas. Cuando la marca no publica la potencia de carga rápida, lo decimos: en ese caso hay que preguntarla antes de comprar.</p>`,
   },

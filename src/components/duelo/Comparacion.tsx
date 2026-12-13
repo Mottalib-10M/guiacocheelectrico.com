@@ -1,6 +1,6 @@
 /** Dos o tres modelos frente a frente : fotos, veredicto, tabla y para quién. Lo usan los duelos escritos (HTML estático) y « Tu duelo ». */
 import type { ReactNode } from 'react';
-import { nombre, entrada, ayudaEntrada, kmVersion, eur, avisoPrecio, type Modelo, type Lang } from '../../lib/engine/autoplus';
+import { nombre, entrada, maxAutonomia, ayudaEntrada, kmVersion, eur, avisoPrecio, type Modelo, type Lang } from '../../lib/engine/autoplus';
 import { filas, ganadores, sinDecidir, paraQuien, NP } from '../../lib/comparar';
 
 const T = (l: Lang, es: string, en: string) => (l === 'es' ? es : en);
@@ -18,7 +18,7 @@ export function Cara({ ms, lang, enlaces = {} }: P & { enlaces?: Record<string, 
           <span className="cara-cifras">
             <span><b>{p == null ? '—' : eur(p, lang)}</b>{p == null ? T(lang, 'precio sin publicar', 'price not published') : T(lang, 'desde', 'from')}</span>
             <span><b>{kmVersion(v, lang)}</b>{T(lang, 'autonomía', 'range')}</span>
-            <span><b>{a ? eur(a.ayuda, lang) : '—'}</b>{T(lang, 'ayuda', 'grant')}</span>
+            <span><b>{a ? eur(a.ayuda, lang) : '—'}</b>{T(lang, 'ayuda agotada', 'grant, run out')}</span>
           </span>
           <span className="block text-sm font-medium text-navy-900">{avisoPrecio(m, lang)}{m.tarifa != null && m.tarifa !== p && <>. {T(lang, 'Tarifa', 'List price')}: <b>{eur(m.tarifa, lang)}</b></>}</span>
           <span className="block text-xs text-navy-700">{T(lang, 'Foto', 'Photo')}: {f.autor}, <a href={f.licenciaUrl} rel="nofollow noopener" target="_blank" className="underline">{f.licencia}</a>, <a href={f.pagina} rel="nofollow noopener" target="_blank" className="underline">Commons</a></span>
@@ -31,10 +31,11 @@ export function Cara({ ms, lang, enlaces = {} }: P & { enlaces?: Record<string, 
     : <div className="cara tres">{ms.map(figura)}</div>;
 }
 export function Veredicto({ ms, lang }: P) {
-  const g = ganadores(ms, lang), no = sinDecidir(ms, lang);
+  const g = ganadores(ms, lang), no = sinDecidir(ms, lang), otras = ms.filter((m) => maxAutonomia(m).wltp > entrada(m).wltp);
   return (
     <>
       <ul className="veredicto">{g.map((x) => <li key={x.id}><span>{x.titulo}</span><b>{nombre(x.m)}</b><span>{x.detalle}</span></li>)}</ul>
+      {otras.length > 0 && <p className="mt-3 font-medium">{otras.map((m) => { const v = maxAutonomia(m); return T(lang, `El ${nombre(m)} también se vende con más autonomía: ${v.nombre}, ${kmVersion(v, lang)}${v.precio ? `, desde ${eur(v.precio, lang)}` : ''}.`, `The ${nombre(m)} also comes with more range: ${v.nombre}, ${kmVersion(v, lang)}${v.precio ? `, from ${eur(v.precio, lang)}` : ''}.`); }).join(' ')}</p>}
       {no.length > 0 && <p className="mt-3 text-sm text-navy-800">{T(lang, 'Sin decidir, porque falta el dato de algún modelo: ', 'Left open, because a figure is missing for one of the cars: ')}{no.join(', ')}.</p>}
     </>
   );

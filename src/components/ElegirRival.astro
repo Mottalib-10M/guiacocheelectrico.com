@@ -9,7 +9,7 @@ const es = lang === 'es';
 ---
 <form action={route('comparar', lang)} method="get" data-rival class="rival">
   <input type="hidden" name="a" value={m.id} />
-  <label>{es ? `Comparar el ${M.nombre(m)} con otro modelo` : `Compare the ${M.nombre(m)} with another model`}
+  <label>{es ? `¿Otro rival para el ${M.nombre(m)}?` : `Another rival for the ${M.nombre(m)}?`}
     <select name="b" class="campo"><option value="">{es ? 'Elige un modelo' : 'Choose a model'}</option></select></label>
   <button type="submit" class="boton">{es ? 'Comparar' : 'Compare'}</button>
 </form>

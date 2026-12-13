@@ -58,13 +58,10 @@ const versiones: string[][] = [
 const C = P.autoplus.criterios;
 /** Resultados ya calculados : la ayuda según quién compra, el coste y los días entre cargas del ejemplo único del sitio. */
 const kmDia = P.exemple.valeurs.kmDia;
-const compra = (c: M.Comprador) => M.ayudaVersion(m, v, c);
+const tope = a && a.elegible ? (a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base : 0;
 const calculos: Array<[string, string]> = a ? [
-  ...(a.elegible ? [
-    [es ? 'Ayuda de un autónomo o microempresa' : 'Grant for the self-employed or a micro-firm', M.eur(compra('autonomo').ayuda, lang)],
-  ] as Array<[string, string]> : [[es ? 'Precio sin IVA (el tope es 45 000 €)' : 'Price before VAT (the cap is €45,000)', M.eur(a.base, lang)]] as Array<[string, string]>),
-  ...(a.elegible && (a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base < 5000 ? [[es ? `Extras que puedes añadir, sin IVA, antes de ${a.base <= C.limiteBajo ? 'perder parte de la ayuda' : 'quedarte sin ayuda'}` : `Room for options, before VAT, until the grant ${a.base <= C.limiteBajo ? 'drops' : 'is lost'}`, M.eur((a.base <= C.limiteBajo ? C.limiteBajo : C.limiteAlto) - a.base, lang)]] as Array<[string, string]> : []),
-  [es ? 'Precio del coche dividido entre sus km de autonomía' : 'Car price divided by its km of range', M.eur(v.precio! / v.wltp, lang)],
+  ...(a.elegible ? [['Menos en tu Renta si lo matriculas a tu nombre en 2026', M.eur(M.deduccionCoche(v.precio!), lang)]] as Array<[string, string]> : [['Precio sin IVA (el tope de las ayudas es 45.000 €)', M.eur(a.base, lang)]] as Array<[string, string]>),
+  ...(tope > 0 && tope < 5000 ? [[`Extras que puedes añadir, sin IVA, antes de ${a.base <= C.limiteBajo ? 'perder parte de la ayuda' : 'quedarte sin ayuda'}`, M.eur(tope, lang)]] as Array<[string, string]> : []),
 ] : [];
 calculos.push([es ? `Días entre cargas con ${kmDia} km al día` : `Days between charges at ${kmDia} km a day`, M.num(Math.floor(v.wltp / kmDia), lang)]);
 if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.ac, lang, v.ac % 1 ? 1 : 0)} kW, sin pérdidas` : `Full home charge at ${M.num(v.ac, lang, v.ac % 1 ? 1 : 0)} kW, no losses`, `${M.num(v.bateria / v.ac, lang, 1)} h`]);
@@ -77,9 +74,9 @@ if (v.bateria && v.ac) calculos.push([es ? `Carga completa en casa a ${M.num(v.a
         <figcaption class="mt-1 text-xs text-navy-700">{es ? 'Foto' : 'Photo'}: {m.foto.autor}, <a href={m.foto.licenciaUrl} rel="nofollow noopener" target="_blank" class="underline">{m.foto.licencia}</a>, <a href={m.foto.pagina} rel="nofollow noopener" target="_blank" class="underline">Wikimedia Commons</a>{es ? ' (recortada)' : ' (cropped)'}</figcaption>
       </figure>
       <div>
-        <ElegirRival m={m} lang={lang} />
-        <div data-resultat class="marco-cifras mt-4"><p class="m-0 mb-3 font-bold">{es ? `${n} en breve` : `${n} at a glance`}</p>
+        <div data-resultat class="marco-cifras"><p class="m-0 mb-3 font-bold">{es ? `${n} en breve` : `${n} at a glance`}</p>
           <div class="resumen-ficha">{resumen.map(([b, s]) => <p class="m-0"><b class={b === np ? 'texto' : undefined}>{b}</b><span>{s}</span></p>)}</div></div>
+        <div class="mt-4"><ElegirRival m={m} lang={lang} /></div>
         <p class="m-0 mt-3"><a href={`${route('plan-auto-plus', lang)}?coche=${m.id}`} data-lien-outil class="font-semibold">{es ? `Calcular mi ayuda para el ${m.modelo}` : `Work out my grant for the ${m.modelo}`}</a></p>
       </div>
     </div>

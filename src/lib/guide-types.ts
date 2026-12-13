@@ -15,6 +15,8 @@ export interface Helpers {
   num: (n: number, decimals?: number) => string;
   eur: (n: number, decimals?: number) => string;
   km: (n: number) => string;
+  /** Centímetros entre dos largos en metros, restando lo que se lee (dos decimales). */
+  cm: (a: number, b: number) => string;
   date: (iso: string) => string;
   table: (headers: string[], rows: string[][], caption?: string, align?: Array<'l' | 'r'>) => string;
   src: (key: string, text?: string) => string;

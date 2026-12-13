@@ -13,7 +13,7 @@ export default duelo({ a: 'vw-id3', b: 'cupra-born', order: 25,
   ],
   body: (h, a, b) => `
 <h2>Volkswagen ID.3 vs CUPRA Born con y sin préstamo</h2>
-<p>El anuncio del ID.3 Neo habla de unos 25 000 euros, con financiación de la marca y ayudas restadas. Sin eso vuelves a los ${h.eur(a.tarifa)}. El Born hace el camino contrario: promoción al contado, sin obligación de préstamo. Si pagas en efectivo, el CUPRA te da más coche por un dinero parecido. Si financias, pide las dos TAE y compara el total.</p>
+<p>El anuncio del ID.3 Neo habla de unos 25.000 euros, con financiación de la marca y ayudas restadas. Sin eso vuelves a los ${h.eur(a.tarifa)}. El Born hace el camino contrario: promoción al contado, sin obligación de préstamo. Si pagas en efectivo, el CUPRA te da más coche por un dinero parecido. Si financias, pide las dos TAE y compara el total.</p>
 <h2>Diseño, postura y pantalla</h2>
 <p>Al compartir casi todo, lo que queda es personal. CUPRA busca un aire deportivo y Volkswagen, uno discreto. Siéntate en los dos el mismo día y conduce por la misma calle con baches: la puesta a punto de cada marca se nota ahí y no en la ficha.</p>
 <h2>Hermanos y rivales</h2>

@@ -14,6 +14,7 @@ export function helpers(lang: Locale): Helpers {
     num: (n, d = 0) => M.num(n, lang, d),
     eur: (n, d = 0) => M.eur(n, lang, d),
     km: (n) => M.km(n, lang),
+    cm: (a, b) => M.num(M.cm(a, b), lang),
     date: (iso) => M.fecha(iso, lang),
     src: (key, text) => {
       const s = S[key]; if (!s) throw new Error(`fuente desconocida ${key}`);

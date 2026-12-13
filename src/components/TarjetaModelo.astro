@@ -15,7 +15,7 @@ const pq = `/fotos/480/${f.file}`;
 const cifras: Array<[string, string, string?]> = [
   [v.precio == null ? '—' : M.eur(v.precio, lang), v.precio == null ? (es ? 'sin publicar' : 'not published') : (es ? 'desde' : 'from')],
   [M.km(v.wltp, lang), es ? 'autonomía' : 'range', v.hasta ? (es ? 'hasta' : 'up to') : undefined],
-  maletero ? [m.maletero == null ? '—' : `${M.num(m.maletero, lang)} l`, es ? 'maletero' : 'boot'] : [a ? M.eur(a.ayuda, lang) : '—', es ? 'ayuda' : 'grant'],
+  maletero ? [m.maletero == null ? '—' : `${M.num(m.maletero, lang)} l`, es ? 'maletero' : 'boot'] : [a ? M.eur(a.ayuda, lang) : '—', es ? 'ayuda agotada' : 'grant, run out'],
 ];
 const aviso = M.avisoPrecio(m, lang);
 const ventana = datos && !tieneFicha(m.id, lang);

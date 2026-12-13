@@ -20,7 +20,7 @@ export default defineGuide({
     faqs: (h) => [
       { q: '¿Qué Kia eléctrico tiene siete plazas?', a: `El EV9, un SUV de ${h.num(h.M.modelo('kia-ev9').largo!, 2)} metros con ${h.km(h.M.entrada(h.M.modelo('kia-ev9')).wltp)} WLTP y ${h.eur(h.M.entrada(h.M.modelo('kia-ev9')).precio!)} de tarifa en la versión Air, según motor.es. Se homologa también con seis asientos, así que confirma la configuración y el número de asientos antes de firmar.` },
       { q: '¿Qué diferencia hay entre el Kia EV3 y el EV4?', a: 'La carrocería. El EV3 es un crossover alto de 4,30 metros; el EV4, un compacto más bajo y largo, de 4,43. Los dos tienen una versión de 58 kWh, con 436 y 440 km WLTP. El EV4 de cinco puertas suma la ayuda europea y el EV3 no.' },
-      { q: '¿Cuánto Plan Auto+ recibe un Kia eléctrico?', a: `Depende de dónde se monta. El EV3 no está en la Lista Blanca y se queda en 3375 euros para un particular. El EV2 de batería pequeña sube a 4050 y el de 61 kWh, a 4500. El EV4 de cinco puertas también suma la parte europea entera, si su precio sin IVA no pasa de 35 000 euros.` },
+      { q: '¿Cuánto Plan Auto+ recibe un Kia eléctrico?', a: `Depende de dónde se monta. El EV3 no está en la Lista Blanca y se queda en 3375 euros para un particular. El EV2 de batería pequeña sube a 4050 y el de 61 kWh, a 4500. El EV4 de cinco puertas también suma la parte europea entera, si su precio sin IVA no pasa de 35.000 euros.` },
     ],
     body: (h) => `
 <h2>Elegir un coche eléctrico Kia por tamaño</h2>

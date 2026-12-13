@@ -13,7 +13,7 @@ export default duelo({ a: 'deepal-s05', b: 'skoda-elroq', order: 13,
   ],
   body: (h, a) => `
 <h2>Deepal S05 vs Skoda Elroq: dos ofertas que caducan</h2>
-<p>La de Deepal termina el 31 de diciembre de 2026: 32 890 euros al contado o 28 990 financiando. Son 3900 euros por firmar el préstamo, una rebaja grande que hay que medir contra los intereses. La del Elroq Urban, 26 050, solo existe financiando y con las dos ayudas descontadas. Si comparas cartel con cartel, el Skoda parece casi tres mil euros más barato; pero una oferta es al contado y la otra exige un préstamo. Sin financiar, la única cifra publicada del Elroq es su tarifa, ${h.eur(38033)} según motor.es.</p>
+<p>La de Deepal termina el 31 de diciembre de 2026: 32.890 euros al contado o 28.990 financiando. Son 3900 euros por firmar el préstamo, una rebaja grande que hay que medir contra los intereses. La del Elroq Urban, 26.050, solo existe financiando y con las dos ayudas descontadas. Si comparas cartel con cartel, el Skoda parece casi tres mil euros más barato; pero una oferta es al contado y la otra exige un préstamo. Sin financiar, la única cifra publicada del Elroq es su tarifa, ${h.eur(38033)} según motor.es.</p>
 <h2>Cómo se conducen</h2>
 <p>El S05 lleva la tracción detrás y mucha potencia para un coche familiar. El Elroq Urban también es de tracción trasera, con 190 CV. Con niños, la diferencia de aceleración no aporta nada; en incorporaciones cortas, sí se nota. Prueba los dos con el modo de conducción normal, no con el deportivo.</p>
 <h2>Alternativas por el mismo dinero</h2>

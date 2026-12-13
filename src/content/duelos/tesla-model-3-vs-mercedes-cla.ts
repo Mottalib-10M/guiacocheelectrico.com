@@ -17,4 +17,4 @@ export default duelo({ a: 'tesla-model-3', b: 'mercedes-cla', order: 27,
 <h2>La red de carga</h2>
 <p>Tesla tiene la suya y la ha abierto en buena parte a otras marcas. El CLA usa un sistema de 800 voltios, así que pregunta a Mercedes en qué puntos de 400 puede cargar tu unidad. Mira después en el mapa los que hay en tus rutas habituales, antes de dar por buena la ventaja de uno u otro.</p>
 <h2>Si el presupuesto manda</h2>
-<p>Por debajo del Mercedes hay berlinas con más coche: el ${h.a('byd-seal', 'BYD Seal')}, al contado por menos de 39 000 euros, y el ${h.a('mazda-6e', 'Mazda 6e')}, de 4,92 metros. Por encima, el ${h.a('bmw-i4', 'BMW i4')} juega la carta de la tradición.</p>` });
+<p>Por debajo del Mercedes hay berlinas con más coche: el ${h.a('byd-seal', 'BYD Seal')}, al contado por menos de 39.000 euros, y el ${h.a('mazda-6e', 'Mazda 6e')}, de 4,92 metros. Por encima, el ${h.a('bmw-i4', 'BMW i4')} juega la carta de la tradición.</p>` });

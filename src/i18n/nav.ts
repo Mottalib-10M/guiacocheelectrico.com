@@ -10,13 +10,13 @@ const CORE: Record<string, L2> = {
   privacy: { es: 'Privacidad', en: 'Privacy' }, terms: { es: 'Aviso legal', en: 'Legal notice' }, cookies: { es: 'Cookies', en: 'Cookies' },
 };
 /** Entradas de menú : una o dos palabras (§10.3). Modelos y marcas van en el catálogo, no en el menú (máx. 7 enlaces por rúbrica). */
-const GROUP_LABEL: Record<Group, L2> = { modelos: { es: 'Modelos', en: 'Models' }, elegir: { es: 'Elegir', en: 'Choose' }, comparar: { es: 'Comparar', en: 'Compare' }, marcas: { es: 'Marcas', en: 'Brands' }, ayudas: { es: 'Ayudas', en: 'Grants' } };
+const GROUP_LABEL: Record<Group, L2> = { modelos: { es: 'Modelos', en: 'Models' }, elegir: { es: 'Elegir', en: 'Choose' }, comparar: { es: 'Comparar', en: 'Compare' }, marcas: { es: 'Marcas', en: 'Brands' }, ayudas: { es: 'Ayudas y renting', en: 'Grants' } };
 const GROUP_SUB: Record<Group, L2> = {
   modelos: { es: 'El catálogo entero y los más buscados', en: 'The full catalogue and the most searched' },
   elegir: { es: 'Por precio, tamaño, autonomía o uso', en: 'By price, size, range or use' },
   comparar: { es: 'Dos o tres coches cara a cara', en: 'Two or three cars side by side' },
   marcas: { es: 'Todos los eléctricos de una marca', en: 'Every electric car of one brand' },
-  ayudas: { es: 'Plan Auto+ y coches fabricados en Europa', en: 'Plan Auto+ and cars made in Europe' },
+  ayudas: { es: 'Renta, Plan Auto+ y renting o compra', en: 'Plan Auto+ and cars made in Europe' },
 };
 const MAX = 7;
 export const label = (id: string, lang: Locale) => CORE[id]?.[lang] ?? (pageById(id) ? texto(pageById(id)!, lang).nav : id);

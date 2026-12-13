@@ -9,7 +9,7 @@ export default duelo({ a: 'kia-ev3', b: 'volvo-ex30', order: 7,
   faqs: (h, a, b) => [
     { q: '¿Qué maletero es más grande, el del EV3 o el del EX30?', a: `El del Kia, con diferencia: ${h.num(a.m.maletero!)} litros frente a ${h.num(b.m.maletero!)}, según cada marca. Son ${h.num(a.m.maletero! - b.m.maletero!)} litros, el equivalente a dos o tres maletas de cabina. Con un carrito de bebé, el EX30 obliga a elegir entre el carrito y el equipaje.` },
     { q: '¿Compensa la batería grande en alguno de los dos?', a: 'En el EV3 la subida es de 4770 euros y lleva la autonomía de 436 a 605 km WLTP. En el EX30 son 5990 euros para pasar de 337 a 475 km. Por kilómetro ganado sale mejor la del Kia: 28 euros frente a 43.' },
-    { q: '¿El Kia EV3 o el Volvo EX30: cuál gasta menos?', a: `El Kia: ${h.num(a.v.consumo!, 1)} kWh/100 km WLTP frente a ${h.num(b.v.consumo!, 1)} del Volvo, según el IDAE. En 15 000 kilómetros al año son unos ${h.num((b.v.consumo! - a.v.consumo!) * 150)} kWh, poco dinero si cargas en casa. Pesa más en la elección que con una carga el EV3 recorra ${h.num(a.v.wltp - b.v.wltp)} km más.` },
+    { q: '¿El Kia EV3 o el Volvo EX30: cuál gasta menos?', a: `El Kia: ${h.num(a.v.consumo!, 1)} kWh/100 km WLTP frente a ${h.num(b.v.consumo!, 1)} del Volvo, según el IDAE. En 15.000 kilómetros al año son unos ${h.num((b.v.consumo! - a.v.consumo!) * 150)} kWh, poco dinero si cargas en casa. Pesa más en la elección que con una carga el EV3 recorra ${h.num(a.v.wltp - b.v.wltp)} km más.` },
   ],
   body: (h, a, b) => `
 <h2>Kia EV3 vs Volvo EX30 en carga rápida</h2>

@@ -76,7 +76,7 @@ const guias = ['ayudas-coche-electrico', 'plan-auto-plus', 'precio-coche-electri
     <div class="herramientas" data-chrome>
       <a href={route('plan-auto-plus', lang)}><strong>{es ? 'Calculadora del Plan Auto+' : 'Plan Auto+ calculator'}</strong><small>{es ? 'Cuánto te corresponde por tu coche y qué pasa con los fondos' : 'What your car would be due, and where the money stands'}</small></a>
       {hasRoute('coches-electricos-segunda-mano', lang) && <a href={route('coches-electricos-segunda-mano', lang)}><strong>{es ? 'Ayuda para un seminuevo' : 'Grant for a nearly new car'}</strong><small>{es ? 'Si el coche de ocasión que miras puede cobrarla' : 'Whether the used car you have in mind qualifies'}</small></a>}
-      {hasRoute('renting-coche-electrico', lang) && <a href={route('renting-coche-electrico', lang)}><strong>Renting o compra</strong><small>Cuánto tendría que valer el coche al final para que salga a cuenta</small></a>}
+      {hasRoute('renting-coche-electrico', lang) && <a href={route('renting-coche-electrico', lang)}><strong>Renting o compra</strong><small>Te ofrecen una cuota: mira si sale a cuenta frente a comprarlo</small></a>}
       {hasRoute('deduccion-irpf-coche-electrico', lang) && <a href={route('deduccion-irpf-coche-electrico', lang)}><strong>Deducción del IRPF</strong><small>Hasta 3000 euros por el coche y 600 por el cargador, en 2026</small></a>}
       <a href={route('comparar', lang)}><strong>{es ? 'Tu duelo' : 'Your head-to-head'}</strong><small>{es ? 'Dos o tres coches cara a cara, los que tú elijas' : 'Two or three cars side by side, the ones you pick'}</small></a>
     </div></section>
