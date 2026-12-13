@@ -21,15 +21,18 @@ const marcas = [...new Set(ms.map((m) => m.marca))].sort((a, b) => a.localeCompa
 const muchos = ms.length > 4;
 ---
 <div data-rejilla data-orden={orden}>
-  {muchos && <form data-filtros onsubmit="return false" class:list={['filtros', { seis: catalogo }]} aria-label={es ? 'Filtrar y ordenar los modelos' : 'Filter and sort the models'}>
+  {muchos && <form data-filtros onsubmit="return false" class:list={['filtros volet', { seis: catalogo }]} aria-label={es ? 'Filtrar y ordenar los modelos' : 'Filter and sort the models'}>
     {catalogo && <label class="ancho">{es ? 'Buscar' : 'Search'}<input type="search" name="q" autocomplete="off" placeholder={es ? 'Marca o modelo' : 'Brand or model'} /></label>}
+    <label>{es ? 'Ordenar por' : 'Sort by'}<select name="orden">
+      {([['interes', es ? 'Más buscados' : 'Most searched'], ['precio', es ? 'Precio' : 'Price'], ['wltp', es ? 'Autonomía' : 'Range'], ['maletero', es ? 'Maletero' : 'Boot']] as const).map(([k, t]) => <option value={k} selected={k === orden}>{t}</option>)}
+    </select></label>
+    <details class="mas-filtros" open><summary>{es ? 'Más filtros' : 'More filters'} <span aria-hidden="true">▾</span></summary><div>
     {catalogo && <label>{es ? 'Marca' : 'Brand'}<select name="marca"><option value="">{es ? 'Todas' : 'All'}</option>{marcas.map((x) => <option>{x}</option>)}</select></label>}
     {presupuestos.length > 0 && <label>{es ? 'Precio hasta' : 'Price up to'}<select name="max"><option value="">{es ? 'Cualquiera' : 'Any'}</option>{presupuestos.map((g) => <option value={g}>{M.eur(g, lang)}</option>)}</select></label>}
     {cats.length > 1 && <label>{es ? 'Tipo' : 'Type'}<select name="tipo"><option value="">{es ? 'Todos' : 'All'}</option>{cats.map((c) => <option value={c}>{CAT[c][lang]}</option>)}</select></label>}
     {kms.length > 0 && <label>{es ? 'Autonomía desde' : 'Range from'}<select name="km"><option value="">{es ? 'Cualquiera' : 'Any'}</option>{kms.map((g) => <option value={g}>{M.km(g, lang)}</option>)}</select></label>}
-    <label>{es ? 'Ordenar por' : 'Sort by'}<select name="orden">
-      {([['interes', es ? 'Más buscados' : 'Most searched'], ['precio', es ? 'Precio' : 'Price'], ['wltp', es ? 'Autonomía' : 'Range'], ['maletero', es ? 'Maletero' : 'Boot']] as const).map(([k, t]) => <option value={k} selected={k === orden}>{t}</option>)}
-    </select></label>
+    </div></details>
+    <script is:inline>(() => { const d = document.currentScript.previousElementSibling; if (matchMedia('(max-width: 560px)').matches && !/[?&](marca|max|tipo|km)=/.test(location.search)) d.open = false; })();</script>
   </form>}
   <div data-resultat aria-live="polite" class="mt-4"><p class="text-base font-semibold text-navy-900"><span data-cuenta>{es ? `${lista.length} modelos` : `${lista.length} models`}</span></p>
   {!maletero && <p class="mt-1 text-sm text-navy-800">{es ? 'Ayuda del Plan Auto+: hoy no hay fondos, solo lista de espera. No la restes del precio.' : 'Grant: no funds today, waiting list only. Do not deduct it from the price.'}</p>}

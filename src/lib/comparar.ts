@@ -46,7 +46,9 @@ const CRIT: Array<{ id: Id; menor: boolean; v: (m: Modelo) => number | null }> =
   { id: 'ayuda', menor: false, v: (m) => ayudaEntrada(m)?.ayuda ?? null },
   { id: 'largo', menor: true, v: (m) => m.largo },
 ];
-/** `claro` : diferencia de al menos un 5 % ; por debajo se enseña, pero no decide « para quién » es el coche. */
+/** Diferencia mínima para que un dato decida « para quién » es el coche ; por debajo se enseña, pero es casi igual.
+ *  El largo varía poco entre coches : un 5 % ya son unos 20 cm. */
+const NETO: Record<Id, number> = { precio: 0.15, autonomia: 0.15, carga: 0.15, maletero: 0.15, consumo: 0.15, ayuda: 0.15, largo: 0.05 };
 export interface Ganador { id: Id; titulo: string; m: Modelo; detalle: string; claro: boolean }
 export function ganadores(ms: Modelo[], l: Lang): Ganador[] {
   const out: Ganador[] = [];
@@ -64,7 +66,7 @@ export function ganadores(ms: Modelo[], l: Lang): Ganador[] {
       ayuda: [T(l, 'Más ayuda del Plan Auto+', 'More Plan Auto+ money'), T(l, `${eur(x, l)} frente a ${eur(y, l)}, si hay fondos`, `${eur(x, l)} against ${eur(y, l)}, if funds remain`)],
       largo: [T(l, 'Más fácil de aparcar', 'Easier to park'), T(l, `${num(x, l, 2)} m de largo frente a ${num(y, l, 2)}`, `${num(x, l, 2)} m long against ${num(y, l, 2)}`)],
     } as Record<Id, [string, string]>)[c.id];
-    out.push({ id: c.id, titulo, m, detalle, claro: dif >= 0.05 * Math.max(x, y) });
+    out.push({ id: c.id, titulo, m, detalle, claro: dif >= NETO[c.id] * Math.max(x, y) });
   }
   return out;
 }
@@ -78,14 +80,20 @@ const PERFIL: Record<Id, [string, string]> = {
   carga: ['paras a menudo en cargadores rápidos', 'you often stop at rapid chargers'], maletero: ['llevas carrito, perro o maletas', 'you carry a pushchair, a dog or luggage'],
   consumo: ['haces muchos kilómetros al año y miras el recibo de la luz', 'you drive a lot every year and watch the electricity bill'], ayuda: ['cuentas con cobrar el Plan Auto+', 'you are counting on Plan Auto+'], largo: ['aparcas en la calle o en un garaje justo', 'you park on the street or in a tight garage'],
 };
+/** El consejo tiene que ser verdad también en términos absolutos : 265 km no son para viajar aunque el otro llegue a 225. */
+const perfil = (g: Ganador, l: Lang) => {
+  const v = entrada(g.m);
+  if (g.id === 'autonomia' && v.wltp < 450) return T(l, 'quieres cargar con menos frecuencia', 'you want to charge less often');
+  if (g.id === 'maletero' && (g.m.maletero ?? 0) < 400) return T(l, 'necesitas algo más de maletero', 'you need a bit more boot space');
+  if (g.id === 'largo' && (g.m.largo ?? 9) > 4.4) return T(l, 'prefieres un coche algo más corto', 'you would rather have a slightly shorter car');
+  return PERFIL[g.id][l === 'es' ? 0 : 1];
+};
 const une = (xs: string[], l: Lang) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')}${T(l, ' y ', ' and ')}${xs[xs.length - 1]}`);
 export const paraQuien = (ms: Modelo[], l: Lang): Array<[Modelo, string]> => {
   const g = ganadores(ms, l);
   return ms.map((m) => {
-    const mias = g.filter((x) => x.m.id === m.id);
-    // « Viajes largos » solo con una autonomía que los permita.
-    const p = mias.filter((x) => x.claro).map((x) => (x.id === 'autonomia' && entrada(m).wltp < 400 ? T(l, 'quieres cargar con menos frecuencia', 'you want to charge less often') : PERFIL[x.id][l === 'es' ? 0 : 1]));
-    return [m, p.length ? T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`) : mias.length ? T(l, 'sus ventajas en estos datos son pequeñas: que decidan la prueba, el equipamiento y el plazo de entrega.', 'its leads on these figures are small: let the test drive, equipment and delivery time decide.') : T(l, 'no gana en ninguno de estos datos: que decidan la prueba, el equipamiento y el plazo de entrega.', 'wins on none of these figures: let the test drive, equipment and delivery time decide.')];
+    const p = g.filter((x) => x.claro && x.m.id === m.id).map((x) => perfil(x, l));
+    return [m, p.length ? T(l, `si ${une(p, l)}.`, `if ${une(p, l)}.`) : T(l, 'sin ventaja neta en estos datos, donde es casi igual o queda por detrás: que decidan la prueba, el equipamiento y el plazo de entrega.', 'no clear lead on these figures, where it is almost level or behind: let the test drive, equipment and delivery time decide.')];
   });
 };
 export const clave = (ids: string[]) => [...ids].sort().join('|');

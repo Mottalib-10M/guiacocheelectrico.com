@@ -11,9 +11,9 @@ const { m, lang, eager = false, datos = false, maletero = false } = Astro.props;
 const es = lang === 'es';
 const v = M.entrada(m), a = M.ayudaEntrada(m), f = m.foto;
 const pq = `/fotos/480/${f.file}`;
-const cifras: Array<[string, string]> = [
+const cifras: Array<[string, string, string?]> = [
   [v.precio == null ? '—' : M.eur(v.precio, lang), v.precio == null ? (es ? 'sin publicar' : 'not published') : (es ? 'desde' : 'from')],
-  [M.kmVersion(v, lang), es ? 'autonomía' : 'range'],
+  [M.km(v.wltp, lang), es ? 'autonomía' : 'range', v.hasta ? (es ? 'hasta' : 'up to') : undefined],
   maletero ? [m.maletero == null ? '—' : `${M.num(m.maletero, lang)} l`, es ? 'maletero' : 'boot'] : [a ? M.eur(a.ayuda, lang) : '—', es ? 'ayuda' : 'grant'],
 ];
 const aviso = M.avisoPrecio(m, lang);
@@ -24,7 +24,7 @@ const ficha = tieneFicha(m.id, lang);
   <img class="tarjeta-foto" src={pq} srcset={`${pq} 480w, /fotos/${f.file} 800w`} sizes="(max-width: 560px) 34vw, (max-width: 900px) 46vw, 280px" width="480" height="270" alt={f.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <div class="tarjeta-texto">
     {datos && ficha ? <h3 class="m-0"><a class="tarjeta-nombre" href={route(m.id, lang)}>{M.nombre(m)}</a></h3> : <h3 class="tarjeta-nombre m-0">{M.nombre(m)}</h3>}
-    <div class="tarjeta-datos">{cifras.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}</div>
+    <div class="tarjeta-datos">{cifras.map(([b, s, pre]) => <div><b>{pre && <small>{pre} </small>}{b}</b><span>{s}</span></div>)}</div>
     {aviso && <p class="tarjeta-aviso">{aviso}</p>}
   </div>
   {datos && (

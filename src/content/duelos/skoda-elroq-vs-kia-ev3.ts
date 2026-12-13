@@ -1,9 +1,9 @@
 import { duelo } from '../duelo';
 export default duelo({ a: 'skoda-elroq', b: 'kia-ev3', order: 11,
-  nav: 'Elroq o EV3', card: 'El mismo precio de partida y dos ayudas distintas.',
+  nav: 'Elroq o EV3', card: 'Precio parecido si financias el Skoda, y dos ayudas distintas.',
   title: 'Skoda Elroq vs Kia EV3: maletero, autonomía y ayuda 2026',
-  description: 'Skoda Elroq vs Kia EV3 en España: precio sin ayudas casi igual, 451 y 436 km WLTP, maletero, largo y 1125 euros de diferencia en el Plan Auto+ por la fábrica.',
-  h1: 'Skoda Elroq o Kia EV3: mismo precio, distinta ayuda',
+  description: 'Skoda Elroq vs Kia EV3 en España: precio con y sin financiar, 451 y 436 km WLTP, maletero, largo y 1125 euros de diferencia en el Plan Auto+ por la fábrica.',
+  h1: 'Skoda Elroq o Kia EV3: precio, maletero y una ayuda distinta',
   intro: (h, a, b) => `En el Skoda Elroq vs Kia EV3 solo hay ${h.eur(Math.abs(a.precio - b.precio))} entre los dos precios sin ayudas, aunque el del Skoda exige financiar. El Skoda tendría derecho a ${h.eur(a.a!.ayuda)} y el Kia a ${h.eur(b.a!.ayuda)}. El dinero decide si la ayuda llega; si no, decide el tamaño.`,
   resume: (h, a, b) => `Pocas comparaciones salen tan igualadas. ${h.eur(a.precio)} y ${h.eur(b.precio)}, baterías de ${h.num(a.v.bateria!)} y ${h.num(b.v.bateria!, 1)} kWh, ${h.km(a.v.wltp)} y ${h.km(b.v.wltp)} WLTP, ${h.num(a.m.maletero!)} y ${h.num(b.m.maletero!)} litros de maletero. El Elroq mide ${h.num((a.m.largo! - b.m.largo!) * 100)} centímetros más; el EV3 es más fácil de colocar en un garaje pequeño. La diferencia de fondo está en dónde se monta cada uno. El Skoda está en la Lista Blanca con las dos declaraciones europeas y suma toda la fórmula del Real Decreto 609/2026; el Kia no figura y pierde la cuarta parte. Son ${h.eur(a.a!.ayuda - b.a!.ayuda)} que le dan la vuelta al precio, siempre que la lista de espera avance. Y ahí conviene leer la oferta de Skoda con calma: el «desde 26 050 euros» ya cuenta con esa ayuda y obliga a financiar. Si no llega, el comprador sigue debiendo lo mismo. Kia, en cambio, publica una tabla de precios limpia, sin condiciones. A la hora de vender, el EV3 va por delante: ${h.num(b.m.ventas!)} matriculaciones frente a ${h.num(a.m.ventas!)} de enero a noviembre de 2026.`,
   faqs: (h, a, b) => [
